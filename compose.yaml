@@ -1,0 +1,92 @@
+name: impact-nexus
+services:
+  web:
+    image: impact-nexus-web:foundation
+    build: .
+    environment:
+      APP_NAME: ImpactNexus
+      APP_ENV: local
+      APP_DEBUG: 'false'
+      APP_URL: http://127.0.0.1:8000
+      APP_KEY: ${COMPOSE_APP_KEY:?Generate a local Laravel application key}
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: impact_nexus
+      DB_USERNAME: impact_nexus_app
+      DB_PASSWORD: ${NEXUS_DB_APP_PASSWORD:?Set a runtime database password}
+      SESSION_DRIVER: database
+      SESSION_ENCRYPT: 'true'
+      SESSION_SECURE_COOKIE: 'false'
+      CACHE_STORE: database
+      QUEUE_CONNECTION: database
+      MAIL_MAILER: log
+      LOG_CHANNEL: stderr
+      NEXUS_ENGINE_URL: http://engine:8001
+      NEXUS_ENGINE_TOKEN: ${NEXUS_ENGINE_TOKEN:?Generate a dedicated engine token}
+      NEXUS_HEALTH_ADMIN_IDS: ${NEXUS_HEALTH_ADMIN_IDS:-}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      engine:
+        condition: service_healthy
+    ports: ['127.0.0.1:8000:8000']
+    networks: [web, database, engine]
+
+  migrate:
+    image: impact-nexus-web:foundation
+    build: .
+    command: ['php', 'artisan', 'migrate', '--force']
+    environment:
+      APP_ENV: local
+      APP_DEBUG: 'false'
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: impact_nexus
+      DB_USERNAME: impact_nexus_migrator
+      DB_PASSWORD: ${NEXUS_DB_MIGRATOR_PASSWORD:?Set a migration database password}
+      LOG_CHANNEL: stderr
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [database]
+
+  db:
+    image: postgres:18-bookworm@sha256:e742a2668255221388004f3a42b6150a2103f5054ab3a4a93ae9e4f01e551c35
+    environment:
+      POSTGRES_DB: impact_nexus
+      POSTGRES_USER: foundation_admin
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?Set a local PostgreSQL administrator password}
+      NEXUS_DB_MIGRATOR_PASSWORD: ${NEXUS_DB_MIGRATOR_PASSWORD:?Set a migration database password}
+      NEXUS_DB_APP_PASSWORD: ${NEXUS_DB_APP_PASSWORD:?Set a runtime database password}
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - db-data:/var/lib/postgresql
+      - ./docker/postgres/10-roles.sh:/docker-entrypoint-initdb.d/10-roles.sh:ro
+    networks: [database]
+
+  engine:
+    build: ./simulation-engine
+    environment:
+      NEXUS_ENGINE_TOKEN: ${NEXUS_ENGINE_TOKEN:?Generate a dedicated engine token}
+    healthcheck:
+      test: ['CMD', 'python', '-c', 'import os, urllib.request; request = urllib.request.Request("http://127.0.0.1:8001/health", headers={"Authorization": "Bearer " + os.environ["NEXUS_ENGINE_TOKEN"]}); urllib.request.urlopen(request, timeout=2).close()']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [engine]
+
+volumes:
+  db-data:
+
+networks:
+  web:
+  database:
+    internal: true
+  engine:
+    internal: true

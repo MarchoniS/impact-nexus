@@ -1,0 +1,28 @@
+<?php
+
+use App\Http\Controllers\OrganizationController;
+use App\Http\Controllers\SimulationHealthController;
+use App\Http\Middleware\ResolveOrganization;
+use Illuminate\Support\Facades\Route;
+
+Route::inertia('/', 'welcome')->name('home');
+
+Route::middleware('auth')->group(function () {
+    Route::inertia('dashboard', 'dashboard')->name('dashboard');
+    Route::get('organizations', [OrganizationController::class, 'index'])->name('organizations.index');
+    Route::post('organizations', [OrganizationController::class, 'store'])
+        ->middleware('throttle:20,1')->name('organizations.store');
+
+    Route::prefix('organizations/{organization}')->middleware(ResolveOrganization::class)->group(function () {
+        Route::post('select', [OrganizationController::class, 'select'])
+            ->middleware('throttle:30,1')->name('organizations.select');
+        Route::get('settings', [OrganizationController::class, 'edit'])->name('organizations.edit');
+        Route::patch('settings', [OrganizationController::class, 'update'])
+            ->middleware('throttle:20,1')->name('organizations.update');
+    });
+
+    Route::get('settings/engine', SimulationHealthController::class)
+        ->middleware(['can:check-engine-health', 'throttle:10,1'])->name('engine.health');
+});
+
+require __DIR__.'/settings.php';

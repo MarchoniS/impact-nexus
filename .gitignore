@@ -20,6 +20,9 @@
 node_modules/
 dist/
 /public/build/
+/resources/js/actions/
+/resources/js/routes/
+/resources/js/wayfinder/
 coverage/
 playwright-report/
 test-results/
