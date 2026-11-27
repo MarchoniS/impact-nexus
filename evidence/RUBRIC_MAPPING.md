@@ -12,3 +12,5 @@
 | **Total** | **100** | | | **47/100** | Update only when additional evidence has been observed. |
 
 Milestone 4.2 adds observed graph, tenant and synthetic fixture evidence. The provisional score above describes the historical audited baseline. [Session 011](sessions/011-milestone-4-2-nexus-graph.md)
+
+Milestone 4.3 adds a live keyless simulation, independent mathematical fixtures, baseline and outcome explanations, immutable history and local timings. Its model recommendation and actual settings are recorded separately. Recovery, release and observed real-world workload evidence remain open. [Session 013](sessions/013-milestone-4-3-nexus-engine.md)

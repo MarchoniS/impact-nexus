@@ -1,0 +1,525 @@
+# ImpactNexus — Milestone 4.3: Nexus Engine
+
+## 1. Objective
+
+Act as a principal software engineer, mathematical simulation specialist, graph algorithm engineer, Python FastAPI developer and Laravel integration engineer.
+
+Implement the deterministic simulation engine of ImpactNexus for the GeeksforGeeks Build with Codex One-Month Build Challenge.
+
+Nexus Engine must calculate hypothetical organisational consequences using real dependency relationships, mathematical calculations, capacity constraints and operational rules.
+
+The numerical results must not depend on artificial intelligence.
+
+## 2. Verify previous milestones
+
+Inspect:
+
+- AGENTS.md
+- README.md
+- DEVELOPMENT_STATUS.md
+- Approved discovery, planning and design documents
+- Architectural Decision Records
+- Competition alignment audit
+- Requirements traceability matrix
+- Existing application source code
+- Nexus Graph implementation
+- Python FastAPI service
+- Synthetic demonstration data
+- Automated tests
+- Git history
+- Competition Evidence Pack
+
+Verify Milestones 4.1, 4.2 and 4.2.1.
+
+Pay particular attention to:
+
+- Application functionality.
+- Organisation-level security.
+- Graph data integrity.
+- Laravel–FastAPI communication.
+- Existing visual design system.
+- Semantic colour tokens.
+- Light and dark theme consistency.
+- Outstanding accessibility defects.
+
+Resolve critical blockers before implementing dependent functionality.
+
+Preserve the UI improvements introduced during Milestone 4.2.1.
+
+Do not reintroduce hardcoded conflicting foreground and background colours.
+
+Do not automatically approve unverified previous milestones.
+
+## 3. Immutable simulation snapshots
+
+Implement an immutable snapshot system following the approved architecture.
+
+Capture:
+
+- Entities.
+- Relationships.
+- Operational states.
+- Capacities.
+- Capacity units.
+- Demands.
+- Dependency groups.
+- Eligibility constraints.
+- Relevant attributes.
+- Rule versions.
+- Schema version.
+- Snapshot identifier.
+- Content hash where approved.
+
+Ensure simulations never modify the original snapshot or live organisational records.
+
+Create snapshots using a consistent database state.
+
+Verify organisation-level authorisation.
+
+## 4. Scenario events
+
+Implement validated hypothetical scenario events.
+
+Prioritise:
+
+- set_unavailable
+- set_available
+- reduce_capacity
+- increase_capacity
+- increase_demand
+- reduce_demand
+
+Follow the approved scenario contract.
+
+Validate entity references, event order, numeric values, conflicting events and unsupported operations.
+
+Apply events only to isolated simulation state.
+
+Never execute arbitrary code supplied through scenarios.
+
+## 5. Graph construction
+
+Implement the simulation graph using NetworkX where appropriate.
+
+Use the canonical direction:
+
+Provider → Dependent.
+
+Separate operational dependencies from administrative and containment relationships.
+
+Preserve distinct parallel relationships where required.
+
+Validate all graph references and dependency groups.
+
+Use deterministic processing order.
+
+## 6. Baseline calculation
+
+Calculate actual organisational performance before scenario events are applied.
+
+Include:
+
+- Available capacity.
+- Required capacity.
+- Allocated capacity.
+- Uncovered demand.
+- Service coverage.
+- Resource utilisation.
+- Dependency satisfaction.
+- Operational states.
+
+Do not assume the baseline has 100 percent coverage.
+
+Distinguish existing shortages from scenario-induced consequences.
+
+## 7. Dependency evaluation
+
+Implement the approved dependency semantics:
+
+- ALL.
+- ANY.
+- THRESHOLD.
+- WEIGHTED, only if approved for MVP.
+- OPTIONAL, only if approved for MVP.
+
+Evaluate alternative providers and redundancy.
+
+Do not automatically mark all downstream nodes as unavailable.
+
+A service with a functioning eligible backup provider may remain operational.
+
+Clearly distinguish satisfied, partially satisfied, unsatisfied and unsupported dependency conditions.
+
+## 8. Shared resource allocation
+
+Implement mathematically valid shared resource allocation.
+
+Enforce:
+
+- Provider allocation cannot exceed available provider capacity.
+- Dependent allocation cannot exceed demand unless explicitly permitted.
+- Incompatible capacity units cannot be combined.
+- Resource qualifications and eligibility must be respected.
+- Allocations must be non-negative.
+
+Consider maximum flow, minimum-cost flow or another suitable deterministic allocation algorithm.
+
+Use OR-Tools only where justified by the approved constraints.
+
+If using a greedy algorithm, document its limitations and do not claim global optimality.
+
+Define deterministic tie-breaking.
+
+Use consistent numerical precision.
+
+## 9. Mathematical metrics
+
+Implement:
+
+Uncovered demand = max(0, required demand - allocated capacity).
+
+Service coverage = allocated capacity / required demand × 100.
+
+Resource utilisation = allocated capacity / available provider capacity × 100.
+
+Coverage change = simulated coverage - baseline coverage.
+
+Define explicit zero-demand and zero-capacity behaviour.
+
+Distinguish percentage-point changes from relative percentage changes.
+
+Count affected entities uniquely.
+
+Calculate financial metrics only when supported by actual modelled data.
+
+Do not claim timetable feasibility unless timetable constraints are implemented.
+
+## 10. Cascading consequences
+
+Implement direct and indirect impact propagation.
+
+Record:
+
+- Directly changed entities.
+- Affected downstream entities.
+- Operational state changes.
+- Dependency satisfaction changes.
+- Capacity shortages.
+- Service coverage changes.
+- Propagation steps.
+- Actual causal relationships.
+
+Separate graph reachability from actual consequences.
+
+Handle circular operational dependencies according to the approved cycle policy.
+
+Prevent infinite loops and uncontrolled resource consumption.
+
+Return explicit errors or warnings for unsupported or non-convergent configurations.
+
+## 11. Explainable results
+
+Generate deterministic causal explanations.
+
+Each impact should identify:
+
+- Affected entity.
+- Previous state.
+- Resulting state.
+- Triggering scenario event.
+- Relevant upstream resources.
+- Evaluated dependency rule.
+- Required capacity.
+- Allocated capacity.
+- Shortage.
+- Relevant causal path.
+
+Explanations must derive from actual calculations.
+
+Do not invent causal relationships or require AI-generated explanations.
+
+## 12. FastAPI integration
+
+Implement approved versioned internal endpoints, including:
+
+- GET /health
+- POST /v1/validate-graph
+- POST /v1/simulate
+
+Implement Pydantic request and response validation.
+
+Enforce internal authentication, input limits, graph size limits, execution safeguards and structured error handling.
+
+Return versioned simulation results containing baseline metrics, outcome metrics, impacts, allocations, dependency evaluations, causal paths, warnings and execution metadata.
+
+Keep deterministic result content separate from variable execution metadata.
+
+Do not expose confidential service configuration.
+
+## 13. Laravel integration
+
+Implement:
+
+- Scenario persistence.
+- Snapshot creation and retrieval.
+- Simulation run creation.
+- Secure FastAPI communication.
+- Run status tracking.
+- Response validation.
+- Result persistence.
+- Failure handling.
+- Simulation history.
+- Safe retry and idempotency behaviour where approved.
+
+Use the approved synchronous or queued execution architecture.
+
+Enforce organisation-level authorisation for snapshots, scenarios, runs and results.
+
+Do not persist malformed results as successful simulations.
+
+## 14. Minimal verification interface
+
+Provide a functional interface for testing the simulation engine.
+
+Allow an authorised user to:
+
+1. Select the demonstration organisation.
+2. Select a hypothetical event.
+3. Select affected entities.
+4. Run the simulation.
+5. View baseline and outcome metrics.
+6. Inspect actual capacity shortages.
+7. Inspect causal explanations.
+
+Use the existing ImpactNexus design system.
+
+Follow semantic colour tokens and approved component variants.
+
+Support light and dark modes.
+
+Ensure text, badges, controls and graph states remain readable.
+
+Do not build the complete Impact Studio interface yet.
+
+## 15. Independent correctness fixtures
+
+Implement and execute the following essential test cases.
+
+### Teacher shortage
+
+Teacher A: 15 available weekly periods.
+
+Teacher B: 15 available weekly periods.
+
+Teacher C: 10 available weekly periods.
+
+Class 10 Mathematics: 12 required periods.
+
+Class 9 Mathematics: 18 required periods.
+
+Eligibility:
+
+- Teacher A serves Class 10.
+- Teacher B serves both classes.
+- Teacher C serves Class 9.
+
+Scenario: Teacher A becomes unavailable.
+
+Expected maximum coverage under the capacity-only model:
+
+- Required periods: 30.
+- Allocated periods: 25.
+- Uncovered periods: 5.
+- Coverage: 83.3333 percent.
+
+Teacher B must never be allocated more than 15 periods.
+
+### Redundant server
+
+An application depends on either a primary or backup server.
+
+When the primary server becomes unavailable, the application should remain operational if the backup satisfies the dependency.
+
+### Required dependency
+
+Verify the correct outcome when a required database becomes unavailable.
+
+### Qualification restriction
+
+Verify that an unqualified resource cannot be allocated to an incompatible dependent.
+
+### Baseline shortage
+
+Verify that existing shortages are calculated before hypothetical changes.
+
+### Circular dependency
+
+Verify safe termination according to the approved policy.
+
+### Invalid units
+
+Verify that incompatible capacity units are rejected.
+
+### Determinism
+
+Verify equivalent results across repeated executions with identical inputs.
+
+### Snapshot isolation
+
+Verify that snapshots and live organisational data remain unchanged.
+
+Do not hardcode these expected outputs into production implementation.
+
+## 16. Automated verification
+
+Implement and execute relevant Python, Laravel and integration tests.
+
+Verify:
+
+- Graph validation.
+- Scenario validation.
+- Dependency semantics.
+- Shared capacity constraints.
+- Resource eligibility.
+- Cascading consequences.
+- Numerical correctness.
+- Causal explanations.
+- Snapshot immutability.
+- Deterministic results.
+- Invalid input handling.
+- Service authentication.
+- Cross-tenant isolation.
+- Error handling.
+- Simulation result persistence.
+
+Perform real Laravel-to-FastAPI integration verification where possible.
+
+Distinguish mocked verification from live integration testing.
+
+Run frontend type checking and production compilation if frontend files change.
+
+Do not weaken tests to obtain passing results.
+
+## 17. Competition capability usage
+
+Maintain alignment with the judging criteria:
+
+- Lifecycle Coverage and Depth: 30 marks.
+- Codex Capability Use and Fit: 25 marks.
+- Model and Reasoning-Effort Discipline: 20 marks.
+- Working Result and Engineering Craft: 15 marks.
+- Problem Worth Solving and Originality: 10 marks.
+
+Use appropriate capabilities for:
+
+- Repository exploration.
+- Multi-file implementation.
+- Terminal execution.
+- Mathematical correctness testing.
+- Debugging.
+- Independent code review.
+- Algorithm comparison using isolated worktrees, if useful and available.
+
+If comparing allocation algorithms, use identical fixtures and correctness criteria.
+
+Record actual outcomes and selection rationale.
+
+Do not manufacture capability usage.
+
+## 18. Model discipline
+
+Recommended reasoning effort:
+
+- High for graph algorithms and mathematical correctness.
+- Medium for routine Laravel integration.
+- Extra High only when justified by unresolved complex algorithmic problems.
+
+Record the exact model and reasoning effort actually used.
+
+Do not confuse recommendations with verified settings.
+
+If unavailable, leave the actual settings pending developer confirmation.
+
+## 19. Documentation and evidence
+
+Create or update relevant documents covering:
+
+- Nexus Engine implementation.
+- Snapshot architecture.
+- Capacity allocation.
+- Dependency propagation.
+- Causal explanations.
+- Correctness test results.
+- Known limitations.
+- Milestone 4.3 review.
+
+Update:
+
+- AGENTS.md where justified.
+- README.md.
+- DEVELOPMENT_STATUS.md.
+- Requirements traceability matrix.
+- evidence/MODEL_USAGE.md.
+- evidence/CAPABILITY_USAGE.md.
+- evidence/HUMAN_DECISIONS.md.
+- evidence/RUBRIC_MAPPING.md.
+
+Create the next appropriately numbered session evidence entry.
+
+Record actual prompts, settings, commands, errors, debugging decisions, tests, results and Git commits.
+
+Capture genuine evidence where available.
+
+Never fabricate test results, screenshots or model information.
+
+## 20. Git workflow
+
+Use meaningful local commits for actual implementation.
+
+Suggested messages:
+
+- feat: implement immutable simulation snapshots
+- feat: implement deterministic dependency evaluation
+- feat: implement constrained resource allocation
+- feat: calculate cascading impacts and causal explanations
+- feat: integrate Nexus Engine with Laravel
+- test: verify simulation correctness and isolation
+
+Review changes before committing.
+
+Preserve existing Git history.
+
+Do not automatically push or deploy.
+
+## 21. Completion checkpoint
+
+Provide a final report containing:
+
+1. Previous milestone verification.
+2. Implemented simulation functionality.
+3. Actual allocation algorithm.
+4. Supported dependency semantics.
+5. Mathematical correctness results.
+6. Circular dependency policy.
+7. Snapshot immutability results.
+8. Laravel–FastAPI integration status.
+9. Actual automated test results.
+10. Security verification.
+11. Performance observations.
+12. UI design-system compliance.
+13. Competition evidence references.
+14. Actual model and reasoning effort.
+15. Git commit references.
+16. Known limitations and blockers.
+17. Demonstration instructions.
+18. Readiness for Milestone 4.4 — Impact Studio.
+
+Do not mark unverified criteria as passed.
+
+Do not implement advanced recovery optimisation, reverse simulation or optional AI features yet.
+
+Begin implementation now.
+
+Stop at the Milestone 4.3 human approval checkpoint.
+
+Do not proceed to Milestone 4.4 without developer approval.

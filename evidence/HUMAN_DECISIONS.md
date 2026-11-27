@@ -13,4 +13,6 @@
 | 2026-11-27 | Confirmed the continuation of the Build brief, including Compose and actual verification. Approved GPT-6.2 Sol at High as the recommendation, with actual settings pending if unverified. Required approval for Milestone 4.2 and limited 4.1 to local implementation and commits. | [Session 008](sessions/008-milestone-4-1-foundation.md#developer-decisions) |
 | 2026-11-27 | Approved Milestone 4.1 and authorised the 4.2 prerequisite work. | [Session 011](sessions/011-milestone-4-2-nexus-graph.md) |
 
+| 2026-11-27 | Directed 4.3 to begin after prerequisite verification, accepted the recommended settings and reserved approval for 4.4. | [Brief](sessions/013-original-prompt.txt) · [Session 013](sessions/013-milestone-4-3-nexus-engine.md) |
+
 Pending inputs include the exact deadline and workshop materials, actual remaining hours and actual Codex settings.

@@ -14,4 +14,6 @@
 | [010](sessions/010-nexus-engine-preflight.md) | Codex desktop | Pending developer confirmation | Pending developer confirmation | Suggested Astra High for engine correctness and Sol Medium for routine integration. The session performed prerequisite verification. |
 | [011](sessions/011-milestone-4-2-nexus-graph.md) | Codex desktop | Pending developer confirmation | Pending developer confirmation | Sol Medium recommended for graph implementation, with High reserved for complex tenant constraints. |
 
+| [013](sessions/013-milestone-4-3-nexus-engine.md) | Codex desktop | Pending developer confirmation | Pending developer confirmation | Developer accepted the recommendation of GPT‑6.2 Astra at High for mathematical correctness and GPT‑6.2 Sol at Medium for routine integration. Actual selection and any deviation remain unverified. |
+
 Record the displayed model and effort once confirmed. Recommend lower effort for routine editing, medium for standard implementation and high for architecture, simulation, difficult debugging or security review. Record the rationale for extra-high effort when used.

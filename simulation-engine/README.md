@@ -1,6 +1,6 @@
 # Nexus Engine
 
-Nexus Engine is ImpactNexus's private FastAPI service. It implements the authenticated readiness contract. Simulation algorithms belong to Milestone 4.3.
+Nexus Engine is ImpactNexus's private FastAPI service. It implements authenticated readiness, graph validation and deterministic simulation on immutable snapshots. Laravel owns access, run history and result persistence. See the [Milestone 4.3 implementation](../docs/04-build/NEXUS_ENGINE_IMPLEMENTATION.md).
 
 ## Run locally on Windows
 

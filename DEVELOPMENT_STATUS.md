@@ -4,14 +4,14 @@
 
 | Item | Status |
 | --- | --- |
-| Lifecycle stage | Stage 4 — Build, Milestone 4.2 awaiting developer approval |
-| Authorised work | Developer approved Milestone 4.1 and authorised Nexus Graph. Review the verified 4.2 work before authorising Milestone 4.3. |
+| Lifecycle stage | Stage 4 — Build, Milestone 4.3 awaiting developer approval |
+| Authorised work | Developer approved Milestone 4.1 and directed Milestone 4.3 to begin after verifying the foundation, graph and theme prerequisites. |
 | Stage 3 approval | The developer approved the design package subject to completeness, verified at the [Design checkpoint](docs/03-design/STAGE_REVIEW.md). [Build brief](evidence/sessions/008-original-prompt.txt). Local commit `fe29225` records the approved design. |
 | Stage 1 approval | Developer approved the finalised findings and project direction in the [approval brief](evidence/sessions/005-original-prompt.txt). Local commit `ff0e95f` records the approved discovery. |
 | Discovery work | Nine [Stage 1 deliverables](docs/01-understand/README.md), including expanded alternatives research, assumptions and a [review checkpoint](docs/01-understand/STAGE_REVIEW.md). |
 | Problem evidence | Developer experience with school management and institutional asset applications. Teacher unavailability and infrastructure failure are representative scenarios. A verified operational incident and measured baseline remain open. |
 | Feasibility | The prior estimate was 80–110 hours for a full four weeks. The [revised roadmap](docs/REMAINING_ROADMAP.md) forecasts 60–81 remaining work hours including contingency. Actual available hours and the official entrant deadline are unconfirmed. |
-| Architecture | Implemented the integrated Laravel/Inertia/React foundation on PostgreSQL, with a private authenticated FastAPI readiness service and locked dependencies. Versioned simulation and immutable inputs remain in the approved Design. |
+| Architecture | Implemented the integrated Laravel/Inertia/React foundation on PostgreSQL, with a private authenticated FastAPI simulation service, immutable tenant snapshots and locked dependencies. |
 | Planning deliverables | [SRS](docs/02-plan/SRS.md), [MVP scope](docs/02-plan/MVP_SCOPE.md), stories, modules, backlog, roadmap, risks, acceptance criteria, [traceability](docs/02-plan/REQUIREMENTS_TRACEABILITY.md), test plan, demo, Codex usage plan and [review checkpoint](docs/02-plan/STAGE_REVIEW.md). |
 | Design deliverables | [Architecture](docs/03-design/ARCHITECTURE.md), [schema and ERD](docs/03-design/DATABASE_SCHEMA.md), engine and contracts, [fixture](docs/03-design/DEMO_DATA_DESIGN.md), UI/UX, defensive controls, test strategy, repository blueprint and [review checkpoint with ADRs](docs/03-design/STAGE_REVIEW.md). |
 | Verification and evidence | [Session 008](evidence/sessions/008-milestone-4-1-foundation.md) records 35 Laravel tests, seven engine tests on two Python runtimes, frontend checks, browser and live health checks. Local foundation commit `eb44c16`. Actual model and effort are pending confirmation. |
@@ -22,4 +22,5 @@
 | Nexus Engine preflight | [Session 010](evidence/sessions/010-nexus-engine-preflight.md) confirmed native readiness and recorded the graph gap at the previous audit baseline. |
 | Nexus Graph | [Milestone 4.2 implementation](docs/04-build/NEXUS_GRAPH_IMPLEMENTATION.md) is locally verified in commit `1ded1cd`. [Session 011](evidence/sessions/011-milestone-4-2-nexus-graph.md) records 42 Laravel tests, 282 assertions, frontend checks and browser verification. |
 | Appearance verification | [Session 012](evidence/sessions/012-nexus-graph-dark-mode.md) records the tested dark palette and live System switching. |
-| Next checkpoint | Developer review of Milestone 4.2 before Nexus Engine work. |
+| Nexus Engine | [Milestone 4.3 implementation](docs/04-build/NEXUS_ENGINE_IMPLEMENTATION.md) delivers immutable snapshots, deterministic shared allocation and simulation history. [Review and test evidence](docs/04-build/MILESTONE_4_3_REVIEW.md). |
+| Next checkpoint | Developer approval of Milestone 4.3 before Milestone 4.4 — Impact Studio. |
