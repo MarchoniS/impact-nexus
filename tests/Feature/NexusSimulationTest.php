@@ -124,6 +124,18 @@ class NexusSimulationTest extends TestCase
         Http::assertSentCount(2);
     }
 
+    public function test_engine_connection_failure_preserves_the_run_without_a_result(): void
+    {
+        [$org, $server] = $this->workspace('north-school');
+        $this->configureEngine();
+        Http::fake(['*/v1/simulate' => Http::failedConnection()]);
+
+        $this->post(route('organizations.simulations.store', $org), $this->submission($server))->assertRedirect();
+        $this->assertDatabaseHas('simulation_runs', ['org_id' => $org->id, 'state' => 'failed', 'error_code' => 'engine_unavailable']);
+        $this->assertDatabaseCount('snapshots', 1);
+        $this->assertDatabaseEmpty('simulation_results');
+    }
+
     private function workspace(string $slug): array
     {
         $this->actingAs(User::factory()->create());

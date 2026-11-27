@@ -166,7 +166,7 @@ def test_bad_hash_or_duplicate_event_is_rejected():
         run(payload)
 
 
-def test_api_authentication_limits_contracts_and_result():
+def test_api_authentication_limits_contracts_and_result(monkeypatch: pytest.MonkeyPatch):
     token = "simulation-test-only-secret-00000000"
     headers = {"Authorization": f"Bearer {token}"}
     app.dependency_overrides[get_settings] = lambda: Settings(token=SecretStr(token))
@@ -185,6 +185,14 @@ def test_api_authentication_limits_contracts_and_result():
             response = client.post("/v1/simulate", json=payload, headers=headers)
             assert response.status_code == 200
             assert response.json()["outcome"]["pools"][0]["served"] == 25
+            mismatch = client.post("/v1/simulate", json={**payload, "expected_engine_version": "incompatible"}, headers=headers)
+            assert mismatch.status_code == 409
+            assert mismatch.json()["code"] == "version_mismatch"
+            with monkeypatch.context() as clock:
+                clock.setattr("app.api.simulation.monotonic", lambda: monotonic() - 10)
+                expired = client.post("/v1/simulate", json=payload, headers=headers)
+            assert expired.status_code == 504
+            assert expired.json()["code"] == "deadline_exceeded" and expired.json()["retryable"] is True
             payload["scenario"]["events"][0]["action"] = "increase_capacity"
             assert client.post("/v1/simulate", json=payload, headers=headers).status_code == 422
     finally:
