@@ -8,5 +8,6 @@
 | 2026-11-27 | Reopened Understand to finalise and review the discovery findings. Required renewed explicit approval before Plan resumes. Reconfirmed project identity, preferred stack for Design validation and a workflow without an external AI API key. | [Finalisation brief](sessions/004-stage-1-finalisation.md) |
 | 2026-11-27 | Stated Medium as the intended effort for discovery consolidation. Asked to mark actual model and effort pending and proceed. | [Settings response](sessions/004-stage-1-finalisation.md#developer-input) |
 | 2026-11-27 | Approved the finalised Stage 1 findings and ImpactNexus direction. Authorised a local Stage 1 commit and Stage 2 planning. Reconfirmed the preferred stack, proposed MVP priority boundaries and the Design approval gate. | [Approval brief](sessions/005-original-prompt.txt) |
+| 2026-11-27 | Approved Stage 2 subject to checking the documents and acceptance criteria. Requested a local Stage 2 commit and authorised Design. Required explicit approval before Build. | [Design brief](sessions/006-original-prompt.txt) |
 
-Pending inputs include Stage 2 approval, the exact deadline and workshop materials, actual remaining hours and actual Codex settings.
+Pending inputs include Stage 3 approval, the exact deadline and workshop materials, actual remaining hours and actual Codex settings.

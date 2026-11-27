@@ -1,0 +1,1022 @@
+# ImpactNexus — Stage 3: System Design and Architecture
+
+## 1. Role and project context
+
+Act as a principal software architect, database architect, simulation algorithm engineer, senior Laravel and React developer, UI/UX designer and application security architect.
+
+We are developing ImpactNexus for the GeeksforGeeks Build with Codex One-Month Build Challenge.
+
+Project name: ImpactNexus
+
+Tagline: See the impact. Shape the outcome.
+
+ImpactNexus is an explainable organisational digital twin and decision intelligence platform that allows organisations to simulate hypothetical changes, understand cascading consequences and evaluate recovery strategies.
+
+I approve the Stage 2 planning deliverables, subject to verification that the required documents and acceptance criteria are complete.
+
+Record my approval, update the human decision log and create a meaningful local Git commit for Stage 2.
+
+If Stage 2 contains unresolved blockers, report them before proceeding.
+
+## 2. Inspect existing project context
+
+Read and follow:
+
+- AGENTS.md
+- README.md
+- DEVELOPMENT_STATUS.md
+- All documents under docs/01-understand/
+- All documents under docs/02-plan/
+- Existing evidence records
+- Human decision logs
+- Requirements traceability matrix
+- Git history
+
+Treat approved requirements as the source of truth.
+
+Do not silently change requirements or expand the MVP.
+
+## 3. Technology stack validation
+
+The preferred technology stack is:
+
+### Main application
+
+- Laravel
+- PHP
+- Inertia.js
+- React
+- TypeScript
+- Vite
+
+### Frontend
+
+- Tailwind CSS
+- shadcn/ui
+- React Flow (@xyflow/react)
+- Recharts
+- ELK.js
+- Lucide React
+
+### Simulation engine
+
+- Python
+- FastAPI
+- Pydantic
+- NetworkX
+- Google OR-Tools
+
+### Database
+
+- PostgreSQL
+
+### Background processing
+
+- Laravel database queues initially
+- Redis only when justified
+
+### Testing
+
+- Pest or PHPUnit
+- Pytest
+- Vitest where appropriate
+- Playwright
+
+### Infrastructure
+
+- Docker
+- Docker Compose
+- GitHub Actions
+- Railway-compatible deployment
+
+### Optional AI
+
+- OpenAI API
+- Structured scenario generation
+- Explainable result interpretation
+
+Evaluate the preferred stack against relevant alternatives.
+
+Compare:
+
+- Inertia.js versus a separate React SPA.
+- React versus Flutter Web.
+- Python simulation service versus PHP-only simulation.
+- PostgreSQL versus a dedicated graph database.
+- Database queues versus Redis.
+- Modular monolith versus multiple microservices.
+
+Consider development time, maintainability, performance, deployment complexity, security and future extensibility.
+
+Verify compatible and maintained package versions using official documentation where available.
+
+Document the architectural rationale in ADRs.
+
+Do not introduce unnecessary technologies.
+
+## 4. System architecture
+
+Design a modular Laravel application with an independent Python FastAPI simulation engine.
+
+Laravel must own:
+
+- Authentication.
+- Authorisation.
+- Organisation management.
+- Entity and relationship persistence.
+- Data import.
+- Scenario management.
+- Snapshot creation.
+- Simulation orchestration.
+- Result persistence.
+- Audit logging.
+- Optional AI integration.
+
+React must own:
+
+- Interactive dashboards.
+- Dependency graph visualisation.
+- Entity and relationship editing.
+- Simulation workspace.
+- Impact visualisation.
+- Scenario comparison.
+- Recovery plan presentation.
+
+Python must own:
+
+- Graph construction.
+- Dependency evaluation.
+- Capacity calculations.
+- Cascading impact propagation.
+- Constraint evaluation.
+- Recovery optimisation.
+- Reverse simulation.
+
+Python must not modify Laravel's application database directly.
+
+Design the following Mermaid diagrams:
+
+- System context diagram.
+- Container architecture diagram.
+- Component architecture diagram.
+- Simulation execution sequence diagram.
+- Data import sequence diagram.
+- AI scenario interpretation sequence diagram.
+- Deployment architecture diagram.
+- Trust boundary diagram.
+
+Document the responsibilities and communication boundaries of every component.
+
+## 5. Database architecture
+
+Design a generic organisation-independent data model.
+
+Consider the following tables:
+
+- users
+- organizations
+- organization_users
+- entity_types
+- entity_type_attributes
+- entities
+- relationship_types
+- relationships
+- simulation_rules
+- rule_versions
+- data_sources
+- data_imports
+- snapshots
+- snapshot_entities
+- snapshot_relationships
+- scenarios
+- scenario_events
+- simulation_runs
+- simulation_results
+- simulation_impacts
+- recovery_plans
+- recovery_actions
+- risk_assessments
+- scenario_comparisons
+- industry_templates
+- audit_logs
+
+Review whether each table is necessary for the approved MVP.
+
+Avoid overengineering.
+
+For every approved table, define:
+
+- Purpose.
+- Column names.
+- PostgreSQL data types.
+- Primary keys.
+- Foreign keys.
+- Nullable fields.
+- Default values.
+- Unique constraints.
+- Check constraints.
+- Indexes.
+- Organisation ownership.
+- Deletion behaviour.
+- Data retention considerations.
+
+Use JSONB for flexible entity attributes where justified.
+
+Use UUID identifiers where appropriate.
+
+Design composite constraints or other appropriate safeguards to prevent cross-organisation relationships.
+
+Create a complete Mermaid entity relationship diagram.
+
+Do not create actual Laravel migration files during this stage.
+
+## 6. Generic entity model
+
+Design an extensible entity structure capable of representing:
+
+- Organisations.
+- Departments.
+- Employees.
+- Teachers.
+- Student groups.
+- Classrooms.
+- Courses.
+- Activities.
+- Servers.
+- Network equipment.
+- Software services.
+- Databases.
+- Facilities.
+- Budgets.
+- Suppliers.
+
+Each entity should support configurable attributes, capacity, capacity unit, operational state and criticality.
+
+Do not create separate core database tables for every industry-specific entity.
+
+Define validation rules for dynamic attributes.
+
+Document how industry templates will provide entity types and attribute definitions.
+
+Design a method to extend the platform without modifying the core simulation architecture.
+
+## 7. Dependency modelling
+
+Define a consistent directed dependency graph.
+
+For operational dependencies, use:
+
+Provider → Dependent
+
+For example:
+
+Teacher → Mathematics Class → Academic Service
+
+Distinguish:
+
+- Operational dependency relationships.
+- Administrative relationships.
+- Containment relationships.
+- Financial relationships.
+- Resource allocation relationships.
+
+Administrative or containment relationships must not automatically propagate operational failures.
+
+Define dependency groups and semantics:
+
+### ALL
+
+Every required provider must satisfy its dependency condition.
+
+### ANY
+
+At least one eligible provider must satisfy the dependency condition.
+
+### THRESHOLD
+
+Combined allocated capacity must meet the required threshold.
+
+### WEIGHTED
+
+Providers contribute explicitly defined proportions.
+
+### OPTIONAL
+
+Provider unavailability may cause degradation without necessarily causing complete failure.
+
+Define:
+
+- Dependency direction.
+- Relationship strength.
+- Required capacity.
+- Provider eligibility.
+- Alternative providers.
+- Redundancy.
+- Shared resource constraints.
+- Propagation behaviour.
+- Dependency grouping.
+- Relationship validation.
+
+Document which semantics are required for the MVP and which can be postponed.
+
+## 8. Nexus Engine — Mathematical simulation design
+
+Design the deterministic simulation algorithm before implementation.
+
+The algorithm must:
+
+1. Validate the organisation snapshot.
+2. Construct a directed dependency graph.
+3. Calculate baseline metrics.
+4. Apply hypothetical scenario events to an isolated state.
+5. Determine directly affected entities.
+6. Identify potentially affected downstream entities.
+7. Evaluate actual dependency conditions.
+8. Allocate shared resources.
+9. Calculate available and uncovered capacity.
+10. Propagate secondary consequences.
+11. Handle circular dependencies safely.
+12. Calculate final service metrics.
+13. Generate causal explanations.
+14. Return structured and reproducible results.
+
+Do not simply mark every descendant of a failed node as unavailable.
+
+A dependent entity may remain operational because of redundant providers or available replacement capacity.
+
+Define mathematical formulas for:
+
+- Available capacity.
+- Required capacity.
+- Allocated capacity.
+- Capacity shortage.
+- Service coverage.
+- Resource utilisation.
+- Dependency satisfaction.
+- Affected resource counts.
+- Financial impact where supported.
+- Recovery cost.
+- Remaining risk where supported.
+
+Document all units, rounding rules and aggregation behaviour.
+
+Never combine incompatible units.
+
+Ensure a provider's capacity cannot be allocated multiple times beyond its available capacity.
+
+Define deterministic tie-breaking rules when multiple valid allocations exist.
+
+Use graph algorithms where appropriate.
+
+Describe expected time and space complexity.
+
+Provide pseudocode for the complete simulation workflow.
+
+## 9. Circular dependency handling
+
+Design a safe strategy for cyclic graphs.
+
+Consider:
+
+- Strongly connected components.
+- Dependency cycle validation.
+- Fixed-point iteration where justified.
+- Maximum iteration limits.
+- Convergence detection.
+- Explicit warnings for unsupported or non-convergent cycles.
+
+Do not allow infinite loops.
+
+Do not silently return apparently successful results when the simulation has failed to converge.
+
+Document the chosen approach and its limitations.
+
+## 10. Immutable simulation snapshots
+
+Design a snapshot system that preserves:
+
+- Entity states.
+- Relationships.
+- Capacity values.
+- Relevant attributes.
+- Applicable simulation rules.
+- Rule versions.
+- Snapshot creation timestamp.
+- Engine version or compatibility information.
+
+Simulations must never modify the original organisation state.
+
+Define:
+
+- Snapshot creation.
+- Snapshot validation.
+- Snapshot hashing where appropriate.
+- Snapshot versioning.
+- Snapshot immutability enforcement.
+- Snapshot retrieval.
+- Simulation reproducibility.
+- Data retention.
+
+The same snapshot, scenario, engine version and configuration must produce equivalent deterministic simulation results, excluding execution metadata such as timestamps.
+
+## 11. Scenario schema
+
+Define a versioned JSON schema for scenarios.
+
+Support essential events such as:
+
+- Entity unavailability.
+- Entity restoration.
+- Capacity reduction.
+- Capacity increase.
+- Demand increase.
+- Demand reduction.
+- Relationship removal.
+- Relationship addition.
+- Resource reassignment.
+
+Example:
+
+```json
+{
+  "schema_version": "1.0",
+  "name": "Teacher shortage",
+  "events": [
+    {
+      "action": "set_unavailable",
+      "entity_ids": ["teacher-001", "teacher-002"]
+    }
+  ]
+}
+```
+
+Define validation rules for every supported event.
+
+Define how entity identifiers are resolved and authorised.
+
+Unknown actions and malformed events must be rejected.
+
+Do not support arbitrary executable code in scenario definitions.
+
+## 12. Simulation result schema
+
+Design a structured result schema containing:
+
+- Run identifier.
+- Snapshot identifier.
+- Engine version.
+- Schema version.
+- Execution status.
+- Baseline metrics.
+- Outcome metrics.
+- Direct impacts.
+- Indirect impacts.
+- Affected entities.
+- Causal paths.
+- Dependency evaluation results.
+- Resource allocation results.
+- Constraint violations.
+- Assumptions.
+- Warnings.
+- Recovery alternatives.
+- Execution metadata.
+
+Every impact must explain:
+
+- What changed.
+- Which entity was affected.
+- Which dependency or rule caused the impact.
+- Which upstream event contributed.
+- What measurable consequence occurred.
+
+Define error responses for invalid input, unsupported rules, execution timeout and non-convergence.
+
+## 13. Laravel–FastAPI communication
+
+Design secure versioned internal service contracts.
+
+Proposed endpoints:
+
+- GET /health
+- POST /v1/validate-graph
+- POST /v1/simulate
+- POST /v1/recovery/evaluate
+- POST /v1/optimize
+
+For each endpoint, define:
+
+- Purpose.
+- Request schema.
+- Response schema.
+- Validation rules.
+- Authentication requirements.
+- HTTP status codes.
+- Error responses.
+- Timeout behaviour.
+- Payload limits.
+- Idempotency requirements.
+
+Design Pydantic request and response contracts conceptually.
+
+Design Laravel service interfaces and orchestration responsibilities.
+
+The FastAPI service must not be publicly accessible without appropriate protection.
+
+Laravel must validate permissions before invoking the simulation service.
+
+Document whether the initial simulation execution should be synchronous or queued, based on the approved performance requirements.
+
+## 14. Nexus Recovery — Recovery optimisation
+
+Design a recovery engine that evaluates permitted actions such as:
+
+- Reassigning qualified available resources.
+- Redistributing workloads.
+- Hiring replacement staff.
+- Increasing capacity within permitted limits.
+- Activating backup infrastructure.
+- Rescheduling activities.
+- Reducing non-critical demand.
+
+Define:
+
+- Decision variables.
+- Objective functions.
+- Hard constraints.
+- Soft constraints.
+- Resource eligibility.
+- Maximum workloads.
+- Budget limits.
+- Recovery action costs.
+- Protected resources.
+
+Use Google OR-Tools only where it provides meaningful value.
+
+Design a simpler deterministic recovery evaluation approach as a fallback.
+
+Every recovery plan must be evaluated against the original snapshot and scenario.
+
+Distinguish:
+
+- Optimal.
+- Feasible.
+- Infeasible.
+- No solution found within search limits.
+
+Do not describe a recovery strategy as optimal unless the solver establishes optimality.
+
+## 15. Nexus Optimizer — Reverse simulation
+
+Design a bounded reverse simulation workflow.
+
+Example objective:
+
+Maintain at least 100% teaching coverage while staying within a defined additional staffing budget.
+
+Define:
+
+- Target metrics.
+- Permitted actions.
+- Search space.
+- Constraints.
+- Objective function.
+- Termination limits.
+- Candidate evaluation.
+- Result ranking.
+
+Focus on one demonstrable education optimisation problem.
+
+Do not attempt to design an unrestricted universal optimisation engine for the initial release.
+
+## 16. Synthetic education dataset
+
+Design a fictional school dataset containing:
+
+- Departments.
+- Teachers.
+- Teacher qualifications.
+- Subjects.
+- Classes.
+- Student groups.
+- Weekly teaching requirements.
+- Teacher capacities.
+- Financial costs.
+- Infrastructure.
+- Software services.
+- Backup resources.
+- Operational dependencies.
+
+Create two dataset levels:
+
+### Small correctness fixture
+
+A small dataset whose expected simulation results can be independently calculated by hand.
+
+### Full demonstration dataset
+
+A larger realistic synthetic organisation for the competition demonstration.
+
+Define exact expected results for the correctness fixture.
+
+Include cases covering:
+
+- Teacher unavailability.
+- Shared teaching capacity.
+- Qualified replacement teachers.
+- Redundant service providers.
+- Server failure.
+- Circular dependencies.
+- Infeasible recovery constraints.
+
+Document all assumptions.
+
+Do not use real student or employee information.
+
+## 17. UI/UX architecture
+
+Design a premium desktop-oriented web application with responsive secondary views.
+
+Brand identity:
+
+- Primary colour: Teal #0D9488.
+- Secondary colour: Indigo #6366F1.
+- Dark background: Slate #0F172A.
+- Success: Emerald.
+- Warning: Amber.
+- Danger: Rose.
+
+Main navigation:
+
+- Overview.
+- Nexus Graph.
+- Impact Studio.
+- Nexus Recovery.
+- Nexus Optimizer.
+- Nexus Compare.
+- Impact Radar.
+- Nexus Connect.
+- Simulation History.
+- Reports.
+- Settings.
+
+Design only pages required by approved MVP requirements as fully implemented navigation targets.
+
+Do not plan misleading placeholder pages.
+
+Create wireframes and interaction specifications for:
+
+1. Login and registration.
+2. Organisation selection.
+3. Overview dashboard.
+4. Entity management.
+5. Relationship management.
+6. Nexus Graph.
+7. Impact Studio.
+8. Simulation results.
+9. Recovery comparison.
+10. Simulation history.
+
+For each page, specify:
+
+- Purpose.
+- Layout.
+- Components.
+- User actions.
+- Data requirements.
+- Loading states.
+- Empty states.
+- Error states.
+- Accessibility requirements.
+- Responsive behaviour.
+
+Use reusable component patterns.
+
+## 18. Impact Studio design
+
+Impact Studio is the signature interface.
+
+Design a three-panel workspace.
+
+Left panel:
+
+- Scenario configuration.
+- Event selection.
+- Entity selection.
+- Simulation settings.
+- Optional natural-language input.
+- Run simulation action.
+
+Centre panel:
+
+- Interactive dependency graph.
+- Zoom and pan.
+- Impact propagation.
+- Affected nodes.
+- Causal paths.
+- Baseline and simulated states.
+- Timeline playback where supported.
+
+Right panel:
+
+- Operational impact.
+- Service coverage.
+- Capacity shortage.
+- Affected resources.
+- Recovery alternatives.
+- Cost comparison.
+- Causal explanation.
+- Assumptions and warnings.
+
+Define graph node states and accessible visual indicators.
+
+Design a method to inspect exactly why an entity was affected.
+
+Distinguish causal propagation steps from real-world elapsed time unless time is explicitly modelled.
+
+## 19. Security architecture
+
+Produce a threat model covering:
+
+- Authentication.
+- Session security.
+- Organisation-level authorisation.
+- Insecure direct object references.
+- Cross-tenant data exposure.
+- SQL injection.
+- XSS.
+- CSRF.
+- Unsafe file imports.
+- SSRF.
+- Prompt injection.
+- Internal service exposure.
+- Secret leakage.
+- Simulation resource exhaustion.
+- Unbounded graph processing.
+
+Define preventive controls and verification methods.
+
+Design organisation-scoped queries and Laravel policies.
+
+Explain how snapshots, scenarios, simulation runs and results are protected.
+
+Design internal service authentication and environment configuration.
+
+Treat AI and imported data as untrusted inputs.
+
+Document residual risks and limitations.
+
+## 20. Testing architecture
+
+Design automated test cases mapped to approved requirements.
+
+Include:
+
+### Laravel
+
+- Authentication.
+- Organisation membership.
+- Tenant isolation.
+- Entity management.
+- Relationship validation.
+- Snapshot creation.
+- Scenario validation.
+- Simulation orchestration.
+- Result persistence.
+
+### Python
+
+- Graph construction.
+- Dependency direction.
+- Direct consequences.
+- Indirect consequences.
+- ALL dependencies.
+- ANY dependencies.
+- Threshold dependencies.
+- Shared resource allocation.
+- Qualified provider selection.
+- Redundancy.
+- Cyclic graphs.
+- Deterministic execution.
+- Invalid units.
+- Recovery feasibility.
+- Non-convergence.
+- Invalid input.
+
+### Frontend
+
+- Graph interactions.
+- Scenario forms.
+- Simulation execution states.
+- Impact visualisation.
+- Result comparison.
+- Error handling.
+
+### End-to-end
+
+- Login.
+- Open demonstration organisation.
+- Explore dependency graph.
+- Create teacher-shortage scenario.
+- Execute simulation.
+- Inspect results.
+- Evaluate recovery alternatives.
+- Verify original organisation state is unchanged.
+
+Use independently calculated expected results.
+
+Document test fixtures and performance measurement methodology.
+
+Do not claim that application tests have passed when application code has not yet been implemented.
+
+## 21. Repository architecture
+
+Design the implementation structure using Laravel as the primary repository root.
+
+```text
+impact-nexus/
+├── app/
+│   ├── Models/
+│   ├── Actions/
+│   ├── Services/
+│   ├── Policies/
+│   ├── Jobs/
+│   └── Http/
+├── bootstrap/
+├── config/
+├── database/
+├── public/
+├── resources/
+│   ├── css/
+│   └── js/
+│       ├── components/
+│       ├── layouts/
+│       ├── pages/
+│       ├── hooks/
+│       ├── features/
+│       └── types/
+├── routes/
+├── simulation-engine/
+│   ├── app/
+│   │   ├── api/
+│   │   ├── engine/
+│   │   ├── algorithms/
+│   │   ├── optimizers/
+│   │   ├── schemas/
+│   │   └── main.py
+│   └── tests/
+├── tests/
+├── demo-data/
+├── docs/
+├── evidence/
+├── scripts/
+├── .github/workflows/
+├── AGENTS.md
+├── README.md
+├── DEVELOPMENT_STATUS.md
+└── docker-compose.yml
+```
+
+Adjust the proposed structure to match the selected Laravel starter kit conventions.
+
+Preserve existing documentation and evidence.
+
+Do not initialise application frameworks yet.
+
+## 22. Architectural Decision Records
+
+Create ADRs for significant design decisions.
+
+At minimum:
+
+- ADR-001: Technology stack.
+- ADR-002: Laravel and Inertia.js architecture.
+- ADR-003: Independent Python simulation engine.
+- ADR-004: PostgreSQL and generic entity modelling.
+- ADR-005: Directed dependency graph semantics.
+- ADR-006: Deterministic simulation and resource allocation.
+- ADR-007: Immutable snapshots.
+- ADR-008: Recovery optimisation approach.
+- ADR-009: Optional AI boundaries.
+- ADR-010: Security and tenant isolation.
+- ADR-011: Deployment architecture.
+
+Each ADR must contain:
+
+- Context.
+- Decision.
+- Alternatives considered.
+- Advantages.
+- Disadvantages.
+- Consequences.
+- Status.
+- Related requirements.
+
+Do not fabricate developer approval.
+
+## 23. Required design deliverables
+
+Create or update:
+
+- docs/03-design/ARCHITECTURE.md
+- docs/03-design/DATABASE_SCHEMA.md
+- docs/03-design/ERD.md
+- docs/03-design/ENTITY_MODEL.md
+- docs/03-design/DEPENDENCY_MODEL.md
+- docs/03-design/SIMULATION_ALGORITHM.md
+- docs/03-design/MATHEMATICAL_MODEL.md
+- docs/03-design/RULE_SEMANTICS.md
+- docs/03-design/SNAPSHOT_DESIGN.md
+- docs/03-design/SCENARIO_SCHEMA.md
+- docs/03-design/RESULT_SCHEMA.md
+- docs/03-design/API_CONTRACTS.md
+- docs/03-design/RECOVERY_OPTIMIZATION.md
+- docs/03-design/REVERSE_SIMULATION.md
+- docs/03-design/DEMO_DATA_DESIGN.md
+- docs/03-design/UI_UX_DESIGN.md
+- docs/03-design/SECURITY_DESIGN.md
+- docs/03-design/THREAT_MODEL.md
+- docs/03-design/TEST_STRATEGY.md
+- docs/03-design/IMPLEMENTATION_BLUEPRINT.md
+- docs/03-design/STAGE_REVIEW.md
+- docs/adr/
+
+Consolidate closely related documents if doing so improves maintainability and traceability.
+
+Update AGENTS.md to reflect accepted architectural decisions and clearly mark proposed decisions awaiting approval.
+
+Update DEVELOPMENT_STATUS.md and the requirements traceability matrix.
+
+## 24. Competition evidence
+
+Create the next appropriately numbered Stage 3 evidence entry.
+
+Record:
+
+- Actual prompt.
+- Actual model and reasoning effort.
+- Actual capabilities used.
+- Architecture alternatives considered.
+- Decisions and rationale.
+- Diagrams produced.
+- Mathematical design decisions.
+- Security considerations.
+- Human decisions.
+- Files created or modified.
+- Verification performed.
+- Remaining risks.
+
+If the actual model and reasoning effort are unavailable, leave them pending developer confirmation.
+
+Do not fabricate test results, model usage, execution logs, screenshots or commit hashes.
+
+## 25. Stage 3 completion checkpoint
+
+Before marking Stage 3 ready for review, verify:
+
+- Architecture is consistent with approved requirements.
+- Database design supports the MVP.
+- Tenant isolation is enforceable.
+- Simulation algorithms are mathematically defined.
+- Shared capacity cannot be double-counted.
+- Dependency cycles are safely addressed.
+- Snapshot immutability is defined.
+- API contracts are complete.
+- Recovery evaluation is reproducible.
+- Synthetic correctness fixtures have expected outcomes.
+- UI wireframes support the primary demonstration.
+- Security controls are documented.
+- Requirements map to planned implementation and tests.
+- Implementation milestones fit the remaining competition timeline.
+
+At the end, provide:
+
+1. Executive summary.
+2. Final recommended technology stack.
+3. Architecture overview.
+4. Database design summary.
+5. Simulation algorithm summary.
+6. Recovery optimisation approach.
+7. UI/UX design summary.
+8. Security design summary.
+9. Major architectural decisions.
+10. Files created or modified.
+11. Risks and limitations.
+12. Questions requiring developer approval.
+13. Recommended implementation order.
+14. Suggested Git commit message.
+15. Readiness for Stage 4 — Build.
+
+## 26. Restrictions
+
+- Do not install Laravel yet.
+- Do not initialise React or FastAPI yet.
+- Do not create actual database migrations.
+- Do not implement production application code.
+- Do not silently expand the MVP.
+- Do not push to GitHub.
+- Do not fabricate evidence.
+- Do not proceed to Stage 4 without my explicit approval.
+
+Begin by verifying Stage 2 completion, recording the approved planning baseline and designing the ImpactNexus architecture.
+
+Stop at the Stage 3 human approval checkpoint.

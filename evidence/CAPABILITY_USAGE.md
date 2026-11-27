@@ -12,3 +12,6 @@
 | [004](sessions/004-stage-1-finalisation.md) | Repository and terminal inspection | Reviewed discovery, stage guidance and evidence against Git status and history. Checked documentation scope, links and repository consistency. |
 | [004](sessions/004-stage-1-finalisation.md) | Web search and source review | Reviewed product documentation and research on digital twins, decision intelligence, disruption, optimisation and operational risk. |
 | [004](sessions/004-stage-1-finalisation.md) | Structured developer input and multi-file editing | Recorded intended effort and pending settings. Updated discovery, review checkpoint and evidence. |
+| [005](sessions/005-stage-2-reconciliation.md) | Repository and terminal inspection | Verified the discovery deliverables, exact approval brief, documentation links, scope and planning consistency. |
+| [005](sessions/005-stage-2-reconciliation.md) | Local Git staging and commit | Reviewed the proposed Stage 1 set and recorded the approved discovery in `ff0e95f`. |
+| [005](sessions/005-stage-2-reconciliation.md) | Multi-file editing | Recorded approval, reconciled the existing Plan package and prepared the Design checkpoint. |

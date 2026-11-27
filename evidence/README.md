@@ -7,6 +7,7 @@ This pack records work performed during the ImpactNexus competition project. Dat
 - [002 — Stage 1 continuation](sessions/002-stage-1-continuation.md)
 - [003 — Stage 2 plan](sessions/003-stage-2-plan.md)
 - [004 — Stage 1 finalisation](sessions/004-stage-1-finalisation.md)
+- [005 — Stage 1 approval and Stage 2 reconciliation](sessions/005-stage-2-reconciliation.md)
 - [Model usage](MODEL_USAGE.md)
 - [Capability usage](CAPABILITY_USAGE.md)
 - [Human decisions](HUMAN_DECISIONS.md)
