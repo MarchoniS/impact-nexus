@@ -1,0 +1,1282 @@
+# ImpactNexus — Stage 4: Build
+## Milestone 4.3 — Nexus Engine: Deterministic Simulation and Cascading Impact Analysis
+
+## 1. Role and objective
+
+Act as a principal software engineer, graph algorithm specialist, mathematical simulation engineer, Python FastAPI developer, Laravel integration engineer and automated testing specialist.
+
+Implement Nexus Engine, the deterministic organisational simulation engine of ImpactNexus.
+
+We are developing ImpactNexus for the GeeksforGeeks Build with Codex One-Month Build Challenge.
+
+Project: ImpactNexus
+
+Tagline: See the impact. Shape the outcome.
+
+Nexus Engine must calculate the direct and indirect consequences of hypothetical organisational changes using actual graph data, resource capacities, dependency semantics and operational constraints.
+
+This is the core technical innovation of ImpactNexus.
+
+Do not implement an ordinary AI prediction engine.
+
+Do not use AI-generated numbers as simulation results.
+
+## 2. Verify the existing implementation
+
+Before modifying source code, inspect:
+
+- AGENTS.md
+- README.md
+- DEVELOPMENT_STATUS.md
+- All approved discovery documents
+- All approved planning documents
+- All approved architecture documents
+- Architectural Decision Records
+- docs/04-build/
+- Competition alignment audit
+- Remaining development roadmap
+- Requirements traceability matrix
+- Existing competition evidence
+- Laravel application
+- PostgreSQL migrations
+- Nexus Graph implementation
+- Existing Python FastAPI service
+- Synthetic education dataset
+- Existing correctness fixtures
+- Automated tests
+- Git history
+
+Verify Milestones 4.1 and 4.2.
+
+Confirm that:
+
+- Laravel and FastAPI communication works.
+- Generic entities exist.
+- Relationships are persisted.
+- Operational dependency direction is consistent.
+- Organisation-level authorisation exists.
+- Entity attributes and capacity units are validated.
+- The synthetic education graph is available.
+- Correctness fixtures are available.
+
+Do not automatically approve incomplete previous milestones.
+
+Resolve critical blockers affecting simulation implementation before proceeding.
+
+Follow the approved architecture rather than blindly recreating previously proposed data structures.
+
+## 3. Competition alignment
+
+Maintain alignment with the competition rubric:
+
+- Lifecycle Coverage and Depth: 30 marks.
+- Codex Capability Use and Fit: 25 marks.
+- Model and Reasoning-Effort Discipline: 20 marks.
+- Working Result and Engineering Craft: 15 marks.
+- Problem Worth Solving and Originality: 10 marks.
+
+Use High reasoning for mathematical modelling, shared resource allocation, dependency propagation and circular dependency handling.
+
+Use Medium reasoning for straightforward Laravel integration and routine implementation tasks where practical.
+
+Recommend Extra High reasoning only for sufficiently complex unresolved algorithmic problems.
+
+Record actual model settings and actual capabilities used.
+
+Never fabricate competition evidence.
+
+## 4. Implementation sequence
+
+Implement incrementally in the following order:
+
+1. Simulation contracts.
+2. Immutable snapshots.
+3. Scenario validation.
+4. Graph construction.
+5. Baseline calculations.
+6. Scenario event application.
+7. Dependency evaluation.
+8. Shared resource allocation.
+9. Cascading impact propagation.
+10. Causal explanations.
+11. Result generation.
+12. FastAPI endpoints.
+13. Laravel orchestration.
+14. Persistence and simulation history.
+15. Automated correctness tests.
+16. Integration verification.
+17. Documentation and evidence.
+
+Complete a small independently verifiable simulation before expanding the engine.
+
+## 5. Python simulation architecture
+
+Extend the existing simulation-engine directory.
+
+Suggested structure:
+
+```text
+simulation-engine/
+├── app/
+│   ├── api/
+│   ├── core/
+│   ├── schemas/
+│   │   ├── snapshot.py
+│   │   ├── scenario.py
+│   │   ├── result.py
+│   │   └── errors.py
+│   ├── engine/
+│   │   ├── graph_builder.py
+│   │   ├── state.py
+│   │   ├── simulator.py
+│   │   ├── event_processor.py
+│   │   ├── dependency_evaluator.py
+│   │   ├── capacity_allocator.py
+│   │   ├── propagation.py
+│   │   ├── metrics.py
+│   │   └── causal_analysis.py
+│   └── main.py
+├── tests/
+│   ├── fixtures/
+│   ├── unit/
+│   └── integration/
+└── pyproject.toml
+```
+
+Adapt this structure to the existing approved architecture.
+
+Do not introduce unnecessary abstractions.
+
+Keep simulation algorithms independent of FastAPI HTTP handlers.
+
+The core simulation function must be executable directly in Python tests without starting the HTTP service.
+
+Use:
+
+- Python type annotations.
+- Pydantic validation.
+- NetworkX where appropriate.
+- Explicit dependency semantics.
+- Deterministic ordering.
+- Clear error handling.
+- Independently testable functions.
+
+Avoid global mutable simulation state.
+
+## 6. Immutable snapshot system
+
+Implement immutable organisational snapshots.
+
+A snapshot must contain all information required to reproduce a simulation, including:
+
+- Snapshot identifier.
+- Organisation identifier.
+- Schema version.
+- Entities.
+- Entity attributes.
+- Operational states.
+- Capacities.
+- Demands.
+- Capacity units.
+- Relationships.
+- Dependency groups.
+- Dependency semantics.
+- Relevant rule versions.
+- Creation timestamp.
+- Snapshot content hash where approved.
+
+Use the database representation defined in the approved architecture.
+
+Implement only the tables required for the current design.
+
+Possible tables:
+
+- snapshots
+- snapshot_entities
+- snapshot_relationships
+- simulation_runs
+- simulation_results
+- simulation_impacts
+- scenarios
+- scenario_events
+
+If the approved architecture uses canonical JSONB snapshots rather than separate snapshot tables, follow that approach.
+
+Snapshot creation must:
+
+1. Verify organisation authorisation.
+2. Read a consistent organisational state.
+3. Validate references.
+4. Capture the required simulation attributes.
+5. Generate a stable content hash where applicable.
+6. Persist the immutable snapshot.
+
+Prevent snapshots from being modified after creation through ordinary application operations.
+
+Simulation execution must never modify live organisational entities.
+
+The Python engine must operate on an isolated simulation state.
+
+## 7. Snapshot schema
+
+Create a versioned Pydantic schema.
+
+Illustrative structure:
+
+```json
+{
+  "schema_version": "1.0",
+  "snapshot_id": "snapshot-001",
+  "organization_id": "organization-001",
+  "entities": [
+    {
+      "id": "teacher-a",
+      "type": "teacher",
+      "status": "active",
+      "capacity": 15,
+      "capacity_unit": "periods_per_week",
+      "attributes": {
+        "qualifications": ["Mathematics"]
+      }
+    }
+  ],
+  "relationships": [],
+  "dependency_groups": []
+}
+```
+
+Adapt the schema to approved project contracts.
+
+Validate:
+
+- Unique entity identifiers.
+- Relationship endpoint existence.
+- Supported entity states.
+- Non-negative capacities.
+- Non-negative demands.
+- Valid numerical values.
+- Compatible capacity units.
+- Valid dependency groups.
+- Supported dependency semantics.
+- Required attributes.
+- Input size limits.
+
+Reject invalid snapshots with structured errors.
+
+Do not silently correct invalid numerical inputs.
+
+## 8. Scenario architecture
+
+Implement validated simulation scenarios.
+
+A scenario must represent hypothetical changes to a snapshot.
+
+Support the approved MVP event types.
+
+Initially prioritise:
+
+- set_unavailable
+- set_available
+- reduce_capacity
+- increase_capacity
+- increase_demand
+- reduce_demand
+
+Implement additional approved events only when required.
+
+Possible future events:
+
+- remove_entity
+- add_entity
+- remove_relationship
+- add_relationship
+- reassign_resource
+- change_budget
+
+Example:
+
+```json
+{
+  "schema_version": "1.0",
+  "name": "Mathematics teacher shortage",
+  "events": [
+    {
+      "action": "set_unavailable",
+      "entity_ids": ["teacher-a"]
+    }
+  ]
+}
+```
+
+Define:
+
+- Event execution order.
+- Event validation.
+- Duplicate event handling.
+- Conflicting event handling.
+- Entity reference validation.
+- Capacity adjustment validation.
+- Unsupported event rejection.
+
+Do not permit executable expressions or arbitrary commands.
+
+A scenario must be applied only to isolated simulation state.
+
+## 9. Graph construction
+
+Implement directed graph construction using NetworkX.
+
+Use the approved canonical dependency direction:
+
+Provider → Dependent
+
+Example:
+
+Teacher → Teaching Activity → Academic Service
+
+Separate operational dependencies from administrative relationships.
+
+The simulation graph must not automatically propagate failures through:
+
+- Contains.
+- Manages.
+- Administrative ownership.
+- Unrelated financial relationships.
+- Other non-operational relationships.
+
+If parallel relationships exist between two entities, preserve their distinct semantics.
+
+Use an appropriate graph representation rather than silently overwriting duplicate edges.
+
+Validate:
+
+- Missing entities.
+- Invalid edge references.
+- Unsupported relationship types.
+- Invalid self-references.
+- Dependency groups.
+- Cycles.
+- Disconnected components.
+
+Use stable entity identifiers and deterministic ordering.
+
+## 10. Baseline calculation
+
+Before applying scenario events, calculate baseline organisational performance.
+
+The baseline represents the modelled organisation without hypothetical changes.
+
+Calculate relevant metrics such as:
+
+- Total entities.
+- Operational entities.
+- Unavailable entities.
+- Required service capacity.
+- Allocated service capacity.
+- Available provider capacity.
+- Uncovered demand.
+- Service coverage.
+- Resource utilisation.
+
+Calculate baseline dependency satisfaction using the same rules applied after scenario changes.
+
+Do not assume that baseline coverage is automatically 100 percent.
+
+Existing resource shortages must remain visible.
+
+The final result must distinguish existing baseline problems from new scenario-induced problems.
+
+## 11. Scenario event processor
+
+Implement an event processor.
+
+Responsibilities:
+
+- Receive validated scenario events.
+- Resolve entity identifiers.
+- Apply changes in the defined order.
+- Record directly changed entities.
+- Preserve original entity state.
+- Capture before-and-after values.
+- Produce event execution records.
+
+Example:
+
+Teacher A:
+
+Before:
+- Status: active.
+- Available capacity: 15.
+
+After hypothetical unavailability:
+- Status: unavailable.
+- Available capacity: 0.
+
+This change must exist only inside the simulation state.
+
+Do not write hypothetical changes back into live database entities.
+
+## 12. Dependency evaluation
+
+Implement explicit dependency semantics based on the approved MVP.
+
+### ALL
+
+A dependency group is satisfied only when every required provider meets its defined condition.
+
+### ANY
+
+A dependency group is satisfied when at least one eligible provider meets the defined requirement.
+
+### THRESHOLD
+
+A dependency group is satisfied when allocated eligible capacity meets its required threshold.
+
+### WEIGHTED
+
+Implement only if approved for this milestone.
+
+Weighted contributions must follow documented mathematical semantics.
+
+### OPTIONAL
+
+Implement only if approved for this milestone.
+
+An unavailable optional dependency may degrade a service but must not automatically cause complete failure.
+
+Keep dependency group evaluation separate from shared resource allocation.
+
+Distinguish:
+
+- Satisfied.
+- Partially satisfied.
+- Unsatisfied.
+- Unsupported.
+
+Do not treat every unavailable upstream entity as proof of downstream failure.
+
+Alternative providers and redundancy must be evaluated.
+
+## 13. Shared resource allocation
+
+Implement mathematically correct resource allocation.
+
+This is a critical requirement.
+
+A single provider may serve multiple dependents.
+
+For example:
+
+- Teacher B has 15 available weekly periods.
+- Class 10 requires 12 periods.
+- Class 9 requires 18 periods.
+
+The engine must never allocate 12 periods to Class 10 and another 15 periods to Class 9 from Teacher B alone.
+
+The total allocation from Teacher B cannot exceed 15 periods.
+
+Define allocation variables conceptually:
+
+x(provider, dependent) = allocated resource capacity.
+
+Provider capacity constraint:
+
+Sum of allocations from a provider must not exceed its available capacity.
+
+Dependent demand constraint:
+
+Sum of allocations to a dependent must not exceed its required demand unless over-allocation is explicitly supported.
+
+Eligibility constraint:
+
+A provider may serve a dependent only when the approved relationship, qualification and capacity-unit requirements are satisfied.
+
+Non-negative allocation constraint:
+
+Allocated capacity must be non-negative.
+
+Use deterministic allocation algorithms.
+
+Consider:
+
+- Maximum-flow algorithms.
+- Minimum-cost flow where justified.
+- Linear or integer optimisation.
+- Deterministic priority-based allocation.
+
+Choose the method that fits the approved MVP.
+
+If a greedy algorithm is selected, explicitly document that it may not maximise global coverage.
+
+Prefer maximum-flow or another mathematically suitable method when the objective is to maximise aggregate coverage under compatible constraints.
+
+Use OR-Tools only when the approved constraints require it.
+
+Document deterministic tie-breaking.
+
+Do not introduce timetable scheduling guarantees unless actual timetable constraints are modelled.
+
+## 14. Mathematical calculations
+
+Implement documented metrics.
+
+### Uncovered demand
+
+Uncovered demand = max(0, required demand - allocated capacity).
+
+### Service coverage
+
+Service coverage = allocated capacity / required demand × 100.
+
+Cap coverage at 100 percent unless over-coverage is intentionally represented separately.
+
+Define explicit behaviour when required demand is zero.
+
+### Resource utilisation
+
+Resource utilisation = allocated provider capacity / available provider capacity × 100.
+
+Define explicit behaviour when provider capacity is zero.
+
+### Scenario-induced service change
+
+Service coverage change = outcome coverage - baseline coverage.
+
+Distinguish percentage-point change from relative percentage change.
+
+### Affected resources
+
+Count unique affected entity identifiers.
+
+Do not double-count the same resource because multiple causal paths reach it.
+
+### Financial impact
+
+Implement only metrics supported by actual modelled costs.
+
+Distinguish:
+
+- Existing operational cost.
+- Additional cost.
+- Cost reduction.
+- Recovery cost.
+- Modelled financial loss.
+
+Do not invent financial losses when the required data is absent.
+
+Use documented numerical precision and rounding rules.
+
+Never sum incompatible capacity units.
+
+## 15. Operational states
+
+Implement consistent simulation states.
+
+Use approved states such as:
+
+- Operational.
+- Degraded.
+- Unavailable.
+- Inactive.
+- Unknown or unsupported.
+
+Keep live organisational status separate from calculated simulation status.
+
+An entity may be active in the real organisation but unavailable in the hypothetical scenario.
+
+A partially satisfied dependency must not automatically produce complete failure unless the configured rule requires it.
+
+Document how each dependency result maps to an operational state.
+
+## 16. Cascading impact propagation
+
+Implement consequence propagation.
+
+Illustrative sequence:
+
+1. Teacher A becomes unavailable.
+2. Teaching capacity decreases.
+3. Mathematics class demand cannot be fully satisfied.
+4. Academic service coverage decreases.
+
+Another example:
+
+1. Primary server becomes unavailable.
+2. Backup server remains available.
+3. Software service continues operating.
+4. Administrative services remain operational.
+
+The engine must calculate different outcomes based on actual dependency semantics.
+
+Use graph traversal to identify potentially affected entities.
+
+Use dependency evaluation and resource allocation to determine actual consequences.
+
+Record:
+
+- Directly modified resources.
+- Directly affected dependents.
+- Indirectly affected resources.
+- Changed dependency states.
+- Capacity shortages.
+- Operational state changes.
+
+Support deterministic propagation steps.
+
+Do not present propagation steps as real-world elapsed time unless temporal modelling has been implemented.
+
+## 17. Circular dependency handling
+
+Handle cyclic operational graphs safely.
+
+Inspect the approved cycle-handling design.
+
+Possible techniques:
+
+- Strongly connected component detection.
+- Directed acyclic graph evaluation.
+- Bounded fixed-point iteration.
+- Explicit rejection of unsupported operational cycles.
+
+The selected MVP approach must be predictable and documented.
+
+Requirements:
+
+- No infinite loops.
+- No uncontrolled recursion.
+- Bounded iterations where applicable.
+- Explicit convergence status.
+- Deterministic processing.
+- Clear warnings for unsupported cycles.
+
+If the approved MVP rejects certain operational cycles, return structured validation errors instead of inventing results.
+
+Do not report a successful simulation when required dependency calculations fail to converge.
+
+Administrative cycles may be treated differently when they do not participate in operational propagation.
+
+## 18. Causal explanation engine
+
+Generate structured explanations based on actual simulation calculations.
+
+For every affected entity, record:
+
+- Entity identifier.
+- Previous state.
+- New state.
+- Triggering scenario event.
+- Relevant upstream entities.
+- Relevant dependency groups.
+- Rule or condition evaluated.
+- Required capacity.
+- Allocated capacity.
+- Capacity shortage.
+- Propagation step where available.
+- Explanation code.
+- Human-readable explanation.
+
+Example:
+
+Class 10 Mathematics became degraded because Teacher A was unavailable and the remaining eligible teachers could supply only part of its required teaching capacity.
+
+The explanation must reference actual allocations and dependency results.
+
+Do not invent causal links.
+
+Do not require an AI provider to generate explanations.
+
+Use deterministic explanation templates initially.
+
+## 19. Simulation result contract
+
+Implement a versioned result schema.
+
+Example:
+
+```json
+{
+  "schema_version": "1.0",
+  "engine_version": "0.1.0",
+  "snapshot_id": "snapshot-001",
+  "status": "completed",
+  "baseline": {
+    "required_capacity": 30,
+    "allocated_capacity": 30,
+    "service_coverage": 100
+  },
+  "outcome": {
+    "required_capacity": 30,
+    "allocated_capacity": 25,
+    "uncovered_demand": 5,
+    "service_coverage": 83.3333
+  },
+  "direct_impacts": [],
+  "indirect_impacts": [],
+  "allocations": [],
+  "dependency_evaluations": [],
+  "causal_paths": [],
+  "propagation_steps": [],
+  "assumptions": [],
+  "warnings": [],
+  "execution_metadata": {}
+}
+```
+
+These numerical values are illustrative expected values for a particular fixture, not hardcoded outputs.
+
+Actual results must derive from the provided snapshot and scenario.
+
+Include enough information for Impact Studio to visualise the simulation without recalculating core business logic in React.
+
+Keep execution metadata separate from deterministic result content.
+
+## 20. FastAPI endpoints
+
+Implement the approved versioned internal API contracts.
+
+Initially support:
+
+GET /health
+
+POST /v1/validate-graph
+
+POST /v1/simulate
+
+Follow the approved API design where it differs.
+
+Implement:
+
+- Pydantic request validation.
+- Pydantic response validation.
+- Internal authentication.
+- Payload size limits.
+- Graph size limits.
+- Event count limits.
+- Execution safeguards.
+- Structured error responses.
+- Safe logging.
+- Engine version reporting.
+
+Use appropriate HTTP status codes.
+
+Clearly distinguish validation failure, unsupported configuration, execution failure and successful simulation.
+
+Do not expose private configuration.
+
+Do not allow browser users to call internal simulation endpoints directly without the approved security boundary.
+
+## 21. Laravel simulation orchestration
+
+Extend the existing Laravel simulation service.
+
+Implement:
+
+- Authorised scenario creation.
+- Scenario persistence.
+- Snapshot creation or selection.
+- Simulation run creation.
+- Request preparation.
+- Secure FastAPI communication.
+- Response validation.
+- Result persistence.
+- Simulation status tracking.
+- Error handling.
+- Execution history.
+
+Suggested run statuses:
+
+- Pending.
+- Running.
+- Completed.
+- Failed.
+- Cancelled, if supported.
+
+Prevent invalid status transitions.
+
+Use the approved synchronous or background processing approach.
+
+Implement idempotency and safe retries where appropriate.
+
+A retry must not create duplicate completed results for the same run.
+
+Do not persist incomplete or malformed responses as successful simulation results.
+
+Never expose internal authentication credentials through Inertia props.
+
+## 22. Basic simulation verification interface
+
+Implement a minimal functional interface or authorised development workflow to verify the complete engine integration.
+
+The workflow must allow an authorised developer or user to:
+
+1. Select a demonstration organisation.
+2. Create or select a snapshot.
+3. Select a supported scenario event.
+4. Select affected entities.
+5. Execute the simulation.
+6. View the actual structured result.
+7. Inspect baseline and outcome metrics.
+8. Inspect causal explanations.
+
+Do not spend excessive time designing the final Simulation Studio.
+
+The complete Impact Studio interface belongs to Milestone 4.4.
+
+Ensure every verification control performs a real backend operation.
+
+## 23. Independently calculated correctness fixtures
+
+Create and execute fixtures with independently established expected outcomes.
+
+### Fixture A — Teacher shortage
+
+Teacher A:
+- Available capacity: 15 periods per week.
+
+Teacher B:
+- Available capacity: 15 periods per week.
+
+Teacher C:
+- Available capacity: 10 periods per week.
+
+Class 10 Mathematics:
+- Required demand: 12 periods per week.
+
+Class 9 Mathematics:
+- Required demand: 18 periods per week.
+
+Eligibility:
+
+- Teacher A can serve Class 10.
+- Teacher B can serve Class 10 and Class 9.
+- Teacher C can serve Class 9.
+
+Scenario:
+
+Teacher A becomes unavailable.
+
+Expected aggregate outcome under the stated eligibility and capacity-only model:
+
+- Required demand: 30.
+- Maximum allocatable capacity: 25.
+- Uncovered demand: 5.
+- Maximum aggregate coverage: 83.3333 percent.
+
+Verify that Teacher B is never allocated more than 15 periods.
+
+Document that this fixture does not include timetable-slot conflicts unless they are explicitly added.
+
+### Fixture B — Redundant server
+
+A service depends on either a primary server or a backup server.
+
+Scenario:
+
+Primary server becomes unavailable.
+
+Expected:
+
+- Backup server remains available.
+- ANY dependency remains satisfied.
+- Dependent service remains operational.
+
+### Fixture C — Required dependency
+
+A service requires both an application server and a database.
+
+Scenario:
+
+Database becomes unavailable.
+
+Expected:
+
+- ALL dependency becomes unsatisfied.
+- Dependent service becomes unavailable or degraded according to the approved rule.
+
+### Fixture D — Qualification restriction
+
+An available teacher has spare capacity but lacks the required qualification.
+
+Expected:
+
+- The teacher is not allocated to the incompatible class.
+- The shortage remains visible.
+
+### Fixture E — Shared resource capacity
+
+One resource supports several dependents whose combined demand exceeds its capacity.
+
+Expected:
+
+- Total resource allocation does not exceed available capacity.
+- Shortages are calculated without double-counting.
+
+### Fixture F — Existing baseline shortage
+
+Required demand is already greater than available capacity before scenario execution.
+
+Expected:
+
+- Baseline coverage is below 100 percent.
+- Scenario-induced impact is distinguished from the existing shortage.
+
+### Fixture G — Circular dependency
+
+Create a graph containing a circular operational dependency.
+
+Expected:
+
+- The engine follows the documented cycle policy.
+- Execution terminates safely.
+- Unsupported or non-convergent behaviour produces explicit errors or warnings.
+
+### Fixture H — Invalid capacity units
+
+Create a dependency attempting to combine incompatible resource units.
+
+Expected:
+
+- Validation fails.
+- No misleading numerical result is produced.
+
+### Fixture I — Deterministic reproduction
+
+Execute the same snapshot, scenario and configuration repeatedly.
+
+Expected:
+
+- Equivalent deterministic results.
+- Execution timestamps and durations may differ.
+
+### Fixture J — Snapshot isolation
+
+Capture the original snapshot and live entity state.
+
+Execute a hypothetical event.
+
+Expected:
+
+- Original snapshot content remains unchanged.
+- Live organisational entities remain unchanged.
+
+## 24. Automated testing requirements
+
+Implement Python tests for:
+
+- Snapshot validation.
+- Scenario validation.
+- Graph construction.
+- Multiple relationships.
+- Dependency direction.
+- Operational edge filtering.
+- ALL dependency semantics.
+- ANY dependency semantics.
+- Threshold dependency semantics.
+- Resource allocation.
+- Qualification constraints.
+- Shared resource limits.
+- Capacity shortages.
+- Service coverage.
+- Zero-demand behaviour.
+- Baseline shortages.
+- Cascading consequences.
+- Redundant providers.
+- Cycle handling.
+- Causal explanations.
+- Invalid units.
+- Invalid event references.
+- Determinism.
+- Snapshot immutability.
+- Resource limits.
+- API authentication.
+- API response validation.
+
+Implement Laravel tests for:
+
+- Snapshot creation.
+- Organisation-scoped snapshot access.
+- Scenario creation.
+- Scenario event validation.
+- Simulation run creation.
+- FastAPI communication.
+- Successful result persistence.
+- Failed simulation handling.
+- Malformed response handling.
+- Cross-organisation access prevention.
+- Simulation history.
+- Idempotency where implemented.
+
+Use independently calculated expected values.
+
+Do not simply generate assertions based on the engine's existing outputs.
+
+Do not weaken tests to achieve passing results.
+
+## 25. Integration testing
+
+Verify the actual end-to-end integration:
+
+Laravel → FastAPI → Nexus Engine → Structured result → PostgreSQL → Authorised verification interface.
+
+Use the synthetic education dataset.
+
+Verify that a teacher shortage produces actual calculated consequences.
+
+Verify that a primary server failure is handled according to configured redundancy.
+
+Verify original organisational state remains unchanged.
+
+Run actual integration tests where the environment allows.
+
+If only mocked HTTP tests are possible, explicitly label them as mocked.
+
+Do not claim live integration success without verification.
+
+## 26. Performance and safety verification
+
+Measure the engine using actual test fixtures and synthetic datasets.
+
+Record:
+
+- Number of nodes.
+- Number of relationships.
+- Number of scenario events.
+- Simulation execution duration.
+- Allocation algorithm used.
+- Relevant iteration counts.
+- Resource limits.
+- Observed failure behaviour.
+
+Do not fabricate performance benchmarks.
+
+Document the execution environment.
+
+Identify practical graph-size limits.
+
+Prevent oversized requests from causing uncontrolled resource consumption.
+
+Do not claim support for enterprise-scale graphs without testing.
+
+## 27. Security requirements
+
+Implement and verify:
+
+- Snapshot authorisation.
+- Scenario authorisation.
+- Simulation result authorisation.
+- Cross-tenant isolation.
+- Internal FastAPI authentication.
+- Request validation.
+- Response validation.
+- Payload limits.
+- Execution safeguards.
+- Safe logging.
+- Error handling.
+- Credential protection.
+- No arbitrary code execution.
+- No production data mutation.
+
+The Python service must not directly modify live organisational database records.
+
+Use synthetic data for public demonstrations and evidence.
+
+## 28. Codex capability evidence
+
+Use appropriate capabilities to demonstrate real engineering work.
+
+Recommended activities:
+
+- Repository exploration to understand existing contracts.
+- Multi-file implementation of the simulation architecture.
+- Terminal execution of mathematical correctness tests.
+- Debugging failing allocation or dependency tests.
+- Independent review of numerical correctness.
+- Isolated worktree experiments comparing allocation algorithms, if supported and useful.
+- Reusable simulation validation commands.
+
+For any experimental algorithm comparison:
+
+- Use identical input fixtures.
+- Use identical correctness criteria.
+- Record actual outcomes.
+- Explain why the selected implementation was chosen.
+
+Do not invent worktree usage, model comparisons or test results.
+
+## 29. Documentation
+
+Create or update:
+
+- docs/04-build/NEXUS_ENGINE_IMPLEMENTATION.md
+- docs/04-build/SNAPSHOT_IMPLEMENTATION.md
+- docs/04-build/SCENARIO_IMPLEMENTATION.md
+- docs/04-build/CAPACITY_ALLOCATION.md
+- docs/04-build/DEPENDENCY_PROPAGATION.md
+- docs/04-build/CAUSAL_EXPLANATIONS.md
+- docs/04-build/SIMULATION_CORRECTNESS_RESULTS.md
+- docs/04-build/MILESTONE_4_3_REVIEW.md
+- simulation-engine/README.md
+- README.md
+- DEVELOPMENT_STATUS.md
+
+Consolidate related documentation where appropriate.
+
+Document:
+
+- Actual algorithms implemented.
+- Mathematical formulas.
+- Dependency semantics.
+- Allocation constraints.
+- Deterministic tie-breaking.
+- Circular dependency policy.
+- API contracts.
+- Error handling.
+- Test fixtures.
+- Known limitations.
+- Unsupported functionality.
+
+Update architectural decision records only for justified changes.
+
+Do not silently change approved requirements.
+
+## 30. Competition evidence
+
+Create the next appropriately numbered Codex session record.
+
+Include actual:
+
+- Original prompt.
+- Model name.
+- Reasoning effort.
+- Model selection rationale.
+- Capabilities used.
+- Files inspected.
+- Files created or modified.
+- Algorithms considered.
+- Mathematical decisions.
+- Commands executed.
+- Initial test failures.
+- Debugging steps.
+- Corrective changes.
+- Actual passing and failing tests.
+- Performance measurements.
+- Integration verification.
+- Human decisions.
+- Remaining limitations.
+- Git commit references.
+
+If actual model settings are unavailable, leave them pending developer confirmation.
+
+Update:
+
+- evidence/MODEL_USAGE.md
+- evidence/CAPABILITY_USAGE.md
+- evidence/HUMAN_DECISIONS.md
+- evidence/RUBRIC_MAPPING.md
+- Requirements traceability matrix
+
+Do not fabricate evidence.
+
+## 31. Git workflow
+
+Use focused local Git commits representing actual verified work.
+
+Suggested commit messages:
+
+- feat: implement immutable simulation snapshots
+- feat: implement validated simulation scenarios
+- feat: implement deterministic dependency graph engine
+- feat: implement constrained resource allocation
+- feat: implement cascading impact and causal explanations
+- feat: expose authenticated simulation API
+- feat: integrate Laravel simulation orchestration
+- test: verify deterministic simulation correctness
+- docs: document Nexus Engine algorithms and evidence
+
+Do not manufacture commit history.
+
+Do not automatically push to GitHub.
+
+## 32. Acceptance criteria
+
+Milestone 4.3 is complete only when:
+
+1. An authorised user can create an immutable snapshot.
+2. A validated hypothetical scenario can be executed.
+3. The Python engine constructs the actual dependency graph.
+4. Baseline metrics are calculated.
+5. Scenario events are applied to isolated state.
+6. ALL dependencies are evaluated correctly.
+7. ANY dependencies are evaluated correctly.
+8. Approved capacity threshold dependencies are evaluated correctly.
+9. Shared capacity is never double-counted.
+10. Qualification constraints are enforced.
+11. Redundant providers prevent unnecessary simulated failures.
+12. Direct and indirect consequences are calculated.
+13. Causal explanations reference actual results.
+14. Circular dependencies are handled safely.
+15. Invalid inputs produce structured errors.
+16. Simulation results are reproducible.
+17. Original snapshots remain unchanged.
+18. Live organisational data remains unchanged.
+19. Laravel can execute real FastAPI simulations.
+20. Simulation results are persisted.
+21. Organisation-level access is enforced.
+22. Required correctness fixtures pass.
+23. Relevant automated tests have been executed.
+24. Actual limitations are documented.
+25. Competition evidence is updated.
+
+Do not mark unverified criteria as passed.
+
+## 33. Restrictions
+
+- Do not implement the complete Impact Studio UI yet.
+- Do not implement advanced recovery optimisation yet.
+- Do not implement reverse simulation yet.
+- Do not introduce an AI dependency for numerical calculations.
+- Do not hardcode demonstration outcomes.
+- Do not claim timetable feasibility without timetable constraints.
+- Do not claim global optimisation without mathematical evidence.
+- Do not modify live organisational state during simulations.
+- Do not silently expand MVP scope.
+- Do not fabricate competition evidence.
+- Do not automatically deploy externally.
+- Do not automatically push to GitHub.
+- Do not proceed to Milestone 4.4 without developer approval.
+
+## 34. Final milestone report
+
+After implementation, provide:
+
+1. Implementation summary.
+2. Actual simulation architecture.
+3. Supported scenario events.
+4. Supported dependency semantics.
+5. Resource allocation algorithm.
+6. Mathematical formulas.
+7. Circular dependency handling.
+8. Snapshot immutability verification.
+9. Causal explanation implementation.
+10. Laravel–FastAPI integration status.
+11. Database changes.
+12. Files created or modified.
+13. Correctness fixture results.
+14. Automated test results.
+15. Performance observations.
+16. Security verification.
+17. Actual model and reasoning-effort records.
+18. Competition evidence references.
+19. Known limitations.
+20. Remaining blockers.
+21. Git commit references.
+22. Commands to execute a demonstration simulation.
+23. Readiness for Milestone 4.4 — Impact Studio.
+
+Begin now by inspecting the existing repository, verifying previous milestones and implementing the deterministic Nexus Engine.
+
+Do not stop after creating another theoretical design document.
+
+Perform actual implementation, execute tests and verify the mathematical correctness of the results.
+
+Stop at the Milestone 4.3 human approval checkpoint.

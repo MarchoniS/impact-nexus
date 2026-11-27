@@ -13,6 +13,7 @@ This pack records work performed during the ImpactNexus competition project. Dat
 - [008 — Design approval and application foundation](sessions/008-milestone-4-1-foundation.md)
 - [009 — Competition alignment and development audit](sessions/009-competition-alignment-audit.md)
 - [Evidence gap analysis](EVIDENCE_GAP_ANALYSIS.md)
+- [010 — Nexus Engine prerequisite verification](sessions/010-nexus-engine-preflight.md)
 - [Model usage](MODEL_USAGE.md)
 - [Capability usage](CAPABILITY_USAGE.md)
 - [Human decisions](HUMAN_DECISIONS.md)

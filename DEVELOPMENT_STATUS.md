@@ -19,4 +19,5 @@
 | Local PHP | Portable PHP 8.4.28 is available on this workstation in the Git-ignored project runtime folder. Composer and the Laravel 13 server extensions were checked. See [session 007](evidence/sessions/007-local-php-runtime.md). |
 | Stage 2 approval | Developer approved the verified planning package in the [Design brief](evidence/sessions/006-original-prompt.txt). Local commit `53c687a` records the approved Plan. |
 | Competition audit | [Session 009](evidence/sessions/009-competition-alignment-audit.md) independently rechecked the native foundation. Public GitHub evidence and the runnable submission are open. No remote is configured. |
+| Nexus Engine preflight | [Session 010](evidence/sessions/010-nexus-engine-preflight.md) confirmed native readiness and passing foundation tests. Nexus Graph is absent from the current checkout, so 4.3 depends on the outstanding 4.2 work and approval. |
 | Next checkpoint | Developer decision on Milestone 4.1 and the release preflight. After approval, start the tenant-keyed Nexus Graph persistence slice. |
