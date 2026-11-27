@@ -18,3 +18,5 @@
 | [006](sessions/006-stage-3-system-design.md) | Git and repository inspection | Verified the Plan deliverables and created the separate approved Plan commit. |
 | [006](sessions/006-stage-3-system-design.md) | Web source review, structured input and document editing | Checked package compatibility from official sources, invited schedule updates, drafted design, diagrams and ADRs, and updated traceability. |
 | [006](sessions/006-stage-3-system-design.md) | Local documentation and fixture checks | Checked design file coverage, requirement links, contract syntax and school fixture computations. |
+| [008](sessions/008-milestone-4-1-foundation.md) | Structured developer input, official source review and local Git | Resolved the truncated brief, confirmed the approval gate, pinned the verified starter and committed the approved Design and application foundation. |
+| [008](sessions/008-milestone-4-1-foundation.md) | Multi-framework coding, local runtime verification and browser automation | Built the foundation, ran PostgreSQL and both app services, inspected dependency locks, exercised authorisation, and captured an Edge screenshot with synthetic data. |

@@ -6,10 +6,12 @@ ImpactNexus is a proposed decision intelligence platform for institutional opera
 
 The initial hypothesis is that tracing indirect impacts across operational records takes too much manual work. Education is the first demonstration domain, drawing on the developer’s experience with Laravel school management and institutional asset systems. The workflow and costs of a real incident have yet to be verified.
 
-The proposed MVP combines a generic organisational graph, manual scenarios, deterministic simulation against immutable snapshots, explainable results and recovery comparisons using synthetic data. The developer’s preferred stack includes Laravel, Inertia.js, React, TypeScript, Python FastAPI, PostgreSQL, NetworkX, Google OR-Tools, React Flow, Tailwind CSS, shadcn/ui, Docker and GitHub Actions, with optional OpenAI API integration. Design will validate that stack. The core workflow must run without an external AI API key.
+The proposed MVP combines a generic organisational graph, manual scenarios, deterministic simulation against immutable snapshots, explainable results and recovery comparisons using synthetic data. The developer’s preferred stack includes Laravel, Inertia.js, React, TypeScript, Python FastAPI, PostgreSQL, NetworkX, Google OR-Tools, React Flow, Tailwind CSS, shadcn/ui, Docker and GitHub Actions, with optional OpenAI API integration. The foundation uses Laravel, Inertia, React, TypeScript, PostgreSQL and a private FastAPI service. The core workflow must run without an external AI API key.
 
-ImpactNexus is in **Stage 4 — Build** of the GeeksforGeeks Build with Codex One-Month Build Challenge. The developer approved discovery, planning and the verified system design. Milestone 4.1 covers the application foundation.
+ImpactNexus is in **Stage 4 — Build** of the GeeksforGeeks Build with Codex One-Month Build Challenge. The developer approved discovery, planning and the verified system design. Milestone 4.1 implements session authentication, owner-scoped organisations, the application shell and a private engine health check. The foundation is ready for developer review.
 
+- [Start ImpactNexus and run checks](docs/04-build/APPLICATION_FOUNDATION.md)
+- [Environment verification](docs/04-build/ENVIRONMENT_VERIFICATION.md)
 - [Development status](DEVELOPMENT_STATUS.md)
 - [Discovery findings](docs/01-understand/README.md)
 - [Stage 1 review checkpoint](docs/01-understand/STAGE_REVIEW.md)

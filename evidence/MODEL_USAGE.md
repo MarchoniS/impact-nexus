@@ -8,5 +8,6 @@
 | [004](sessions/004-stage-1-finalisation.md) | Codex desktop | Pending developer confirmation | Pending developer confirmation | Developer intended Medium for consolidating discovery, validating documents and preparing the approval checkpoint. The displayed settings are unverified. |
 | [005](sessions/005-stage-2-reconciliation.md) | Codex desktop | Pending developer confirmation | Pending developer confirmation | A general-purpose coding model at Medium effort fits requirements and traceability review. This is a recommendation. |
 | [006](sessions/006-stage-3-system-design.md) | Codex desktop | Pending developer confirmation | Pending developer confirmation | High reasoning effort on an architecture-capable model is recommended for cross-service contracts and deterministic allocation. |
+| [008](sessions/008-milestone-4-1-foundation.md) | Codex desktop | Pending developer confirmation | Pending developer confirmation | Developer approved the GPT-6.2 Sol recommendation at High effort. The session records the recommendation, rationale and verification status separately. |
 
 Record the displayed model and effort once confirmed. Recommend lower effort for routine editing, medium for standard implementation and high for architecture, simulation, difficult debugging or security review. Record the rationale for extra-high effort when used.
