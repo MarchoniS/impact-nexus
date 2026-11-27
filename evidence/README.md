@@ -5,6 +5,8 @@ This pack records work performed during the ImpactNexus competition project. Dat
 - [Session template](sessions/TEMPLATE.md)
 - [001 — Project initiation](sessions/001-project-initiation.md)
 - [002 — Stage 1 continuation](sessions/002-stage-1-continuation.md)
+- [003 — Stage 2 plan](sessions/003-stage-2-plan.md)
+- [004 — Stage 1 finalisation](sessions/004-stage-1-finalisation.md)
 - [Model usage](MODEL_USAGE.md)
 - [Capability usage](CAPABILITY_USAGE.md)
 - [Human decisions](HUMAN_DECISIONS.md)

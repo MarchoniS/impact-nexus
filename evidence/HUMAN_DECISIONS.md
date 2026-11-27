@@ -3,5 +3,10 @@
 | Date | Decision or input | Source |
 | --- | --- | --- |
 | 2026-11-27 | Authorised repository foundation and discovery. Required explicit approval of Stage 1 before Plan and deferred application setup. | [Project initiation brief](sessions/001-original-prompt.txt) |
+| 2026-11-27 | Explicitly approved Stage 1 and requested Stage 2 after checking discovery deliverables. Selected the preferred stack for Design validation and required approval before Design. | [Plan brief](sessions/003-original-prompt.txt) |
+| 2026-11-27 | Confirmed the project is grounded in development experience and representative scenarios, with an individual incident and observed impact unverified. Confirmed the one-month workshop-relative timeline, provisional 80–110 hours and eight-stage lifecycle mapping pending official materials. | [Follow-up responses](sessions/003-stage-2-plan.md) |
+| 2026-11-27 | Reopened Understand to finalise and review the discovery findings. Required renewed explicit approval before Plan resumes. Reconfirmed project identity, preferred stack for Design validation and a workflow without an external AI API key. | [Finalisation brief](sessions/004-stage-1-finalisation.md) |
+| 2026-11-27 | Stated Medium as the intended effort for discovery consolidation. Asked to mark actual model and effort pending and proceed. | [Settings response](sessions/004-stage-1-finalisation.md#developer-input) |
+| 2026-11-27 | Approved the finalised Stage 1 findings and ImpactNexus direction. Authorised a local Stage 1 commit and Stage 2 planning. Reconfirmed the preferred stack, proposed MVP priority boundaries and the Design approval gate. | [Approval brief](sessions/005-original-prompt.txt) |
 
-Pending inputs include the firsthand incident, official workshop materials and date if available, and actual Codex settings. Stage 1 approval is pending.
+Pending inputs include Stage 2 approval, the exact deadline and workshop materials, actual remaining hours and actual Codex settings.

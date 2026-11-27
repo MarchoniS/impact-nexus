@@ -6,3 +6,9 @@
 | [001](sessions/001-project-initiation.md) | Multi-file editing | Created the repository guidance, discovery outline, status and evidence records. |
 | [002](sessions/002-stage-1-continuation.md) | Repository inspection and terminal execution | Verified the working tree, Git state, documented scope and relative Markdown links. |
 | [002](sessions/002-stage-1-continuation.md) | Multi-file editing | Updated discovery intake, development status and evidence records. |
+| [003](sessions/003-stage-2-plan.md) | Repository and terminal inspection | Inspected current files and Git history, preserved the Plan brief and validated the documentation. |
+| [003](sessions/003-stage-2-plan.md) | Web search and source reading | Compared documented education and scheduling workflows and reviewed accessibility guidance. |
+| [003](sessions/003-stage-2-plan.md) | Structured developer input and multi-file editing | Collected discovery, availability and settings responses, drafted the Plan deliverables and updated evidence. |
+| [004](sessions/004-stage-1-finalisation.md) | Repository and terminal inspection | Reviewed discovery, stage guidance and evidence against Git status and history. Checked documentation scope, links and repository consistency. |
+| [004](sessions/004-stage-1-finalisation.md) | Web search and source review | Reviewed product documentation and research on digital twins, decision intelligence, disruption, optimisation and operational risk. |
+| [004](sessions/004-stage-1-finalisation.md) | Structured developer input and multi-file editing | Recorded intended effort and pending settings. Updated discovery, review checkpoint and evidence. |

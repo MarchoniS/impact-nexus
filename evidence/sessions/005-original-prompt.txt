@@ -1,0 +1,224 @@
+# ImpactNexus — Approve Stage 1 and Begin Stage 2: Plan
+
+I approve the Stage 1 — Understand findings and the proposed ImpactNexus project direction.
+
+Before proceeding, verify that the Stage 1 discovery deliverables are complete. Report any outstanding blockers rather than silently marking incomplete work as completed.
+
+Record my approval in the human decision log and update DEVELOPMENT_STATUS.md.
+
+Review the changes for sensitive information and create a meaningful local Git commit for Stage 1.
+
+Now proceed to Stage 2 — Plan.
+
+## Project context
+
+Project name: ImpactNexus
+
+Tagline: See the impact. Shape the outcome.
+
+Preferred technology stack:
+
+- Laravel
+- Inertia.js
+- React
+- TypeScript
+- Python FastAPI
+- PostgreSQL
+- NetworkX
+- Google OR-Tools
+- React Flow
+- Tailwind CSS
+- shadcn/ui
+- Docker
+- GitHub Actions
+- Optional OpenAI API integration
+
+Read AGENTS.md, DEVELOPMENT_STATUS.md, all Stage 1 documents, evidence records and existing Git history before proceeding.
+
+## Stage 2 objectives
+
+Develop a complete, realistic and measurable software development plan for ImpactNexus within the one-month competition timeline.
+
+### 1. Software Requirements Specification
+
+Define:
+
+- Functional requirements.
+- Non-functional requirements.
+- User roles and permissions.
+- Business rules.
+- Security requirements.
+- Data requirements.
+- System constraints.
+- Performance targets.
+- Accessibility requirements.
+- Assumptions and limitations.
+- Acceptance criteria.
+
+Assign unique identifiers to each requirement.
+
+### 2. MVP scope
+
+Use MoSCoW prioritisation.
+
+Must-have features:
+
+- Authentication and organisation management.
+- Generic entities and relationships.
+- Interactive digital twin graph.
+- Synthetic school demonstration dataset.
+- Immutable simulation snapshots.
+- Manual scenario builder.
+- Deterministic simulation engine.
+- Cascading impact analysis.
+- Explainable causal paths.
+- Resource capacity and service coverage calculations.
+- At least two evaluated recovery alternatives.
+- Baseline, simulated and recovered state comparison.
+- Simulation history.
+- Automated tests.
+- Reproducible deployment.
+
+Should-have features:
+
+- Natural-language scenario interpretation.
+- Reverse simulation.
+- Risk intelligence.
+- CSV and JSON imports.
+- Decision Tournament.
+- Animated impact propagation.
+
+Postpone advanced enterprise integrations, mobile applications, subscription billing and other non-essential functionality.
+
+### 3. User stories and acceptance criteria
+
+Create measurable user stories for all essential modules:
+
+- Nexus Graph.
+- Nexus Engine.
+- Impact Studio.
+- Nexus Recovery.
+- Nexus Optimizer.
+- Nexus Compare.
+- Impact Radar.
+- Nexus Connect.
+- Nexus AI.
+
+Include requirement identifiers, dependencies, priorities and Given/When/Then acceptance criteria.
+
+### 4. Development roadmap
+
+Create a realistic roadmap covering all eight competition lifecycle stages.
+
+Break implementation into small, independently verifiable milestones.
+
+Prioritise the following vertical slice:
+
+Synthetic school data → Dependency graph → Teacher shortage scenario → Deterministic simulation → Cascading impact visualisation → Recovery comparison.
+
+Allow sufficient time for testing, debugging, security review, deployment and competition preparation.
+
+Treat the previously estimated 80–110 development hours as provisional until confirmed.
+
+### 5. Risk assessment
+
+Create a risk register covering:
+
+- Excessive scope.
+- Simulation correctness.
+- Circular dependencies.
+- Shared resource double-counting.
+- Invalid capacity calculations.
+- Tenant isolation.
+- AI hallucinations.
+- Integration complexity.
+- Deployment failures.
+- Insufficient competition evidence.
+- Time constraints.
+
+Document likelihood, impact, mitigation and contingency plans.
+
+### 6. Testing plan
+
+Define planned tests for:
+
+- Dependency propagation.
+- Alternative providers.
+- Shared capacity constraints.
+- Circular dependencies.
+- Deterministic execution.
+- Snapshot immutability.
+- Resource qualifications.
+- Recovery feasibility.
+- Organisation-level authorisation.
+- Invalid input handling.
+- End-to-end demonstration workflow.
+
+Map every essential requirement to at least one planned verification method.
+
+### 7. Required deliverables
+
+Create or update:
+
+- docs/02-plan/SRS.md
+- docs/02-plan/MVP_SCOPE.md
+- docs/02-plan/USER_STORIES.md
+- docs/02-plan/MODULE_SPECIFICATIONS.md
+- docs/02-plan/PRODUCT_BACKLOG.md
+- docs/02-plan/ROADMAP.md
+- docs/02-plan/RISK_REGISTER.md
+- docs/02-plan/ACCEPTANCE_CRITERIA.md
+- docs/02-plan/REQUIREMENTS_TRACEABILITY.md
+- docs/02-plan/TEST_PLAN.md
+- docs/02-plan/DEMO_WORKFLOW.md
+- docs/02-plan/CODEX_USAGE_PLAN.md
+- docs/02-plan/STAGE_REVIEW.md
+
+Update AGENTS.md where necessary, README.md, DEVELOPMENT_STATUS.md and the relevant competition evidence files.
+
+### 8. Competition evidence
+
+Create the next appropriately numbered session evidence record.
+
+Record:
+
+- Actual prompt.
+- Actual model and reasoning effort.
+- Capabilities used.
+- Planning decisions.
+- Alternatives considered.
+- Developer approvals.
+- Files created or modified.
+- Verification performed.
+- Outstanding assumptions and limitations.
+
+If model settings are unavailable, leave them pending developer confirmation. Do not fabricate evidence.
+
+### 9. Restrictions
+
+- Do not install Laravel or other frameworks yet.
+- Do not implement application code.
+- Do not create database migrations.
+- Do not silently expand project scope.
+- Do not push to GitHub without approval.
+- Do not claim unverified requirements or test results.
+- Do not proceed to Stage 3 without my approval.
+
+### 10. Completion checkpoint
+
+After completing Stage 2, provide:
+
+1. Recommended final MVP scope.
+2. Requirements summary.
+3. Development milestones.
+4. Estimated development effort.
+5. Major risks and mitigations.
+6. Files created or modified.
+7. Outstanding decisions.
+8. Evidence completeness.
+9. Suggested Git commit message.
+10. Readiness for Stage 3 — Design.
+
+Stop at the human approval checkpoint.
+
+Begin now by verifying and recording Stage 1 approval, then complete Stage 2 planning.

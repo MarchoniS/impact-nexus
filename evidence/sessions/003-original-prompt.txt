@@ -1,0 +1,435 @@
+# ImpactNexus — Stage 2: Plan
+
+## Role
+
+Act as a senior product manager, software architect, business analyst and technical project planner.
+
+We are developing ImpactNexus for the GeeksforGeeks Build with Codex One-Month Build Challenge.
+
+Stage 1 — Understand has been approved by me.
+
+Before proceeding, inspect the repository and verify that Stage 1 deliverables and approval records actually exist. If they are incomplete, report the missing requirements and finish the approved discovery work first.
+
+## 1. Read existing project context
+
+Read:
+
+- AGENTS.md
+- README.md
+- DEVELOPMENT_STATUS.md
+- All documents under docs/01-understand/
+- Existing evidence records
+- Existing human decisions
+- Git history
+
+Preserve all approved requirements and decisions.
+
+Do not recreate existing documents unnecessarily.
+
+## 2. Project identity
+
+Project: ImpactNexus
+
+Tagline: See the impact. Shape the outcome.
+
+ImpactNexus is an explainable organisational digital twin, consequence simulation, risk assessment and decision optimisation platform.
+
+It allows users to simulate hypothetical operational changes and evaluate their consequences before implementing real-world decisions.
+
+## 3. Preferred technology stack
+
+- Laravel
+- Inertia.js
+- React
+- TypeScript
+- PostgreSQL
+- Python FastAPI
+- NetworkX
+- Google OR-Tools
+- React Flow
+- Tailwind CSS
+- shadcn/ui
+- Docker
+- GitHub Actions
+- Optional OpenAI API integration
+
+The preferred stack has been selected by the developer but must undergo architectural validation during Stage 3.
+
+## 4. Define the product requirements
+
+Create a comprehensive Software Requirements Specification.
+
+Include:
+
+- Project introduction
+- Purpose
+- Scope
+- Problem statement
+- Product objectives
+- Target users
+- User personas grounded in discovery findings
+- User roles
+- Functional requirements
+- Non-functional requirements
+- Business rules
+- System constraints
+- Security requirements
+- Performance requirements
+- Accessibility requirements
+- Data requirements
+- External integration requirements
+- Assumptions
+- Dependencies
+- Known limitations
+- Acceptance criteria
+- Glossary
+
+Assign a unique identifier to each requirement.
+
+Examples:
+
+- FR-AUTH-001: User authentication
+- FR-GRAPH-001: Create organisational entities
+- FR-SIM-001: Execute deterministic simulation
+- FR-REC-001: Evaluate recovery alternatives
+- NFR-SEC-001: Organisation-level data isolation
+- NFR-PERF-001: Simulation execution performance
+
+Ensure every requirement is measurable and testable.
+
+Do not invent arbitrary performance claims. Establish proposed targets and document the environment in which they will be evaluated.
+
+## 5. Define the MVP
+
+Use the MoSCoW prioritisation method.
+
+### Must have
+
+- Authentication.
+- Organisation management.
+- Generic entities and relationships.
+- Interactive digital twin graph.
+- Synthetic education dataset.
+- Manual scenario creation.
+- Immutable simulation snapshots.
+- Deterministic consequence simulation.
+- Direct and indirect impact analysis.
+- Capacity and service coverage calculations.
+- Causal explanations.
+- At least two evaluated recovery alternatives.
+- Simulation result comparison.
+- Simulation history.
+- Automated tests.
+- Reproducible local deployment.
+
+### Should have
+
+- Reverse simulation.
+- Natural-language scenario interpretation.
+- CSV and JSON imports.
+- Risk intelligence.
+- Animated consequence propagation.
+- Decision comparison.
+
+### Could have
+
+- PDF reports.
+- Additional industry templates.
+- Advanced graph analytics.
+- Configurable visual rule builder.
+- Scheduled data synchronisation.
+
+### Will not have in the competition MVP
+
+- Native mobile application.
+- Subscription billing.
+- Enterprise marketplace.
+- Complex microservice infrastructure.
+- Advanced predictive machine learning.
+- Full support for every industry.
+
+Review these priorities against the approved Stage 1 findings.
+
+Challenge any requirement that is unnecessary or unrealistic for a solo developer within one month.
+
+## 6. Define user stories
+
+Create user stories for every essential module.
+
+Use the format:
+
+As a [user role], I want [capability], so that [business value].
+
+Each user story must include:
+
+- Unique identifier.
+- Description.
+- Priority.
+- Related requirements.
+- Dependencies.
+- Acceptance criteria.
+- Verification method.
+- Estimated complexity.
+
+Use Given/When/Then acceptance criteria where appropriate.
+
+Example:
+
+User story: US-SIM-001
+
+As a school administrator, I want to simulate teacher unavailability so that I can understand which classes may be affected.
+
+Given an organisation containing teachers, classes and documented teaching dependencies,
+
+When I simulate the unavailability of selected teachers,
+
+Then ImpactNexus must calculate affected classes and uncovered periods using the actual snapshot and configured capacity rules.
+
+And the original organisation data must remain unchanged.
+
+## 7. Establish module boundaries
+
+Plan the following modules:
+
+- Nexus Graph — organisational digital twin.
+- Nexus Engine — deterministic simulation.
+- Impact Studio — simulation workspace.
+- Impact Radar — risk intelligence.
+- Nexus Recovery — recovery planning.
+- Nexus Optimizer — reverse simulation.
+- Nexus Compare — scenario comparison.
+- Nexus Connect — data integration.
+- Nexus AI — optional AI assistance.
+
+For every module, document:
+
+- Purpose.
+- Responsibilities.
+- Required inputs.
+- Expected outputs.
+- Dependencies.
+- User stories.
+- Security considerations.
+- Acceptance criteria.
+- MVP priority.
+
+Do not implement these modules yet.
+
+## 8. Define the primary demonstration workflow
+
+Plan a complete end-to-end competition demonstration:
+
+1. Authenticate.
+2. Open a fictional school organisation.
+3. Explore its digital twin.
+4. Inspect teacher, classroom and service dependencies.
+5. Create a teacher-shortage scenario.
+6. Execute a deterministic simulation.
+7. Visualise direct and indirect consequences.
+8. Inspect causal paths.
+9. Evaluate at least two recovery strategies.
+10. Compare cost and service coverage.
+11. Save the simulation result.
+12. Demonstrate that the original organisational state remains unchanged.
+
+The core demonstration must work without an OpenAI API key.
+
+Define independently verifiable expected outcomes for the demonstration dataset during subsequent design and testing.
+
+## 9. Create the requirements traceability matrix
+
+Map each requirement to:
+
+- User story.
+- Product module.
+- Implementation milestone.
+- Acceptance criteria.
+- Planned test case.
+- Verification status.
+- Evidence reference.
+
+Do not mark unimplemented requirements as verified.
+
+## 10. Create the development roadmap
+
+Prepare a realistic schedule based on the actual remaining competition time.
+
+Include:
+
+- All eight lifecycle stages.
+- Development milestones.
+- Task dependencies.
+- Estimated complexity.
+- Deliverables.
+- Human review checkpoints.
+- Testing activities.
+- Security activities.
+- Documentation activities.
+- Codex evidence activities.
+- Deployment.
+- Submission preparation.
+
+Prioritise a complete vertical slice before additional functionality.
+
+Include contingency time for debugging and unexpected blockers.
+
+Do not assume unlimited Codex capacity or developer availability.
+
+## 11. Create a risk register
+
+Identify risks including:
+
+- Excessive project scope.
+- Incorrect simulation calculations.
+- Circular dependency handling.
+- Shared resource double-counting.
+- Inconsistent capacity units.
+- Incorrect recovery recommendations.
+- Tenant isolation failures.
+- AI hallucinations.
+- Graph performance.
+- Integration complexity.
+- Deployment failures.
+- Insufficient competition evidence.
+- Time limitations.
+
+For each risk, document:
+
+- Risk identifier.
+- Description.
+- Likelihood.
+- Impact.
+- Priority.
+- Mitigation strategy.
+- Contingency plan.
+- Review status.
+
+## 12. Define the testing plan
+
+Plan:
+
+- Laravel unit tests.
+- Laravel feature tests.
+- Python simulation tests.
+- API contract tests.
+- End-to-end browser tests.
+- Security tests.
+- Tenant isolation tests.
+- Regression tests.
+- Performance tests.
+
+Define testable conditions for:
+
+- Snapshot immutability.
+- Deterministic results.
+- Dependency propagation.
+- Alternative providers.
+- Shared resource capacity.
+- Circular dependencies.
+- Resource qualifications.
+- Recovery feasibility.
+- Invalid input handling.
+- Organisation-level authorisation.
+
+Testing must begin during implementation rather than being postponed entirely until Stage 5.
+
+## 13. Plan Codex capability usage
+
+For each remaining lifecycle stage, recommend appropriate Codex capabilities, models and reasoning effort.
+
+Explain why each selection fits the task.
+
+Do not claim that a capability has been used when it has only been proposed.
+
+Create a distinction between planned usage and actual recorded usage.
+
+## 14. Required deliverables
+
+Create the following documents:
+
+- docs/02-plan/SRS.md
+- docs/02-plan/MVP_SCOPE.md
+- docs/02-plan/USER_STORIES.md
+- docs/02-plan/MODULE_SPECIFICATIONS.md
+- docs/02-plan/PRODUCT_BACKLOG.md
+- docs/02-plan/ROADMAP.md
+- docs/02-plan/RISK_REGISTER.md
+- docs/02-plan/ACCEPTANCE_CRITERIA.md
+- docs/02-plan/REQUIREMENTS_TRACEABILITY.md
+- docs/02-plan/TEST_PLAN.md
+- docs/02-plan/DEMO_WORKFLOW.md
+- docs/02-plan/CODEX_USAGE_PLAN.md
+
+Update:
+
+- AGENTS.md, only where justified.
+- README.md
+- DEVELOPMENT_STATUS.md
+- evidence/MODEL_USAGE.md
+- evidence/CAPABILITY_USAGE.md
+- evidence/HUMAN_DECISIONS.md
+- evidence/RUBRIC_MAPPING.md
+
+Create the next appropriately numbered Stage 2 evidence session document.
+
+## 15. Evidence requirements
+
+Record the actual:
+
+- Prompt.
+- Model used.
+- Reasoning effort.
+- Capabilities used.
+- Files inspected.
+- Files created or modified.
+- Planning decisions.
+- Alternatives considered.
+- Human decisions.
+- Unresolved questions.
+- Verification performed.
+
+If the actual model or reasoning effort is unavailable, request developer confirmation.
+
+Never fabricate evidence, screenshots, test results or commit hashes.
+
+## 16. Restrictions
+
+- Do not install Laravel, React or Python frameworks yet.
+- Do not implement application features.
+- Do not create database migrations.
+- Do not finalise detailed database schemas or algorithms before Stage 3.
+- Do not proceed beyond Stage 2.
+- Do not automatically push changes to GitHub.
+- Do not fabricate user requirements.
+- Do not silently expand the project scope.
+
+## 17. Completion criteria
+
+Stage 2 is ready for review when:
+
+- The SRS is complete.
+- MVP boundaries are clearly established.
+- Requirements have unique identifiers.
+- User stories contain measurable acceptance criteria.
+- Requirements are mapped to planned tests.
+- Development milestones are realistic.
+- Risks and mitigations are documented.
+- The primary demonstration workflow is defined.
+- Competition evidence is updated.
+- Remaining assumptions are explicitly identified.
+
+At the end of this session, provide:
+
+1. Executive summary.
+2. Files created or modified.
+3. Recommended MVP scope.
+4. Major planning decisions.
+5. Development milestones.
+6. Risks and blockers.
+7. Questions requiring my decision.
+8. Suggested Git commit message.
+9. Readiness assessment for Stage 3.
+
+Stop and wait for my explicit approval before beginning Stage 3 — Design.
+
+Begin by inspecting the existing repository and validating Stage 1 completion.
