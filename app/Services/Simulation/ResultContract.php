@@ -42,7 +42,7 @@ class ResultContract
         }
         $baseline = $this->metrics($data['baseline'], $entities, $groups, $pairs, $groupProviders);
         $outcome = $this->metrics($data['outcome'], $entities, $groups, $pairs, $groupProviders);
-        $targets = $request['scenario']['events'][0]['entity_ids'];
+        $targets = RunCoordinator::canonicalTargets($request['scenario']);
         $expectedDirect = array_fill_keys($targets, true);
         foreach ($targets as $id) {
             $this->check($outcome[$id]->state === 'unavailable');

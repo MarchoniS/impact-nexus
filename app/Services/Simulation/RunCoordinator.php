@@ -16,14 +16,24 @@ class RunCoordinator
     ) {}
 
     /** @param list<string> $targets */
-    public function submit(string $orgId, int $actor, string $key, string $name, array $targets): string
+    public function submit(string $orgId, int $actor, string $key, string $name, array $targets, ?string $snapshotId = null, ?string $description = null, bool $ordered = false): string
     {
-        sort($targets, SORT_STRING);
-        $scenario = ['schema_version' => '1.0', 'name' => $name, 'events' => [['action' => 'set_unavailable', 'entity_ids' => $targets]]];
+        if (! $ordered) {
+            sort($targets, SORT_STRING);
+        }
+        $events = $ordered
+            ? array_map(fn (string $id): array => ['action' => 'set_unavailable', 'entity_ids' => [$id]], $targets)
+            : [['action' => 'set_unavailable', 'entity_ids' => $targets]];
+        $scenario = ['schema_version' => '1.0', 'name' => $name, 'events' => $events];
         $normalized = $this->normalized($scenario);
-        $submissionHash = CanonicalJson::hash(['actor' => $actor, 'scenario_revision' => 0, 'scenario' => $normalized]);
+        $submission = ['actor' => $actor, 'scenario_revision' => 0, 'scenario' => $ordered ? $scenario : $normalized];
+        if ($snapshotId !== null || $description !== null) {
+            $submission += ['snapshot_id' => $snapshotId, 'description' => $description];
+        }
+        $submissionHash = CanonicalJson::hash($submission);
+        $definition = CanonicalJson::encode($description === null ? $scenario : $scenario + ['description' => $description]);
 
-        [$id, $created] = DB::transaction(function () use ($orgId, $actor, $key, $scenario, $submissionHash, $targets, $name): array {
+        [$id, $created] = DB::transaction(function () use ($orgId, $actor, $key, $snapshotId, $definition, $submissionHash, $targets, $name): array {
             $organization = DB::table('organizations')->where('id', $orgId)->lockForUpdate()->firstOrFail();
             $this->authorize($orgId, $actor);
 
@@ -35,15 +45,19 @@ class RunCoordinator
                 return [$existing->id, false];
             }
 
-            $valid = DB::table('entities')->where('org_id', $orgId)->where('state', 'running')->whereIn('id', $targets)->count();
+            $version = config()->string('nexus.engine.version');
+            $snapshot = $snapshotId ?? $this->snapshots->capture($orgId, $organization->graph_revision, $version);
+            $graph = json_decode($this->snapshots->forRun($orgId, $snapshot)->payload, true, flags: JSON_THROW_ON_ERROR);
+            if ($graph['engine_compatibility'] !== $version) {
+                throw ValidationException::withMessages(['snapshot_id' => 'Select a snapshot compatible with the current engine version.']);
+            }
+            $running = array_column(array_filter($graph['entities'], fn (array $node): bool => $node['state'] === 'running'), 'id');
+            $valid = count(array_intersect($running, $targets));
             if ($valid !== count($targets)) {
-                throw ValidationException::withMessages(['targets' => 'Select currently running entities from this organisation.']);
+                throw ValidationException::withMessages(['targets' => 'Select running entities from this snapshot.']);
             }
 
-            $version = config()->string('nexus.engine.version');
-            $snapshot = $this->snapshots->capture($orgId, $organization->graph_revision, $version);
             $scenarioId = (string) Str::uuid();
-            $definition = CanonicalJson::encode($scenario);
             DB::table('scenarios')->insert([
                 'id' => $scenarioId, 'org_id' => $orgId, 'created_by' => $actor, 'name' => $name, 'definition' => $definition,
             ]);
@@ -79,6 +93,7 @@ class RunCoordinator
         $snapshot = $this->snapshots->forRun($orgId, $run->snapshot_id);
         $content = json_decode($snapshot->payload, flags: JSON_THROW_ON_ERROR);
         $scenario = json_decode($run->frozen_scenario, true, flags: JSON_THROW_ON_ERROR);
+        unset($scenario['description']);
         $error = null;
         $result = null;
         try {
@@ -136,11 +151,24 @@ class RunCoordinator
      */
     private function normalized(array $scenario): array
     {
+        $targets = self::canonicalTargets($scenario);
         $scenario['events'] = array_map(
             fn (string $target): array => ['action' => 'set_unavailable', 'entity_ids' => [$target]],
-            $scenario['events'][0]['entity_ids'],
+            $targets,
         );
 
         return $scenario;
+    }
+
+    /**
+     * @param  array<string, mixed>  $scenario
+     * @return list<string>
+     */
+    public static function canonicalTargets(array $scenario): array
+    {
+        $targets = array_merge(...array_column($scenario['events'], 'entity_ids'));
+        sort($targets, SORT_STRING);
+
+        return $targets;
     }
 }

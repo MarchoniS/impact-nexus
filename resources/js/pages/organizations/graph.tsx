@@ -104,7 +104,7 @@ export default function NexusGraph({
                 </div>
                 <Button asChild variant="outline">
                     <Link href={simulations(organization.id)}>
-                        Verify simulation
+                        Open Impact Studio
                     </Link>
                 </Button>
                 {entityTypes.length > 0 && (

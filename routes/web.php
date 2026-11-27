@@ -29,9 +29,11 @@ Route::middleware('auth')->group(function () {
 
         Route::get('simulations', [NexusSimulationController::class, 'index'])->name('organizations.simulations');
         Route::post('simulations', [NexusSimulationController::class, 'store'])
-            ->middleware('throttle:10,1')->name('organizations.simulations.store');
+            ->middleware('throttle:studio-run')->name('organizations.simulations.store');
+        Route::post('simulations/snapshots', [NexusSimulationController::class, 'capture'])
+            ->middleware('throttle:studio-snapshot')->name('organizations.simulations.capture');
         Route::post('simulations/{run}/retry', [NexusSimulationController::class, 'retry'])
-            ->middleware('throttle:10,1')->name('organizations.simulations.retry');
+            ->middleware('throttle:studio-run')->name('organizations.simulations.retry');
 
         Route::get('settings', [OrganizationController::class, 'edit'])->name('organizations.edit');
         Route::patch('settings', [OrganizationController::class, 'update'])

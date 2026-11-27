@@ -154,3 +154,21 @@
         @apply bg-background text-foreground;
     }
 }
+
+.impact-studio {
+    --studio-control-border: #64748b;
+}
+
+.impact-studio :is(input, select, textarea) {
+    border-color: var(--studio-control-border);
+}
+
+.nexus-graph-map .studio-node {
+    border-color: #64748b;
+}
+
+.nexus-graph-map .studio-node:focus-visible,
+.impact-studio :is(input, select, textarea, a, button, summary):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}

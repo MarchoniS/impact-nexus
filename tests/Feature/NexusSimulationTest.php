@@ -8,6 +8,7 @@ use App\Services\Simulation\CanonicalJson;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
+use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
@@ -134,6 +135,108 @@ class NexusSimulationTest extends TestCase
         $this->assertDatabaseHas('simulation_runs', ['org_id' => $org->id, 'state' => 'failed', 'error_code' => 'engine_unavailable']);
         $this->assertDatabaseCount('snapshots', 1);
         $this->assertDatabaseEmpty('simulation_results');
+    }
+
+    public function test_studio_captures_and_reuses_a_frozen_graph_with_ordered_events(): void
+    {
+        [$org, $primary] = $this->workspace('north-school');
+        $this->post(route('organizations.graph.entity', $org), [
+            ...$this->entityData($org, 'Backup server'), 'code' => 'backup',
+        ])->assertSessionHasNoErrors();
+        $backup = DB::table('entities')->where('org_id', $org->id)->where('code', 'backup')->value('id');
+        $capture = route('organizations.simulations.capture', $org);
+        $this->post($capture)->assertRedirect();
+        $snapshot = DB::table('snapshots')->where('org_id', $org->id)->value('id');
+        $snapshotUrl = route('organizations.simulations', ['organization' => $org, 'snapshot' => $snapshot]);
+        $this->post($capture)->assertRedirect($snapshotUrl);
+        $this->post(route('organizations.graph.entity', $org), [
+            'id' => $primary, ...$this->entityData($org, 'Renamed server'), 'state' => 'unavailable',
+        ])->assertSessionHasNoErrors();
+        $this->get($snapshotUrl)->assertInertia(fn (Assert $page) => $page
+            ->where('source.id', $snapshot)->has('source.entities', 2)
+            ->where('selected', null)->etc());
+        $this->configureEngine();
+        Http::fake(['*/v1/simulate' => Http::response(['code' => 'engine_busy'], 429, ['Content-Type' => 'application/json'])]);
+        $post = route('organizations.simulations.store', $org);
+        $data = [
+            'name' => 'Ordered outage', 'description' => 'Operator notes', 'snapshot_id' => $snapshot,
+            'events' => [
+                ['action' => 'set_unavailable', 'entity_id' => $backup],
+                ['action' => 'set_unavailable', 'entity_id' => $primary],
+            ],
+            'idempotency_key' => (string) Str::uuid(),
+        ];
+        $url = $this->post($post, $data)->assertRedirect()->headers->get('Location');
+        $this->post($post, $data)->assertRedirect($url);
+        $this->post($post, [...$data, 'events' => array_reverse($data['events'])])->assertConflict();
+        $this->get($url)->assertInertia(fn (Assert $page) => $page
+            ->where('selected.state', 'failed')->where('selected.error', 'engine_busy')
+            ->where('selected.snapshot_id', $snapshot)->where('selected.description', 'Operator notes')
+            ->where('selected.targets', [$backup, $primary])
+            ->where('selected.labels.'.$primary, 'Primary server')->has('source.entities', 2)->etc());
+        Http::assertSent(function (Request $request) use ($backup, $primary): bool {
+            $scenario = json_decode($request->body(), true, flags: JSON_THROW_ON_ERROR)['scenario'];
+
+            return ! array_key_exists('description', $scenario)
+                && array_column($scenario['events'], 'entity_ids') === [[$backup], [$primary]];
+        });
+        Http::assertSentCount(1);
+        $this->assertDatabaseCount('snapshots', 1);
+    }
+
+    public function test_studio_rejects_invalid_events_and_foreign_snapshot_ids(): void
+    {
+        [$foreignOrg] = $this->workspace('south-school');
+        $this->post(route('organizations.simulations.capture', $foreignOrg))->assertRedirect();
+        $foreign = DB::table('snapshots')->where('org_id', $foreignOrg->id)->value('id');
+        [$org, $server] = $this->workspace('north-school');
+        $this->configureEngine();
+        Http::fake();
+        $post = route('organizations.simulations.store', $org);
+        $event = ['action' => 'set_unavailable', 'entity_id' => $server];
+        $draft = ['name' => 'Outage', 'idempotency_key' => (string) Str::uuid(), 'events' => [$event]];
+        $this->get(route('organizations.simulations', ['organization' => $org, 'snapshot' => $foreign]))->assertNotFound();
+        $this->post($post, [...$draft, 'snapshot_id' => $foreign])->assertNotFound();
+        $this->post($post, [...$draft, 'events' => [$event, $event]])->assertSessionHasErrors('events.1.entity_id');
+        $this->post($post, [...$draft, 'events' => [array_replace($event, ['action' => 'increase_demand'])]])->assertSessionHasErrors('events.0.action');
+        $this->post($post, [...$draft, 'events' => array_fill(0, 21, $event)])->assertSessionHasErrors('events');
+        Http::assertNothingSent();
+        $this->assertDatabaseEmpty('simulation_runs');
+    }
+
+    public function test_studio_history_search_status_and_pages_remain_scoped_to_the_workspace(): void
+    {
+        [$other, $foreign] = $this->workspace('south-school');
+        $this->fakeCompletedEngine();
+        $this->post(route('organizations.simulations.store', $other), [
+            ...$this->submission($foreign), 'name' => 'Nightly external',
+        ])->assertRedirect();
+        [$org, $server] = $this->workspace('north-school');
+        $this->withoutMiddleware(ThrottleRequests::class);
+        foreach (range(1, 11) as $index) {
+            $this->post(route('organizations.simulations.store', $org), [
+                ...$this->submission($server), 'name' => 'Nightly run '.$index,
+            ])->assertRedirect();
+        }
+        $this->get(route('organizations.simulations', ['organization' => $org, 'q' => 'NIGHTLY', 'status' => 'completed', 'page' => 2]))
+            ->assertInertia(fn (Assert $page) => $page->has('history', 1)->where('paging.current', 2)->where('paging.last', 2)->etc());
+        $this->get(route('organizations.simulations', ['organization' => $org, 'q' => 'external']))
+            ->assertInertia(fn (Assert $page) => $page->has('history', 0)->etc());
+        $this->get(route('organizations.simulations', ['organization' => $org, 'status' => 'failed']))
+            ->assertInertia(fn (Assert $page) => $page->has('history', 0)->etc());
+    }
+
+    public function test_studio_run_quota_is_separate_from_other_workspace_actions(): void
+    {
+        [$org, $server] = $this->workspace('north-school');
+        $this->fakeCompletedEngine();
+        $post = route('organizations.simulations.store', $org);
+        foreach (range(1, 10) as $attempt) {
+            $this->post($post, [...$this->submission($server), 'name' => 'Outage '.$attempt])->assertRedirect();
+        }
+        $this->post($post, $this->submission($server))->assertTooManyRequests();
+        $this->post(route('organizations.simulations.capture', $org))->assertRedirect();
+        Http::assertSentCount(10);
     }
 
     private function workspace(string $slug): array

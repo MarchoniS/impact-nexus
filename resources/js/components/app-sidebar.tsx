@@ -1,5 +1,11 @@
 import { Link, usePage } from '@inertiajs/react';
-import { Building2, LayoutGrid, Network, Settings } from 'lucide-react';
+import {
+    Building2,
+    FlaskConical,
+    LayoutGrid,
+    Network,
+    Settings,
+} from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
@@ -13,7 +19,7 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
-import { graph, index } from '@/routes/organizations';
+import { graph, index, simulations } from '@/routes/organizations';
 import { edit } from '@/routes/profile';
 import type { NavItem } from '@/types';
 import type { WorkspaceProps } from '@/types/workspace';
@@ -34,6 +40,11 @@ export function AppSidebar() {
                   title: 'Nexus Graph',
                   href: graph(active.id),
                   icon: Network,
+              },
+              {
+                  title: 'Impact Studio',
+                  href: simulations(active.id),
+                  icon: FlaskConical,
               },
               ...mainNavItems.slice(2),
           ]

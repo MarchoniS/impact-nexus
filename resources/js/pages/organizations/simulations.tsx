@@ -1,546 +1,476 @@
-import { Head, Link, useForm } from '@inertiajs/react';
-import { FlaskConical } from 'lucide-react';
+import { Head, Link, router, useForm } from '@inertiajs/react';
+import {
+    AlertCircle,
+    ArrowLeft,
+    CheckCircle2,
+    Clock3,
+    FlaskConical,
+} from 'lucide-react';
 import { useState } from 'react';
-import InputError from '@/components/input-error';
+import ImpactIntelligence, {
+    percent,
+} from '@/components/studio/impact-intelligence';
+import ScenarioBuilder, {
+    selectStyle,
+} from '@/components/studio/scenario-builder';
+import SimulationGraph from '@/components/studio/simulation-graph';
+import type { Phase, Selection } from '@/components/studio/simulation-graph';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { graph, simulations } from '@/routes/organizations';
-import { retry, store } from '@/routes/organizations/simulations';
-import type { Organization } from '@/types/workspace';
+import { retry } from '@/routes/organizations/simulations';
+import type { Segment, StudioProps } from '@/types/studio';
 
-type RunState = 'pending' | 'running' | 'completed' | 'failed';
-type Ratio = { numerator: number; denominator: number };
-type EntityMetric = {
-    entity_id: string;
-    state: 'running' | 'degraded' | 'unavailable';
-    demand: number | null;
-    served: number | null;
-    shortage: number | null;
-};
-type Metrics = {
-    pools: {
-        unit: 'periods-per-week';
-        demand: number;
-        served: number;
-        uncovered: number;
-        covered_ratio: Ratio | null;
-    }[];
-    entities: EntityMetric[];
-};
-type Impact = {
-    entity_id: string;
-    before: EntityMetric;
-    after: EntityMetric;
-    event_refs: string[];
-    causes: {
-        kind: 'intrinsic' | 'hard_gate' | 'shared_pool';
-        group_id: string | null;
-        provider_ids: string[];
-    }[];
-    paths: {
-        from_entity_id: string;
-        to_entity_id: string;
-        relationship_id: string;
-    }[][];
-    paths_truncated: boolean;
-};
-type Completed = {
-    baseline: Metrics;
-    outcome: Metrics;
-    direct_impacts: Impact[];
-    indirect_impacts: Impact[];
-};
-type Selected = {
-    id: string;
-    state: RunState;
-    scenario: string;
-    error: string | null;
-    revision: number;
-    snapshot_id: string;
-    can_retry: boolean;
-    labels: Record<string, string>;
-    group_rules: Record<string, 'ALL' | 'ANY' | 'THRESHOLD'>;
-    result: Completed | null;
-};
-type Props = {
-    organization: Organization;
-    targets: { id: string; label: string }[];
-    history: { id: string; state: RunState; name: string }[];
-    selected: Selected | null;
-};
-
-const errors: Record<string, string> = {
+const errorMessages: Record<string, string> = {
+    invalid_input:
+        'The engine rejected the saved inputs. Review the scenario and capture a compatible graph.',
     unsupported_cycle:
-        'The captured graph contains an unsupported operational cycle.',
+        'The snapshot contains an operational cycle. Resolve it in Nexus Graph and capture a new snapshot.',
     unsupported_allocation_feedback:
-        'The captured graph feeds an allocation participant from another consumer.',
-    deadline_exceeded: 'The engine reached its time budget.',
-    engine_busy: 'The engine was busy. Start a new run to try again.',
-    invalid_response: 'The engine result failed verification.',
-    engine_unavailable: 'The engine could not be reached.',
+        'The graph feeds an allocation participant from a downstream consumer. Adjust the graph and capture it again.',
+    unsupported_rule:
+        'The snapshot uses unsupported rules. Capture a compatible graph.',
+    version_mismatch:
+        'The engine version changed. Capture a snapshot using the current engine.',
+    payload_too_large: 'The captured graph exceeds the engine request limit.',
+    result_too_large:
+        'The result exceeds the response limit. Try a smaller graph.',
+    deadline_exceeded:
+        'The engine reached its time limit. Try a smaller graph or scenario.',
+    engine_busy:
+        'The engine is busy. Duplicate the scenario to start a new run when capacity is available.',
+    engine_unavailable:
+        'The engine could not be reached. Once the service is available, duplicate this scenario to retry.',
+    invalid_response:
+        'The engine result failed validation. Check service readiness before starting a new run.',
 };
 
-const percent = (pair: Ratio | null) =>
-    pair === null
-        ? 'N/A'
-        : `${(Math.floor((pair.numerator * 20_000 + pair.denominator) / (2 * pair.denominator)) / 100).toFixed(2)}%`;
-
-function Outcomes({
+function History({
+    organization,
+    source,
     selected,
-    result,
-}: {
-    selected: Selected;
-    result: Completed;
-}) {
-    const label = (id: string) => selected.labels[id] ?? id;
-    const baseline = result.baseline.pools[0];
-    const outcome = result.outcome.pools[0];
-    const shortages = result.outcome.entities.filter(
-        ({ shortage }) => (shortage ?? 0) > 0,
-    );
-    const prior = new Map(
-        result.baseline.entities.map((row) => [row.entity_id, row]),
-    );
-    const impacts = [
-        ...result.direct_impacts.map((impact) => ({
-            impact,
-            category: 'Direct',
-        })),
-        ...result.indirect_impacts.map((impact) => ({
-            impact,
-            category: 'Indirect',
-        })),
-    ];
-
+    history,
+    filters,
+    paging,
+}: StudioProps) {
+    const [search, setSearch] = useState(filters.q);
+    const [state, setState] = useState(filters.status);
+    const anchor = '#simulation-history';
+    const context = selected
+        ? { run: selected.id }
+        : source.id
+          ? { snapshot: source.id }
+          : {};
+    const query = (page: number) => ({
+        ...context,
+        q: filters.q || undefined,
+        status: filters.status || undefined,
+        page,
+    });
     return (
-        <div className="space-y-5">
-            {baseline && outcome ? (
+        <section
+            id="simulation-history"
+            aria-labelledby="history-heading"
+            className="space-y-4 rounded-xl border bg-card p-4 text-card-foreground"
+        >
+            <h2 id="history-heading" className="text-base font-semibold">
+                Simulation history
+            </h2>
+            <form
+                className="flex flex-wrap items-end gap-3"
+                onSubmit={(event) => {
+                    event.preventDefault();
+                    router.visit(
+                        simulations.url(organization.id, {
+                            query: {
+                                ...context,
+                                q: search || undefined,
+                                status: state || undefined,
+                            },
+                        }) + anchor,
+                        { preserveScroll: true },
+                    );
+                }}
+            >
+                <div className="grid gap-1.5">
+                    <Label htmlFor="studio-history-search">
+                        Scenario search
+                    </Label>
+                    <Input
+                        type="search"
+                        id="studio-history-search"
+                        value={search}
+                        maxLength={120}
+                        onChange={(event) => setSearch(event.target.value)}
+                    />
+                </div>
+                <div className="grid gap-1.5">
+                    <Label htmlFor="studio-history-status">Run status</Label>
+                    <select
+                        className={selectStyle}
+                        id="studio-history-status"
+                        value={state}
+                        onChange={(event) => setState(event.target.value)}
+                    >
+                        <option value="">All statuses</option>
+                        {['pending', 'running', 'completed', 'failed'].map(
+                            (value) => (
+                                <option key={value} value={value}>
+                                    {value}
+                                </option>
+                            ),
+                        )}
+                    </select>
+                </div>
+                <Button type="submit" variant="outline">
+                    Filter history
+                </Button>
+            </form>
+            {history.length ? (
                 <div className="overflow-x-auto">
-                    <table className="w-full text-sm">
-                        <caption className="mb-2 text-left font-medium">
-                            Weekly capacity
-                        </caption>
-                        <thead className="text-left text-muted-foreground">
+                    <table className="w-full text-left text-sm">
+                        <thead className="border-b text-xs text-muted-foreground">
                             <tr>
-                                <th scope="col" className="py-2">
-                                    Measure
-                                </th>
-                                <th scope="col">Baseline</th>
-                                <th scope="col">Outcome</th>
-                            </tr>
-                        </thead>
-                        <tbody className="divide-y">
-                            {[
-                                [
-                                    'Required periods',
-                                    baseline.demand,
-                                    outcome.demand,
-                                ],
-                                [
-                                    'Allocated periods',
-                                    baseline.served,
-                                    outcome.served,
-                                ],
-                                [
-                                    'Uncovered periods',
-                                    baseline.uncovered,
-                                    outcome.uncovered,
-                                ],
-                                [
-                                    'Coverage',
-                                    percent(baseline.covered_ratio),
-                                    percent(outcome.covered_ratio),
-                                ],
-                            ].map(([name, before, after]) => (
-                                <tr key={name}>
+                                {[
+                                    'Scenario',
+                                    'Status',
+                                    'Run',
+                                    'Snapshot',
+                                    'Executed',
+                                    'Engine',
+                                    'Outcome coverage',
+                                    'Action',
+                                ].map((name) => (
                                     <th
-                                        scope="row"
-                                        className="py-2 text-left font-medium"
+                                        key={name}
+                                        scope="col"
+                                        className="p-2 whitespace-nowrap"
                                     >
                                         {name}
                                     </th>
-                                    <td>{before}</td>
-                                    <td>{after}</td>
+                                ))}
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y">
+                            {history.map((row) => (
+                                <tr key={row.id}>
+                                    <th
+                                        scope="row"
+                                        className="max-w-64 p-2 font-medium wrap-anywhere"
+                                    >
+                                        {row.name}
+                                    </th>
+                                    <td className="p-2 capitalize">
+                                        {row.state}
+                                    </td>
+                                    <td
+                                        className="p-2 font-mono text-xs"
+                                        title={row.id}
+                                    >
+                                        {row.id.slice(0, 8)}
+                                    </td>
+                                    <td
+                                        className="p-2 font-mono text-xs"
+                                        title={row.snapshot_id}
+                                    >
+                                        {row.snapshot_id.slice(0, 8)}
+                                    </td>
+                                    <td className="p-2 whitespace-nowrap">
+                                        <time
+                                            dateTime={
+                                                row.finished_at ??
+                                                row.created_at
+                                            }
+                                        >
+                                            {new Intl.DateTimeFormat(
+                                                undefined,
+                                                {
+                                                    dateStyle: 'medium',
+                                                    timeStyle: 'short',
+                                                    timeZone: 'UTC',
+                                                },
+                                            ).format(
+                                                new Date(
+                                                    row.finished_at ??
+                                                        row.created_at,
+                                                ),
+                                            )}{' '}
+                                            UTC
+                                        </time>
+                                    </td>
+                                    <td className="p-2">
+                                        {row.engine_version}
+                                    </td>
+                                    <td className="p-2">
+                                        {percent(row.coverage)}
+                                    </td>
+                                    <td className="p-2">
+                                        <Link
+                                            className="text-primary underline"
+                                            aria-label={`Open run ${row.name}`}
+                                            href={simulations(organization.id, {
+                                                query: { run: row.id },
+                                            })}
+                                        >
+                                            Open
+                                        </Link>
+                                    </td>
                                 </tr>
                             ))}
                         </tbody>
                     </table>
-                    {baseline.covered_ratio && outcome.covered_ratio && (
-                        <p className="mt-2 text-sm text-muted-foreground">
-                            Coverage change:{' '}
-                            {(
-                                (outcome.covered_ratio.numerator /
-                                    outcome.covered_ratio.denominator -
-                                    baseline.covered_ratio.numerator /
-                                        baseline.covered_ratio.denominator) *
-                                100
-                            ).toFixed(2)}{' '}
-                            percentage points.
-                        </p>
-                    )}
                 </div>
             ) : (
                 <p className="text-sm text-muted-foreground">
-                    This graph has no weekly quantities. Operational
-                    consequences are shown below.
+                    {filters.q || filters.status
+                        ? 'No runs match these filters.'
+                        : 'Completed and failed runs will appear here.'}
                 </p>
             )}
-            {shortages.length > 0 && (
-                <section>
-                    <h3 className="font-semibold">Capacity shortages</h3>
-                    <ul className="mt-2 space-y-1 text-sm">
-                        {shortages.map((item) => (
-                            <li key={item.entity_id}>
-                                {label(item.entity_id)}: {item.shortage}{' '}
-                                uncovered periods (baseline:{' '}
-                                {prior.get(item.entity_id)?.shortage ?? 0}).
-                            </li>
-                        ))}
-                    </ul>
-                </section>
+            {(paging.last > 1 || paging.current > 1) && (
+                <nav
+                    aria-label="History pages"
+                    className="flex flex-wrap items-center gap-3 text-sm"
+                >
+                    {paging.current > 1 && (
+                        <Button asChild variant="outline" size="sm">
+                            <Link
+                                href={
+                                    simulations.url(organization.id, {
+                                        query: query(paging.current - 1),
+                                    }) + anchor
+                                }
+                                preserveScroll
+                            >
+                                Previous page
+                            </Link>
+                        </Button>
+                    )}
+                    <span>
+                        Page {paging.current} of {paging.last}
+                    </span>
+                    {paging.current < paging.last && (
+                        <Button asChild variant="outline" size="sm">
+                            <Link
+                                href={
+                                    simulations.url(organization.id, {
+                                        query: query(paging.current + 1),
+                                    }) + anchor
+                                }
+                                preserveScroll
+                            >
+                                Next page
+                            </Link>
+                        </Button>
+                    )}
+                </nav>
             )}
-            <section className="space-y-2">
-                <h3 className="font-semibold">Causal explanations</h3>
-                {impacts.map(({ impact, category }) => (
-                    <details
-                        key={impact.entity_id}
-                        className="rounded-md border p-3 text-sm"
-                    >
-                        <summary className="cursor-pointer font-medium">
-                            {label(impact.entity_id)} · {category} ·{' '}
-                            {impact.before.state} → {impact.after.state}
-                        </summary>
-                        <div className="mt-3 space-y-2 text-muted-foreground">
-                            {impact.event_refs.length > 0 && (
-                                <p>
-                                    Event: set unavailable on{' '}
-                                    {impact.event_refs
-                                        .map((ref) =>
-                                            label(
-                                                ref.slice(ref.indexOf(':') + 1),
-                                            ),
-                                        )
-                                        .join(', ')}
-                                    .
-                                </p>
-                            )}
-                            {impact.after.demand !== null && (
-                                <p>
-                                    {impact.after.served} of{' '}
-                                    {impact.after.demand} required periods
-                                    allocated. {impact.after.shortage}{' '}
-                                    uncovered.
-                                </p>
-                            )}
-                            {impact.causes.map((cause) => (
-                                <p key={cause.kind + (cause.group_id ?? '')}>
-                                    {cause.kind === 'intrinsic'
-                                        ? 'The scenario changed this entity’s intrinsic state.'
-                                        : `${selected.group_rules[cause.group_id ?? '']} group · ${cause.kind === 'hard_gate' ? 'availability changed' : 'shared allocation changed'}${cause.provider_ids.length ? ' · ' + cause.provider_ids.map(label).join(', ') : ''}.`}
-                                </p>
-                            ))}
-                            {impact.paths.map((path) => (
-                                <p
-                                    key={path
-                                        .map(
-                                            ({ relationship_id }) =>
-                                                relationship_id,
-                                        )
-                                        .join(':')}
-                                >
-                                    {[
-                                        label(path[0].from_entity_id),
-                                        ...path.map(({ to_entity_id }) =>
-                                            label(to_entity_id),
-                                        ),
-                                    ].join(' → ')}
-                                </p>
-                            ))}
-                            {impact.paths_truncated && (
-                                <p>Showing the first eight traced paths.</p>
-                            )}
-                        </div>
-                    </details>
-                ))}
-            </section>
-        </div>
+        </section>
     );
 }
 
-export default function Simulations({
-    organization,
-    targets,
-    history,
-    selected,
-}: Props) {
-    const [filter, setFilter] = useState('');
-    const form = useForm({
-        name: 'Availability test',
-        action: 'set_unavailable',
-        targets: [] as string[],
-        idempotency_key: '',
-    });
+function Workspace(props: StudioProps) {
+    const { organization, source, selected } = props;
+    const [selection, setSelection] = useState<Selection>(null);
+    const [path, setPath] = useState<Segment[]>([]);
+    const [phase, setPhase] = useState<Phase>('outcome');
+    const [submitting, setSubmitting] = useState(false);
     const retryForm = useForm({});
-    const labels = new Map(targets.map(({ id, label }) => [id, label]));
-    const filterMatches = targets.filter(({ label }) =>
-        label.toLowerCase().includes(filter.trim().toLowerCase()),
-    );
+    const status =
+        submitting || retryForm.processing
+            ? 'Submitting'
+            : (selected?.state ?? 'Ready');
+    const statusIcon =
+        status === 'completed' ? (
+            <CheckCircle2 aria-hidden="true" />
+        ) : status === 'failed' ? (
+            <AlertCircle aria-hidden="true" />
+        ) : (
+            <Clock3 aria-hidden="true" />
+        );
+    function select(next: Selection) {
+        setSelection(next);
+        const match =
+            next?.kind === 'entity'
+                ? (selected?.result?.direct_impacts.find(
+                      ({ entity_id }) => entity_id === next.id,
+                  ) ??
+                  selected?.result?.indirect_impacts.find(
+                      ({ entity_id }) => entity_id === next.id,
+                  ))
+                : undefined;
+        setPath(match?.paths[0] ?? []);
+    }
     return (
-        <div className="mx-auto max-w-7xl space-y-6 p-4 sm:p-8">
-            <Head title="Nexus Engine verification" />
-            <header className="space-y-2">
-                <h1 className="text-3xl font-semibold tracking-tight">
-                    Nexus Engine verification
-                </h1>
-                <p className="text-sm text-muted-foreground">
-                    {organization.name} · One-week model
-                </p>
-            </header>
-
-            <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
-                <section className="space-y-5 rounded-xl border bg-card p-5">
-                    <h2 className="font-semibold">New simulation</h2>
-                    {targets.length === 0 ? (
-                        <p className="text-sm text-muted-foreground">
-                            Add running entities or load the synthetic school in{' '}
-                            <Link
-                                className="text-primary underline"
-                                href={graph(organization.id)}
-                            >
-                                Nexus Graph
-                            </Link>
-                            .
-                        </p>
-                    ) : (
-                        <form
-                            className="space-y-4"
-                            onSubmit={(event) => {
-                                event.preventDefault();
-                                const key =
-                                    form.data.idempotency_key ||
-                                    crypto.randomUUID();
-                                form.setData('idempotency_key', key);
-                                form.transform((input) => ({
-                                    ...input,
-                                    idempotency_key: key,
-                                }));
-                                form.post(store.url(organization.id), {
-                                    preserveScroll: true,
-                                    onSuccess: () =>
-                                        form.reset('idempotency_key'),
-                                });
-                            }}
-                        >
-                            <div className="grid gap-2">
-                                <Label htmlFor="scenario-name">
-                                    Scenario name
-                                </Label>
-                                <Input
-                                    id="scenario-name"
-                                    required
-                                    maxLength={120}
-                                    value={form.data.name}
-                                    onChange={(event) =>
-                                        form.setData({
-                                            ...form.data,
-                                            name: event.target.value,
-                                            idempotency_key: '',
-                                        })
-                                    }
-                                />
-                            </div>
-                            <div className="grid gap-2">
-                                <Label htmlFor="scenario-event">Event</Label>
-                                <select
-                                    id="scenario-event"
-                                    value={form.data.action}
-                                    onChange={(event) =>
-                                        form.setData(
-                                            'action',
-                                            event.target.value,
-                                        )
-                                    }
-                                    className="h-9 rounded-md border border-input bg-background px-2 text-sm"
-                                >
-                                    <option value="set_unavailable">
-                                        Set unavailable
-                                    </option>
-                                </select>
-                            </div>
-                            <fieldset className="space-y-2">
-                                <legend className="text-sm font-medium">
-                                    Affected entities
-                                </legend>
-                                <Input
-                                    aria-label="Filter entities"
-                                    placeholder="Filter by name"
-                                    value={filter}
-                                    onChange={(event) =>
-                                        setFilter(event.target.value)
-                                    }
-                                />
-                                <div className="max-h-48 space-y-2 overflow-y-auto rounded-md border p-2">
-                                    {filterMatches.map(({ id, label }) => (
-                                        <label
-                                            key={id}
-                                            className="flex items-center gap-2 text-sm"
-                                        >
-                                            <input
-                                                type="checkbox"
-                                                checked={form.data.targets.includes(
-                                                    id,
-                                                )}
-                                                disabled={
-                                                    !form.data.targets.includes(
-                                                        id,
-                                                    ) &&
-                                                    form.data.targets.length >=
-                                                        25
-                                                }
-                                                onChange={(event) =>
-                                                    form.setData({
-                                                        ...form.data,
-                                                        idempotency_key: '',
-                                                        targets: event.target
-                                                            .checked
-                                                            ? [
-                                                                  ...form.data
-                                                                      .targets,
-                                                                  id,
-                                                              ]
-                                                            : form.data.targets.filter(
-                                                                  (item) =>
-                                                                      item !==
-                                                                      id,
-                                                              ),
-                                                    })
-                                                }
-                                            />
-                                            {label}
-                                        </label>
-                                    ))}
-                                    {filterMatches.length === 0 && (
-                                        <p className="text-sm text-muted-foreground">
-                                            No entities match.
-                                        </p>
-                                    )}
-                                </div>
-                                <p className="text-sm text-muted-foreground">
-                                    {form.data.targets.length}/25 selected
-                                    {form.data.targets.length
-                                        ? ` · ${form.data.targets.map((id) => labels.get(id)).join(', ')}`
-                                        : ''}
-                                </p>
-                            </fieldset>
-                            {Object.entries(form.errors).map(
-                                ([key, message]) => (
-                                    <InputError key={key} message={message} />
-                                ),
-                            )}
-                            <Button
-                                type="submit"
-                                disabled={
-                                    form.processing ||
-                                    form.data.targets.length === 0
-                                }
-                            >
-                                <FlaskConical aria-hidden="true" />
-                                {form.processing
-                                    ? 'Running…'
-                                    : 'Run simulation'}
-                            </Button>
-                        </form>
-                    )}
-                    <section className="space-y-2 border-t pt-4">
-                        <h2 className="font-semibold">Recent runs</h2>
-                        {history.length === 0 ? (
-                            <p className="text-sm text-muted-foreground">
-                                No runs yet.
-                            </p>
-                        ) : (
-                            <ul className="space-y-2">
-                                {history.map((run) => (
-                                    <li key={run.id}>
-                                        <Link
-                                            className="text-sm text-primary underline-offset-4 hover:underline"
-                                            aria-current={
-                                                selected?.id === run.id
-                                                    ? 'page'
-                                                    : undefined
-                                            }
-                                            href={simulations(organization.id, {
-                                                query: { run: run.id },
-                                            })}
-                                        >
-                                            {run.name} · {run.state}
-                                        </Link>
-                                    </li>
-                                ))}
-                            </ul>
+        <>
+            <div className="rounded-xl border bg-card p-4 text-card-foreground">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div
+                        role="status"
+                        className="flex min-w-0 items-center gap-2 text-sm capitalize [&>svg]:size-4"
+                    >
+                        {statusIcon}
+                        <span className="font-medium">{status}</span>
+                        {selected && (
+                            <span className="border-l pl-2 wrap-anywhere normal-case">
+                                {selected.scenario}
+                            </span>
                         )}
-                    </section>
-                </section>
-
-                <section className="space-y-4 rounded-xl border bg-card p-5">
-                    <h2 className="font-semibold">
-                        {selected?.scenario ?? 'Simulation result'}
-                    </h2>
-                    {selected ? (
-                        <>
-                            <p className="text-sm break-all text-muted-foreground">
-                                Snapshot {selected.snapshot_id} · Revision{' '}
-                                {selected.revision}
-                            </p>
-                            {selected.result ? (
-                                <Outcomes
-                                    selected={selected}
-                                    result={selected.result}
-                                />
-                            ) : (
-                                <div className="space-y-2 text-sm">
-                                    <p
-                                        role="status"
-                                        className={
-                                            selected.state === 'failed'
-                                                ? 'text-destructive-foreground'
-                                                : 'text-muted-foreground'
-                                        }
-                                    >
-                                        {selected.state === 'failed'
-                                            ? (errors[selected.error ?? ''] ??
-                                              'The simulation could not be completed.')
-                                            : `Run ${selected.state}.`}
-                                    </p>
-                                    {selected.can_retry && (
-                                        <Button
-                                            type="button"
-                                            variant="outline"
-                                            disabled={retryForm.processing}
-                                            onClick={() =>
-                                                retryForm.post(
-                                                    retry.url({
-                                                        organization:
-                                                            organization.id,
-                                                        run: selected.id,
-                                                    }),
-                                                )
-                                            }
-                                        >
-                                            Retry frozen run
-                                        </Button>
-                                    )}
-                                </div>
-                            )}
-                        </>
-                    ) : (
-                        <p className="text-sm text-muted-foreground">
-                            Run a scenario to compare it with its captured
-                            baseline.
+                    </div>
+                    {selected && (
+                        <p className="text-xs text-muted-foreground">
+                            Revision {source.revision} · Engine{' '}
+                            {selected.engine_version}
                         </p>
                     )}
-                </section>
+                    {selected?.state === 'running' && (
+                        <Button size="sm" variant="outline" asChild>
+                            <Link
+                                href={simulations(organization.id, {
+                                    query: { run: selected.id },
+                                })}
+                                preserveScroll
+                            >
+                                Refresh status
+                            </Link>
+                        </Button>
+                    )}
+                    {selected?.can_retry && (
+                        <Button
+                            size="sm"
+                            variant="outline"
+                            disabled={retryForm.processing}
+                            onClick={() =>
+                                retryForm.post(
+                                    retry.url({
+                                        organization: organization.id,
+                                        run: selected.id,
+                                    }),
+                                    { preserveScroll: true },
+                                )
+                            }
+                        >
+                            Retry interrupted run
+                        </Button>
+                    )}
+                </div>
+                {selected?.error && (
+                    <p
+                        role="alert"
+                        className="mt-2 text-sm text-destructive-foreground"
+                    >
+                        {errorMessages[selected.error] ??
+                            'This run failed. Review the saved scenario before starting a new run.'}
+                    </p>
+                )}
+                {selected && (
+                    <details className="mt-2 text-xs text-muted-foreground">
+                        <summary className="cursor-pointer">
+                            Run and snapshot IDs
+                        </summary>
+                        <dl className="mt-2 grid grid-cols-[auto_1fr] gap-2">
+                            <dt>Run</dt>
+                            <dd className="font-mono break-all">
+                                {selected.id}
+                            </dd>
+                            <dt>Snapshot</dt>
+                            <dd className="font-mono break-all">
+                                {selected.snapshot_id}
+                            </dd>
+                        </dl>
+                    </details>
+                )}
             </div>
+            <div className="grid items-start gap-4 lg:grid-cols-[minmax(13rem,1fr)_minmax(20rem,2fr)] xl:grid-cols-[minmax(13rem,1fr)_minmax(19rem,1.8fr)_minmax(17rem,1.25fr)]">
+                <ScenarioBuilder
+                    organization={organization}
+                    source={source}
+                    snapshots={props.snapshots}
+                    selected={selected}
+                    inspect={(id) => select({ kind: 'entity', id })}
+                    onSubmitting={setSubmitting}
+                />
+                <SimulationGraph
+                    source={source}
+                    result={selected?.result ?? null}
+                    selected={selection}
+                    select={select}
+                    path={path}
+                    phase={phase}
+                    setPhase={setPhase}
+                />
+                <ImpactIntelligence
+                    source={source}
+                    result={selected?.result ?? null}
+                    selection={selection}
+                    select={select}
+                    path={path}
+                    setPath={setPath}
+                />
+            </div>
+        </>
+    );
+}
+
+export default function ImpactStudio(props: StudioProps) {
+    return (
+        <div className="impact-studio mx-auto max-w-[112rem] space-y-4 p-4 lg:p-6">
+            <Head title="Impact Studio" />
+            <header className="flex flex-wrap items-end justify-between gap-3">
+                <div className="space-y-1">
+                    <h1 className="flex items-center gap-2 text-3xl font-semibold tracking-tight">
+                        <FlaskConical
+                            className="size-6 text-primary"
+                            aria-hidden="true"
+                        />
+                        Impact Studio
+                    </h1>
+                    <p className="text-sm text-muted-foreground">
+                        {props.organization.name}
+                    </p>
+                </div>
+                <Button asChild variant="outline" size="sm">
+                    <Link href={graph(props.organization.id)}>
+                        <ArrowLeft /> Nexus Graph
+                    </Link>
+                </Button>
+            </header>
+            <nav
+                aria-label="Studio sections"
+                className="flex flex-wrap gap-x-4 gap-y-2 text-sm"
+            >
+                <a href="#scenario-builder" className="text-primary underline">
+                    Scenario
+                </a>
+                <a href="#simulation-graph" className="text-primary underline">
+                    Graph
+                </a>
+                <a
+                    href="#impact-intelligence"
+                    className="text-primary underline"
+                >
+                    Impact
+                </a>
+                <a
+                    href="#simulation-history"
+                    className="text-primary underline"
+                >
+                    History
+                </a>
+            </nav>
+            <Workspace
+                key={
+                    props.organization.id +
+                    ':' +
+                    (props.selected?.id ?? props.source.id ?? 'live')
+                }
+                {...props}
+            />
+            <History
+                key={props.filters.q + ':' + props.filters.status}
+                {...props}
+            />
         </div>
     );
 }

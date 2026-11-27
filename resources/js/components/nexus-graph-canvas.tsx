@@ -2,16 +2,70 @@ import {
     Background,
     Controls,
     MarkerType,
+    MiniMap,
+    Panel,
     Position,
     ReactFlow,
+    useReactFlow,
 } from '@xyflow/react';
 import type { Edge, Node } from '@xyflow/react';
 import '@xyflow/react/style.css';
+import {
+    CircleCheck,
+    CircleHelp,
+    CircleMinus,
+    TriangleAlert,
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { useAppearance } from '@/hooks/use-appearance';
 import type { Entity, Relationship, RelationshipType } from '@/types/graph';
 
+type CanvasEntity = Pick<Entity, 'id' | 'label'> & {
+    state: Entity['state'] | 'degraded' | 'unknown';
+};
+
+const stateIcons = {
+    running: CircleCheck,
+    unavailable: CircleMinus,
+    degraded: TriangleAlert,
+    unknown: CircleHelp,
+};
+
+type Evidence = {
+    marks: ReadonlyMap<string, string>;
+    pathNodes: ReadonlySet<string>;
+    pathEdges: ReadonlySet<string>;
+    groupStates: ReadonlyMap<string, string>;
+    selectedId: string | null;
+    visibleNodes: ReadonlySet<string>;
+    visibleEdges: ReadonlySet<string>;
+    hasResult: boolean;
+    focused: boolean;
+};
+
+function ZoomToPath({ nodes }: { nodes: ReadonlySet<string> }) {
+    const { fitView } = useReactFlow();
+    return (
+        <Panel position="top-right">
+            <Button
+                size="sm"
+                variant="outline"
+                onClick={() => {
+                    void fitView({
+                        nodes: [...nodes].map((id) => ({ id })),
+                        maxZoom: 1,
+                        padding: 0.2,
+                    });
+                }}
+            >
+                Zoom to causal path
+            </Button>
+        </Panel>
+    );
+}
+
 function layout(
-    entities: Entity[],
+    entities: CanvasEntity[],
     relationships: Relationship[],
     types: Map<string, RelationshipType>,
 ) {
@@ -69,12 +123,16 @@ export default function NexusGraphCanvas({
     types,
     onSelectEntity,
     onSelectRelationship,
+    evidence,
+    expanded = false,
 }: {
-    entities: Entity[];
+    entities: CanvasEntity[];
     relationships: Relationship[];
     types: Map<string, RelationshipType>;
     onSelectEntity: (id: string) => void;
     onSelectRelationship: (id: string) => void;
+    evidence?: Evidence;
+    expanded?: boolean;
 }) {
     const { resolvedAppearance } = useAppearance();
     const colors = resolvedAppearance === 'dark' ? darkEdges : lightEdges;
@@ -95,13 +153,27 @@ export default function NexusGraphCanvas({
         const column = levels.get(entity.id) ?? 0;
         const row = rows.get(column) ?? 0;
         rows.set(column, row + 1);
+        const mark = evidence?.marks.get(entity.id) ?? 'Unchanged';
+        const highlighted = evidence?.pathNodes.has(entity.id);
+        const StateIcon = stateIcons[entity.state];
         return {
             id: entity.id,
             data: {
                 label: (
                     <>
                         <strong>{entity.label}</strong>
-                        <span className="block capitalize">{entity.state}</span>
+                        <span className="flex items-center justify-center gap-1 capitalize">
+                            {evidence && (
+                                <StateIcon
+                                    className="size-3"
+                                    aria-hidden="true"
+                                />
+                            )}
+                            {entity.state}
+                        </span>
+                        {evidence?.hasResult && (
+                            <span className="block font-medium">{mark}</span>
+                        )}
                     </>
                 ),
             },
@@ -109,12 +181,22 @@ export default function NexusGraphCanvas({
                 x:
                     ((levelColumns.get(column) ?? 0) +
                         Math.floor(row / rowsPerColumn)) *
-                    240,
-                y: (row % rowsPerColumn) * 78,
+                    (evidence?.focused ? 340 : 240),
+                y: (row % rowsPerColumn) * (evidence ? 105 : 78),
             },
             sourcePosition: Position.Right,
             targetPosition: Position.Left,
-            ariaLabel: entity.label + ', ' + entity.state,
+            ariaLabel: evidence?.hasResult
+                ? entity.label + ', ' + entity.state + ', ' + mark
+                : entity.label + ', ' + entity.state,
+            className: evidence ? 'studio-node' : undefined,
+            hidden: evidence
+                ? !evidence.visibleNodes.has(entity.id)
+                : undefined,
+            selected: evidence?.selectedId === entity.id || undefined,
+            style: highlighted
+                ? { outline: '3px solid var(--primary)', outlineOffset: '2px' }
+                : undefined,
         };
     });
     const edgeOrders = new Map<string, number>();
@@ -124,12 +206,21 @@ export default function NexusGraphCanvas({
         const key = edge.provider_id + ':' + edge.dependent_id;
         const index = edgeOrders.get(key) ?? 0;
         edgeOrders.set(key, index + 1);
-        const color = colors[kind];
+        const highlighted = evidence?.pathEdges.has(edge.id);
+        const groupState = edge.group_id
+            ? evidence?.groupStates.get(edge.group_id)
+            : undefined;
+        const color = highlighted ? 'var(--primary)' : colors[kind];
+        const label = groupState
+            ? `${type?.label ?? 'Relationship'} · ${groupState}`
+            : type?.label;
         return {
             id: edge.id,
             source: edge.provider_id,
             target: edge.dependent_id,
-            label: type?.label,
+            label,
+            ariaLabel: label,
+            hidden: evidence ? !evidence.visibleEdges.has(edge.id) : undefined,
             type: 'smoothstep',
             pathOptions: {
                 offset: 16 + index * 24,
@@ -140,9 +231,10 @@ export default function NexusGraphCanvas({
             markerEnd: { type: MarkerType.ArrowClosed, color },
             style: {
                 stroke: color,
-                strokeWidth: 1.6,
+                strokeWidth: highlighted ? 4 : 1.6,
                 strokeDasharray:
-                    kind === 'operational' || kind === 'allocation'
+                    (kind === 'operational' || kind === 'allocation') &&
+                    groupState !== 'Unsatisfied'
                         ? undefined
                         : '6 4',
             },
@@ -151,7 +243,7 @@ export default function NexusGraphCanvas({
 
     return (
         <div
-            className="nexus-graph-map h-[30rem] overflow-hidden rounded-xl border bg-background"
+            className={`nexus-graph-map overflow-hidden rounded-xl border bg-background ${expanded ? 'h-full' : evidence ? 'h-[34rem]' : 'h-[30rem]'}`}
             aria-label="Directed dependency map"
             data-theme={resolvedAppearance}
         >
@@ -169,6 +261,20 @@ export default function NexusGraphCanvas({
             >
                 <Background gap={20} />
                 <Controls showInteractive={false} />
+                {evidence &&
+                    !evidence.focused &&
+                    evidence.pathNodes.size > 0 && (
+                        <ZoomToPath nodes={evidence.pathNodes} />
+                    )}
+                {evidence && (
+                    <MiniMap
+                        pannable
+                        zoomable
+                        nodeColor="var(--primary)"
+                        bgColor="var(--card)"
+                        maskColor="color-mix(in srgb, var(--background) 65%, transparent)"
+                    />
+                )}
             </ReactFlow>
         </div>
     );
