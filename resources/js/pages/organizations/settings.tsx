@@ -1,6 +1,7 @@
-import { Head } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import OrganizationForm from '@/components/organization-form';
-import { edit, index } from '@/routes/organizations';
+import { Button } from '@/components/ui/button';
+import { edit, graph, index } from '@/routes/organizations';
 import type { Organization } from '@/types/workspace';
 
 export default function OrganizationSettings({
@@ -18,6 +19,9 @@ export default function OrganizationSettings({
                 <h2 className="text-lg font-semibold break-words">
                     {organization.name}
                 </h2>
+                <Button asChild variant="outline">
+                    <Link href={graph(organization.id)}>Open Nexus Graph</Link>
+                </Button>
                 <OrganizationForm
                     key={organization.id}
                     organization={organization}

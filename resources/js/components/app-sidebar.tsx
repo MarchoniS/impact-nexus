@@ -1,5 +1,5 @@
-import { Link } from '@inertiajs/react';
-import { Building2, LayoutGrid, Settings } from 'lucide-react';
+import { Link, usePage } from '@inertiajs/react';
+import { Building2, LayoutGrid, Network, Settings } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
@@ -13,9 +13,10 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
-import { index } from '@/routes/organizations';
+import { graph, index } from '@/routes/organizations';
 import { edit } from '@/routes/profile';
 import type { NavItem } from '@/types';
+import type { WorkspaceProps } from '@/types/workspace';
 
 const mainNavItems: NavItem[] = [
     { title: 'Overview', href: dashboard(), icon: LayoutGrid },
@@ -24,6 +25,20 @@ const mainNavItems: NavItem[] = [
 ];
 
 export function AppSidebar() {
+    const { workspace } = usePage<WorkspaceProps>().props;
+    const active = workspace.active;
+    const items = active
+        ? [
+              ...mainNavItems.slice(0, 2),
+              {
+                  title: 'Nexus Graph',
+                  href: graph(active.id),
+                  icon: Network,
+              },
+              ...mainNavItems.slice(2),
+          ]
+        : mainNavItems;
+
     return (
         <Sidebar collapsible="icon">
             <SidebarHeader className="border-b px-3 py-4">
@@ -39,7 +54,7 @@ export function AppSidebar() {
             </SidebarHeader>
             <SidebarContent className="pt-4">
                 <nav aria-label="Main navigation">
-                    <NavMain items={mainNavItems} />
+                    <NavMain items={items} />
                 </nav>
             </SidebarContent>
             <SidebarFooter className="border-t">

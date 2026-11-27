@@ -1,0 +1,881 @@
+{
+  "version": "education-1",
+  "entities": [
+    {
+      "ordinal": 1,
+      "code": "alder",
+      "type": "teacher",
+      "label": "Alder",
+      "state": "running",
+      "capacity": 6,
+      "demand": null,
+      "unit": "periods-per-week",
+      "attributes": {
+        "qualifications": [
+          "maths"
+        ]
+      }
+    },
+    {
+      "ordinal": 2,
+      "code": "birch",
+      "type": "teacher",
+      "label": "Birch",
+      "state": "running",
+      "capacity": 4,
+      "demand": null,
+      "unit": "periods-per-week",
+      "attributes": {
+        "qualifications": [
+          "maths",
+          "science"
+        ]
+      }
+    },
+    {
+      "ordinal": 3,
+      "code": "cedar",
+      "type": "teacher",
+      "label": "Cedar",
+      "state": "running",
+      "capacity": 3,
+      "demand": null,
+      "unit": "periods-per-week",
+      "attributes": {
+        "qualifications": [
+          "science"
+        ]
+      }
+    },
+    {
+      "ordinal": 4,
+      "code": "spruce",
+      "type": "teacher",
+      "label": "Spruce",
+      "state": "unavailable",
+      "capacity": 3,
+      "demand": null,
+      "unit": "periods-per-week",
+      "attributes": {
+        "qualifications": [
+          "maths"
+        ]
+      }
+    },
+    {
+      "ordinal": 10,
+      "code": "maths",
+      "type": "class",
+      "label": "Mathematics",
+      "state": "running",
+      "capacity": null,
+      "demand": 6,
+      "unit": "periods-per-week",
+      "attributes": {}
+    },
+    {
+      "ordinal": 11,
+      "code": "science",
+      "type": "class",
+      "label": "Science",
+      "state": "running",
+      "capacity": null,
+      "demand": 4,
+      "unit": "periods-per-week",
+      "attributes": {}
+    },
+    {
+      "ordinal": 12,
+      "code": "room",
+      "type": "classroom",
+      "label": "STEM classroom",
+      "state": "running",
+      "capacity": null,
+      "demand": null,
+      "unit": null,
+      "attributes": {}
+    },
+    {
+      "ordinal": 20,
+      "code": "academics",
+      "type": "service",
+      "label": "Academic service",
+      "state": "running",
+      "capacity": null,
+      "demand": null,
+      "unit": null,
+      "attributes": {}
+    },
+    {
+      "ordinal": 30,
+      "code": "primary",
+      "type": "server",
+      "label": "Primary server",
+      "state": "running",
+      "capacity": null,
+      "demand": null,
+      "unit": null,
+      "attributes": {}
+    },
+    {
+      "ordinal": 31,
+      "code": "backup",
+      "type": "server",
+      "label": "Backup server",
+      "state": "running",
+      "capacity": null,
+      "demand": null,
+      "unit": null,
+      "attributes": {}
+    },
+    {
+      "ordinal": 32,
+      "code": "portal",
+      "type": "service",
+      "label": "School portal",
+      "state": "running",
+      "capacity": null,
+      "demand": null,
+      "unit": null,
+      "attributes": {}
+    },
+    {
+      "ordinal": 34,
+      "code": "sign-in",
+      "type": "service",
+      "label": "Lab sign-in",
+      "state": "running",
+      "capacity": null,
+      "demand": null,
+      "unit": null,
+      "attributes": {}
+    },
+    {
+      "ordinal": 40,
+      "code": "stem",
+      "type": "department",
+      "label": "STEM",
+      "state": "running",
+      "capacity": null,
+      "demand": null,
+      "unit": null,
+      "attributes": {}
+    },
+    {
+      "ordinal": 41,
+      "code": "north",
+      "type": "student-group",
+      "label": "Group North",
+      "state": "running",
+      "capacity": null,
+      "demand": null,
+      "unit": null,
+      "attributes": {}
+    },
+    {
+      "ordinal": 50,
+      "code": "humanities",
+      "type": "department",
+      "label": "Humanities",
+      "state": "running",
+      "capacity": null,
+      "demand": null,
+      "unit": null,
+      "attributes": {}
+    },
+    {
+      "ordinal": 51,
+      "code": "humanities-service",
+      "type": "service",
+      "label": "Humanities academic service",
+      "state": "running",
+      "capacity": null,
+      "demand": null,
+      "unit": null,
+      "attributes": {}
+    },
+    {
+      "ordinal": 52,
+      "code": "humanities-class-a",
+      "type": "class",
+      "label": "Humanities class A",
+      "state": "running",
+      "capacity": null,
+      "demand": 6,
+      "unit": "periods-per-week",
+      "attributes": {}
+    },
+    {
+      "ordinal": 54,
+      "code": "humanities-room-a",
+      "type": "classroom",
+      "label": "Humanities room A",
+      "state": "running",
+      "capacity": null,
+      "demand": null,
+      "unit": null,
+      "attributes": {}
+    },
+    {
+      "ordinal": 56,
+      "code": "humanities-class-a-group",
+      "type": "student-group",
+      "label": "Humanities group A",
+      "state": "running",
+      "capacity": null,
+      "demand": null,
+      "unit": null,
+      "attributes": {}
+    },
+    {
+      "ordinal": 58,
+      "code": "humanities-teacher-1",
+      "type": "teacher",
+      "label": "Humanities teacher 1",
+      "state": "running",
+      "capacity": 4,
+      "demand": null,
+      "unit": "periods-per-week",
+      "attributes": {
+        "qualifications": [
+          "humanities-a"
+        ]
+      }
+    },
+    {
+      "ordinal": 59,
+      "code": "humanities-teacher-2",
+      "type": "teacher",
+      "label": "Humanities teacher 2",
+      "state": "running",
+      "capacity": 4,
+      "demand": null,
+      "unit": "periods-per-week",
+      "attributes": {
+        "qualifications": [
+          "humanities-a"
+        ]
+      }
+    },
+    {
+      "ordinal": 53,
+      "code": "humanities-class-b",
+      "type": "class",
+      "label": "Humanities class B",
+      "state": "running",
+      "capacity": null,
+      "demand": 5,
+      "unit": "periods-per-week",
+      "attributes": {}
+    },
+    {
+      "ordinal": 55,
+      "code": "humanities-room-b",
+      "type": "classroom",
+      "label": "Humanities room B",
+      "state": "running",
+      "capacity": null,
+      "demand": null,
+      "unit": null,
+      "attributes": {}
+    },
+    {
+      "ordinal": 57,
+      "code": "humanities-class-b-group",
+      "type": "student-group",
+      "label": "Humanities group B",
+      "state": "running",
+      "capacity": null,
+      "demand": null,
+      "unit": null,
+      "attributes": {}
+    },
+    {
+      "ordinal": 60,
+      "code": "humanities-teacher-3",
+      "type": "teacher",
+      "label": "Humanities teacher 3",
+      "state": "running",
+      "capacity": 3,
+      "demand": null,
+      "unit": "periods-per-week",
+      "attributes": {
+        "qualifications": [
+          "humanities-b"
+        ]
+      }
+    },
+    {
+      "ordinal": 61,
+      "code": "humanities-teacher-4",
+      "type": "teacher",
+      "label": "Humanities teacher 4",
+      "state": "running",
+      "capacity": 3,
+      "demand": null,
+      "unit": "periods-per-week",
+      "attributes": {
+        "qualifications": [
+          "humanities-b"
+        ]
+      }
+    },
+    {
+      "ordinal": 70,
+      "code": "applied",
+      "type": "department",
+      "label": "Applied Learning",
+      "state": "running",
+      "capacity": null,
+      "demand": null,
+      "unit": null,
+      "attributes": {}
+    },
+    {
+      "ordinal": 71,
+      "code": "applied-service",
+      "type": "service",
+      "label": "Applied Learning academic service",
+      "state": "running",
+      "capacity": null,
+      "demand": null,
+      "unit": null,
+      "attributes": {}
+    },
+    {
+      "ordinal": 72,
+      "code": "applied-class-a",
+      "type": "class",
+      "label": "Applied Learning class A",
+      "state": "running",
+      "capacity": null,
+      "demand": 6,
+      "unit": "periods-per-week",
+      "attributes": {}
+    },
+    {
+      "ordinal": 74,
+      "code": "applied-room-a",
+      "type": "classroom",
+      "label": "Applied Learning room A",
+      "state": "running",
+      "capacity": null,
+      "demand": null,
+      "unit": null,
+      "attributes": {}
+    },
+    {
+      "ordinal": 76,
+      "code": "applied-class-a-group",
+      "type": "student-group",
+      "label": "Applied Learning group A",
+      "state": "running",
+      "capacity": null,
+      "demand": null,
+      "unit": null,
+      "attributes": {}
+    },
+    {
+      "ordinal": 78,
+      "code": "applied-teacher-1",
+      "type": "teacher",
+      "label": "Applied Learning teacher 1",
+      "state": "running",
+      "capacity": 4,
+      "demand": null,
+      "unit": "periods-per-week",
+      "attributes": {
+        "qualifications": [
+          "applied-a"
+        ]
+      }
+    },
+    {
+      "ordinal": 79,
+      "code": "applied-teacher-2",
+      "type": "teacher",
+      "label": "Applied Learning teacher 2",
+      "state": "running",
+      "capacity": 4,
+      "demand": null,
+      "unit": "periods-per-week",
+      "attributes": {
+        "qualifications": [
+          "applied-a"
+        ]
+      }
+    },
+    {
+      "ordinal": 73,
+      "code": "applied-class-b",
+      "type": "class",
+      "label": "Applied Learning class B",
+      "state": "running",
+      "capacity": null,
+      "demand": 5,
+      "unit": "periods-per-week",
+      "attributes": {}
+    },
+    {
+      "ordinal": 75,
+      "code": "applied-room-b",
+      "type": "classroom",
+      "label": "Applied Learning room B",
+      "state": "running",
+      "capacity": null,
+      "demand": null,
+      "unit": null,
+      "attributes": {}
+    },
+    {
+      "ordinal": 77,
+      "code": "applied-class-b-group",
+      "type": "student-group",
+      "label": "Applied Learning group B",
+      "state": "running",
+      "capacity": null,
+      "demand": null,
+      "unit": null,
+      "attributes": {}
+    },
+    {
+      "ordinal": 80,
+      "code": "applied-teacher-3",
+      "type": "teacher",
+      "label": "Applied Learning teacher 3",
+      "state": "running",
+      "capacity": 3,
+      "demand": null,
+      "unit": "periods-per-week",
+      "attributes": {
+        "qualifications": [
+          "applied-b"
+        ]
+      }
+    },
+    {
+      "ordinal": 81,
+      "code": "applied-teacher-4",
+      "type": "teacher",
+      "label": "Applied Learning teacher 4",
+      "state": "running",
+      "capacity": 3,
+      "demand": null,
+      "unit": "periods-per-week",
+      "attributes": {
+        "qualifications": [
+          "applied-b"
+        ]
+      }
+    },
+    {
+      "ordinal": 90,
+      "code": "facilities",
+      "type": "facility",
+      "label": "School facilities",
+      "state": "running",
+      "capacity": null,
+      "demand": null,
+      "unit": null,
+      "attributes": {}
+    },
+    {
+      "ordinal": 91,
+      "code": "lab",
+      "type": "classroom",
+      "label": "Science lab",
+      "state": "running",
+      "capacity": null,
+      "demand": null,
+      "unit": null,
+      "attributes": {}
+    },
+    {
+      "ordinal": 92,
+      "code": "lab-service",
+      "type": "service",
+      "label": "Lab teaching service",
+      "state": "running",
+      "capacity": null,
+      "demand": null,
+      "unit": null,
+      "attributes": {}
+    }
+  ],
+  "groups": [
+    {
+      "dependent": "maths",
+      "code": "teaching",
+      "semantics": "THRESHOLD",
+      "requirements": {
+        "qualifications": [
+          "maths"
+        ]
+      }
+    },
+    {
+      "dependent": "science",
+      "code": "teaching",
+      "semantics": "THRESHOLD",
+      "requirements": {
+        "qualifications": [
+          "science"
+        ]
+      }
+    },
+    {
+      "dependent": "maths",
+      "code": "classroom",
+      "semantics": "ALL",
+      "requirements": {}
+    },
+    {
+      "dependent": "academics",
+      "code": "classes",
+      "semantics": "ALL",
+      "requirements": {}
+    },
+    {
+      "dependent": "portal",
+      "code": "servers",
+      "semantics": "ANY",
+      "requirements": {}
+    },
+    {
+      "dependent": "sign-in",
+      "code": "server",
+      "semantics": "ALL",
+      "requirements": {}
+    },
+    {
+      "dependent": "humanities-class-a",
+      "code": "teaching",
+      "semantics": "THRESHOLD",
+      "requirements": {
+        "qualifications": [
+          "humanities-a"
+        ]
+      }
+    },
+    {
+      "dependent": "humanities-class-a",
+      "code": "classroom",
+      "semantics": "ALL",
+      "requirements": {}
+    },
+    {
+      "dependent": "humanities-service",
+      "code": "classes",
+      "semantics": "ALL",
+      "requirements": {}
+    },
+    {
+      "dependent": "humanities-class-b",
+      "code": "teaching",
+      "semantics": "THRESHOLD",
+      "requirements": {
+        "qualifications": [
+          "humanities-b"
+        ]
+      }
+    },
+    {
+      "dependent": "humanities-class-b",
+      "code": "classroom",
+      "semantics": "ALL",
+      "requirements": {}
+    },
+    {
+      "dependent": "applied-class-a",
+      "code": "teaching",
+      "semantics": "THRESHOLD",
+      "requirements": {
+        "qualifications": [
+          "applied-a"
+        ]
+      }
+    },
+    {
+      "dependent": "applied-class-a",
+      "code": "classroom",
+      "semantics": "ALL",
+      "requirements": {}
+    },
+    {
+      "dependent": "applied-service",
+      "code": "classes",
+      "semantics": "ALL",
+      "requirements": {}
+    },
+    {
+      "dependent": "applied-class-b",
+      "code": "teaching",
+      "semantics": "THRESHOLD",
+      "requirements": {
+        "qualifications": [
+          "applied-b"
+        ]
+      }
+    },
+    {
+      "dependent": "applied-class-b",
+      "code": "classroom",
+      "semantics": "ALL",
+      "requirements": {}
+    },
+    {
+      "dependent": "lab-service",
+      "code": "lab-resources",
+      "semantics": "ALL",
+      "requirements": {}
+    }
+  ],
+  "relationships": [
+    {
+      "type": "supply",
+      "provider": "alder",
+      "dependent": "maths",
+      "group": "teaching"
+    },
+    {
+      "type": "supply",
+      "provider": "birch",
+      "dependent": "maths",
+      "group": "teaching"
+    },
+    {
+      "type": "supply",
+      "provider": "birch",
+      "dependent": "science",
+      "group": "teaching"
+    },
+    {
+      "type": "supply",
+      "provider": "cedar",
+      "dependent": "science",
+      "group": "teaching"
+    },
+    {
+      "type": "supply",
+      "provider": "spruce",
+      "dependent": "maths",
+      "group": "teaching"
+    },
+    {
+      "type": "requires",
+      "provider": "room",
+      "dependent": "maths",
+      "group": "classroom"
+    },
+    {
+      "type": "requires",
+      "provider": "maths",
+      "dependent": "academics",
+      "group": "classes"
+    },
+    {
+      "type": "requires",
+      "provider": "science",
+      "dependent": "academics",
+      "group": "classes"
+    },
+    {
+      "type": "requires",
+      "provider": "primary",
+      "dependent": "portal",
+      "group": "servers"
+    },
+    {
+      "type": "requires",
+      "provider": "backup",
+      "dependent": "portal",
+      "group": "servers"
+    },
+    {
+      "type": "requires",
+      "provider": "primary",
+      "dependent": "sign-in",
+      "group": "server"
+    },
+    {
+      "type": "contains",
+      "provider": "maths",
+      "dependent": "north",
+      "group": null
+    },
+    {
+      "type": "manages",
+      "provider": "stem",
+      "dependent": "maths",
+      "group": null
+    },
+    {
+      "type": "manages",
+      "provider": "stem",
+      "dependent": "science",
+      "group": null
+    },
+    {
+      "type": "requires",
+      "provider": "humanities-room-a",
+      "dependent": "humanities-class-a",
+      "group": "classroom"
+    },
+    {
+      "type": "requires",
+      "provider": "humanities-class-a",
+      "dependent": "humanities-service",
+      "group": "classes"
+    },
+    {
+      "type": "contains",
+      "provider": "humanities-class-a",
+      "dependent": "humanities-class-a-group",
+      "group": null
+    },
+    {
+      "type": "manages",
+      "provider": "humanities",
+      "dependent": "humanities-class-a",
+      "group": null
+    },
+    {
+      "type": "supply",
+      "provider": "humanities-teacher-1",
+      "dependent": "humanities-class-a",
+      "group": "teaching"
+    },
+    {
+      "type": "supply",
+      "provider": "humanities-teacher-2",
+      "dependent": "humanities-class-a",
+      "group": "teaching"
+    },
+    {
+      "type": "requires",
+      "provider": "humanities-room-b",
+      "dependent": "humanities-class-b",
+      "group": "classroom"
+    },
+    {
+      "type": "requires",
+      "provider": "humanities-class-b",
+      "dependent": "humanities-service",
+      "group": "classes"
+    },
+    {
+      "type": "contains",
+      "provider": "humanities-class-b",
+      "dependent": "humanities-class-b-group",
+      "group": null
+    },
+    {
+      "type": "manages",
+      "provider": "humanities",
+      "dependent": "humanities-class-b",
+      "group": null
+    },
+    {
+      "type": "supply",
+      "provider": "humanities-teacher-3",
+      "dependent": "humanities-class-b",
+      "group": "teaching"
+    },
+    {
+      "type": "supply",
+      "provider": "humanities-teacher-4",
+      "dependent": "humanities-class-b",
+      "group": "teaching"
+    },
+    {
+      "type": "requires",
+      "provider": "applied-room-a",
+      "dependent": "applied-class-a",
+      "group": "classroom"
+    },
+    {
+      "type": "requires",
+      "provider": "applied-class-a",
+      "dependent": "applied-service",
+      "group": "classes"
+    },
+    {
+      "type": "contains",
+      "provider": "applied-class-a",
+      "dependent": "applied-class-a-group",
+      "group": null
+    },
+    {
+      "type": "manages",
+      "provider": "applied",
+      "dependent": "applied-class-a",
+      "group": null
+    },
+    {
+      "type": "supply",
+      "provider": "applied-teacher-1",
+      "dependent": "applied-class-a",
+      "group": "teaching"
+    },
+    {
+      "type": "supply",
+      "provider": "applied-teacher-2",
+      "dependent": "applied-class-a",
+      "group": "teaching"
+    },
+    {
+      "type": "requires",
+      "provider": "applied-room-b",
+      "dependent": "applied-class-b",
+      "group": "classroom"
+    },
+    {
+      "type": "requires",
+      "provider": "applied-class-b",
+      "dependent": "applied-service",
+      "group": "classes"
+    },
+    {
+      "type": "contains",
+      "provider": "applied-class-b",
+      "dependent": "applied-class-b-group",
+      "group": null
+    },
+    {
+      "type": "manages",
+      "provider": "applied",
+      "dependent": "applied-class-b",
+      "group": null
+    },
+    {
+      "type": "supply",
+      "provider": "applied-teacher-3",
+      "dependent": "applied-class-b",
+      "group": "teaching"
+    },
+    {
+      "type": "supply",
+      "provider": "applied-teacher-4",
+      "dependent": "applied-class-b",
+      "group": "teaching"
+    },
+    {
+      "type": "requires",
+      "provider": "lab",
+      "dependent": "lab-service",
+      "group": "lab-resources"
+    },
+    {
+      "type": "requires",
+      "provider": "sign-in",
+      "dependent": "lab-service",
+      "group": "lab-resources"
+    },
+    {
+      "type": "contains",
+      "provider": "facilities",
+      "dependent": "lab",
+      "group": null
+    }
+  ]
+}

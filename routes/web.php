@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\NexusGraphController;
 use App\Http\Controllers\OrganizationController;
 use App\Http\Controllers\SimulationHealthController;
 use App\Http\Middleware\ResolveOrganization;
@@ -16,6 +17,15 @@ Route::middleware('auth')->group(function () {
     Route::prefix('organizations/{organization}')->middleware(ResolveOrganization::class)->group(function () {
         Route::post('select', [OrganizationController::class, 'select'])
             ->middleware('throttle:30,1')->name('organizations.select');
+        Route::get('graph', [NexusGraphController::class, 'show'])->name('organizations.graph');
+        Route::prefix('graph')->middleware('throttle:30,1')->name('organizations.graph.')->group(function () {
+            Route::post('catalog', [NexusGraphController::class, 'catalog'])->name('catalog');
+            Route::post('demo', [NexusGraphController::class, 'seed'])->name('demo');
+            Route::post('entities', [NexusGraphController::class, 'saveEntity'])->name('entity');
+            Route::post('relationships', [NexusGraphController::class, 'saveRelationship'])->name('relationship');
+            Route::delete('records', [NexusGraphController::class, 'remove'])->name('remove');
+        });
+
         Route::get('settings', [OrganizationController::class, 'edit'])->name('organizations.edit');
         Route::patch('settings', [OrganizationController::class, 'update'])
             ->middleware('throttle:20,1')->name('organizations.update');
