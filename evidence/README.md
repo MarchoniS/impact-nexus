@@ -11,6 +11,8 @@ This pack records work performed during the ImpactNexus competition project. Dat
 - [006 — Stage 2 approval and Stage 3 system design](sessions/006-stage-3-system-design.md)
 - [007 — Local PHP runtime setup](sessions/007-local-php-runtime.md)
 - [008 — Design approval and application foundation](sessions/008-milestone-4-1-foundation.md)
+- [009 — Competition alignment and development audit](sessions/009-competition-alignment-audit.md)
+- [Evidence gap analysis](EVIDENCE_GAP_ANALYSIS.md)
 - [Model usage](MODEL_USAGE.md)
 - [Capability usage](CAPABILITY_USAGE.md)
 - [Human decisions](HUMAN_DECISIONS.md)

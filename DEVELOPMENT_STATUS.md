@@ -5,12 +5,12 @@
 | Item | Status |
 | --- | --- |
 | Lifecycle stage | Stage 4 — Build, Milestone 4.1 awaiting developer approval |
-| Authorised work | Review the implemented foundation. Milestone 4.2 requires explicit approval. |
+| Authorised work | Review the foundation and the [competition alignment audit](docs/COMPETITION_ALIGNMENT_AUDIT.md). Milestone 4.2 requires explicit approval. |
 | Stage 3 approval | The developer approved the design package subject to completeness, verified at the [Design checkpoint](docs/03-design/STAGE_REVIEW.md). [Build brief](evidence/sessions/008-original-prompt.txt). Local commit `fe29225` records the approved design. |
 | Stage 1 approval | Developer approved the finalised findings and project direction in the [approval brief](evidence/sessions/005-original-prompt.txt). Local commit `ff0e95f` records the approved discovery. |
 | Discovery work | Nine [Stage 1 deliverables](docs/01-understand/README.md), including expanded alternatives research, assumptions and a [review checkpoint](docs/01-understand/STAGE_REVIEW.md). |
 | Problem evidence | Developer experience with school management and institutional asset applications. Teacher unavailability and infrastructure failure are representative scenarios. A verified operational incident and measured baseline remain open. |
-| Feasibility | About 80–110 hours estimated for a full four weeks. The [blueprint](docs/03-design/IMPLEMENTATION_BLUEPRINT.md) carries a provisional 68 hours from Build onward, including 10 hours of contingency. Actual remaining hours and the official deadline are unconfirmed. |
+| Feasibility | The prior estimate was 80–110 hours for a full four weeks. The [revised roadmap](docs/REMAINING_ROADMAP.md) forecasts 60–81 remaining work hours including contingency. Actual available hours and the official entrant deadline are unconfirmed. |
 | Architecture | Implemented the integrated Laravel/Inertia/React foundation on PostgreSQL, with a private authenticated FastAPI readiness service and locked dependencies. Versioned simulation and immutable inputs remain in the approved Design. |
 | Planning deliverables | [SRS](docs/02-plan/SRS.md), [MVP scope](docs/02-plan/MVP_SCOPE.md), stories, modules, backlog, roadmap, risks, acceptance criteria, [traceability](docs/02-plan/REQUIREMENTS_TRACEABILITY.md), test plan, demo, Codex usage plan and [review checkpoint](docs/02-plan/STAGE_REVIEW.md). |
 | Design deliverables | [Architecture](docs/03-design/ARCHITECTURE.md), [schema and ERD](docs/03-design/DATABASE_SCHEMA.md), engine and contracts, [fixture](docs/03-design/DEMO_DATA_DESIGN.md), UI/UX, defensive controls, test strategy, repository blueprint and [review checkpoint with ADRs](docs/03-design/STAGE_REVIEW.md). |
@@ -18,4 +18,5 @@
 | Local startup | [Startup guide](docs/04-build/APPLICATION_FOUNDATION.md) and [environment verification](docs/04-build/ENVIRONMENT_VERIFICATION.md). Native startup passed. Compose configuration passed and container startup awaits a Docker engine. |
 | Local PHP | Portable PHP 8.4.28 is available on this workstation in the Git-ignored project runtime folder. Composer and the Laravel 13 server extensions were checked. See [session 007](evidence/sessions/007-local-php-runtime.md). |
 | Stage 2 approval | Developer approved the verified planning package in the [Design brief](evidence/sessions/006-original-prompt.txt). Local commit `53c687a` records the approved Plan. |
-| Next checkpoint | Developer approval of Milestone 4.1 before starting Nexus Graph in Milestone 4.2. |
+| Competition audit | [Session 009](evidence/sessions/009-competition-alignment-audit.md) independently rechecked the native foundation. Public GitHub evidence and the runnable submission are open. No remote is configured. |
+| Next checkpoint | Developer decision on Milestone 4.1 and the release preflight. After approval, start the tenant-keyed Nexus Graph persistence slice. |
