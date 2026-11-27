@@ -14,3 +14,5 @@
 Milestone 4.2 adds observed graph, tenant and synthetic fixture evidence. The provisional score above describes the historical audited baseline. [Session 011](sessions/011-milestone-4-2-nexus-graph.md)
 
 Milestone 4.3 adds a live keyless simulation, independent mathematical fixtures, baseline and outcome explanations, immutable history and local timings. Its model recommendation and actual settings are recorded separately. Recovery, release and observed real-world workload evidence remain open. [Session 013](sessions/013-milestone-4-3-nexus-engine.md)
+
+Milestone 4.4 adds the live Impact Studio workflow, the redundant-server demonstration, graph and table inspection, and browser receipts for synthetic cases and accessibility checks. The historical audit score above is unchanged. Recovery and release evidence remain open. [Session 014](sessions/014-milestone-4-4-impact-studio.md)

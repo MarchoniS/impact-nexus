@@ -1,0 +1,60 @@
+{
+  "result": "passed",
+  "timings": {
+    "initial_graph_ms": 883,
+    "teacher_result_ms_after_submit_release": 1359,
+    "filter_ms": 60,
+    "causal_highlight_ms": 190,
+    "infrastructure_result_ms": 948,
+    "history_reopen_ms": 928,
+    "multiple_events_ms": 1419,
+    "twenty_event_result_ms": 947
+  },
+  "contrast": {
+    "dark": {
+      "panelText": 15.25923318691815,
+      "subduedText": 10.727442015634189,
+      "inputText": 17.103975676880832,
+      "inputBorder": 3.346834013875376,
+      "graphNodeText": 15.25923318691815,
+      "graphNodeBorder": 3.751444575665684,
+      "graphEdge": 9.590457161958637,
+      "chart": 10.766506437368184,
+      "focus": 10.766506437368184
+    },
+    "light": {
+      "panelText": 19.79814571052481,
+      "subduedText": 7.577663953533317,
+      "inputText": 18.922492167830423,
+      "inputBorder": 4.758842787868666,
+      "graphNodeText": 21,
+      "graphNodeBorder": 4.548363604249587,
+      "graphEdge": 3.578651828175708,
+      "chart": 5.473250081210842,
+      "focus": 3.7442568195065666
+    }
+  },
+  "observations": {
+    "largerResult": "20 direct · 2 indirect",
+    "failure": "Failed status, actionable guidance, no outcome metrics",
+    "missingMetrics": "Operational outcomes visible, capacity absence explained",
+    "teacher": {
+      "required": 32,
+      "baselineAllocated": 32,
+      "outcomeAllocated": 29,
+      "shortage": 3,
+      "coverage": "90.63%"
+    },
+    "redundancy": {
+      "primary": "unavailable",
+      "backup": "running",
+      "rule": "ANY satisfied",
+      "portal": "running"
+    },
+    "multiEvent": {
+      "primary": "unavailable",
+      "backup": "unavailable",
+      "portal": "unavailable"
+    }
+  }
+}

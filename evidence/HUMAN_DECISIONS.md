@@ -15,4 +15,6 @@
 
 | 2026-11-27 | Directed 4.3 to begin after prerequisite verification, accepted the recommended settings and reserved approval for 4.4. | [Brief](sessions/013-original-prompt.txt) · [Session 013](sessions/013-milestone-4-3-nexus-engine.md) |
 
+| 2026-11-27 | Directed implementation of 4.4 after prerequisite verification. Accepted the recommended settings and reserved approval for 4.5. | [Brief](sessions/014-original-prompt.txt) · [Session 014](sessions/014-milestone-4-4-impact-studio.md) |
+
 Pending inputs include the exact deadline and workshop materials, actual remaining hours and actual Codex settings.

@@ -6,8 +6,8 @@ Milestone 4.3 implements a synchronous, deterministic simulation of resource una
 
 1. Start PostgreSQL, Laravel and FastAPI using the [foundation startup guide](APPLICATION_FOUNDATION.md). Apply migrations with the migrator role and build frontend assets. Where the services already run, restart FastAPI after updating its source. Laravel and FastAPI need the same private service token in their local environment files.
 2. Open [the local organisation page](http://127.0.0.1:8000/organizations). Sign in or register a local account, create an organisation and choose **Open Nexus Graph**.
-3. Select **Load synthetic school** on a blank graph, then **Verify simulation**.
-4. Keep **Set unavailable**, select **Alder** and choose **Run simulation**. Baseline demand and allocation are 32 weekly periods. The simulation allocates 29, leaves 3 uncovered and shows 90.63% coverage, a decrease of 9.38 percentage points.
+3. Select **Load synthetic school** on a blank graph, then **Open Impact Studio**. The original verification view has been replaced by [Impact Studio](IMPACT_STUDIO_IMPLEMENTATION.md).
+4. Select the **Teacher shortage** template. Confirm its **Set unavailable** event targets **Alder** and choose **Run simulation**. Baseline demand and allocation are 32 weekly periods. The simulation allocates 29, leaves 3 uncovered and shows 90.63% coverage, a decrease of 9.38 percentage points.
 5. Open a causal explanation and use the history link to reopen the saved run. The live graph still offers Alder as a running entity. On **Settings → Appearance**, Light, Dark and System apply to the same verification screen.
 
 ## Snapshot and run lifecycle
@@ -32,4 +32,4 @@ An identical idempotency key and submission reopen the existing run. A changed s
 
 ## Milestone limits
 
-Education rules 1.0 accept `set_unavailable` on currently running entities. Other event types, `WEIGHTED`, `OPTIONAL`, recovery evaluation, reverse simulation and AI remain outside the approved 4.3 contract. The solver allocates aggregate weekly capacity. Individual timetable slots, priorities, fairness, financial metrics and mixed-unit allocation are outside this release. History shows the latest 20 runs. Review the verification evidence and outstanding release checks at the [Milestone 4.3 checkpoint](MILESTONE_4_3_REVIEW.md).
+Education rules 1.0 accept `set_unavailable` on currently running entities. Other event types, `WEIGHTED`, `OPTIONAL`, recovery evaluation, reverse simulation and AI remain outside the approved 4.3 contract. The solver allocates aggregate weekly capacity. Individual timetable slots, priorities, fairness, financial metrics and mixed-unit allocation are outside this release. The original verification screen displayed the latest 20 runs. Impact Studio replaces that list with filtered, paginated history. Review the verification evidence and outstanding release checks at the [Milestone 4.3 checkpoint](MILESTONE_4_3_REVIEW.md).

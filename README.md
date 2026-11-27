@@ -8,11 +8,13 @@ The initial hypothesis is that tracing indirect impacts across operational recor
 
 The proposed MVP combines a generic organisational graph, manual scenarios, deterministic simulation against immutable snapshots, explainable results and recovery comparisons using synthetic data. The developer’s preferred stack includes Laravel, Inertia.js, React, TypeScript, Python FastAPI, PostgreSQL, NetworkX, Google OR-Tools, React Flow, Tailwind CSS, shadcn/ui, Docker and GitHub Actions, with optional OpenAI API integration. The foundation uses Laravel, Inertia, React, TypeScript, PostgreSQL and a private FastAPI service. The core workflow must run without an external AI API key.
 
-ImpactNexus is in **Stage 4 — Build** of the GeeksforGeeks Build with Codex One-Month Build Challenge. The developer approved discovery, planning and the verified system design. The developer approved Milestone 4.1. Milestone 4.2 adds Nexus Graph with owner-scoped entity and relationship editing, a synthetic school graph and a structured list. Milestone 4.3 adds a locally verified Nexus Engine with deterministic capacity analysis, causal explanations and saved runs. The next checkpoint is developer approval before Impact Studio.
+ImpactNexus is in **Stage 4 — Build** of the GeeksforGeeks Build with Codex One-Month Build Challenge. The developer approved discovery, planning and the verified system design. The developer approved Milestone 4.1. Milestone 4.2 adds Nexus Graph with owner-scoped entity and relationship editing, a synthetic school graph and a structured list. Milestone 4.3 adds a locally verified Nexus Engine with deterministic capacity analysis, causal explanations and saved runs. Milestone 4.4 adds Impact Studio, the interactive workspace for building scenarios, comparing results and inspecting the causes and allocation ledger. The next checkpoint is developer approval before Nexus Recovery.
 
 - [Start ImpactNexus and run checks](docs/04-build/APPLICATION_FOUNDATION.md)
 - [Open and verify Nexus Graph](docs/04-build/NEXUS_GRAPH_IMPLEMENTATION.md)
-- [Run a Nexus Engine scenario](docs/04-build/NEXUS_ENGINE_IMPLEMENTATION.md)
+- [Run a scenario in Impact Studio](docs/04-build/IMPACT_STUDIO_IMPLEMENTATION.md)
+- [Milestone 4.4 review and results](docs/04-build/MILESTONE_4_4_REVIEW.md)
+- [Nexus Engine implementation](docs/04-build/NEXUS_ENGINE_IMPLEMENTATION.md)
 - [Milestone 4.3 review and results](docs/04-build/MILESTONE_4_3_REVIEW.md)
 - [Environment verification](docs/04-build/ENVIRONMENT_VERIFICATION.md)
 - [Development status](DEVELOPMENT_STATUS.md)

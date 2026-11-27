@@ -1,0 +1,701 @@
+# ImpactNexus — Stage 4: Build
+## Milestone 4.4 — Impact Studio
+
+## 1. Objective
+
+Act as a senior React TypeScript engineer, Laravel developer, data visualisation specialist, UI/UX designer and frontend accessibility engineer.
+
+Implement Impact Studio, the signature interactive simulation workspace of ImpactNexus, for the GeeksforGeeks Build with Codex One-Month Build Challenge.
+
+Impact Studio must allow users to create hypothetical organisational events, execute real simulations, visualise cascading consequences and understand measurable operational impacts.
+
+Do not create a static demonstration dashboard. All simulation results must come from the actual Nexus Engine.
+
+## 2. Verify existing implementation
+
+Before implementation, inspect:
+
+- AGENTS.md
+- README.md
+- DEVELOPMENT_STATUS.md
+- Approved requirements and architecture documents
+- Competition alignment audit
+- Requirements traceability matrix
+- Nexus Graph implementation
+- Nexus Engine implementation
+- Existing simulation contracts
+- Existing Laravel orchestration
+- Existing design system
+- UI quality checklist
+- Automated tests
+- Competition evidence
+- Git history
+
+Verify Milestones 4.1, 4.2, 4.2.1 and 4.3.
+
+Confirm that actual simulation execution, result persistence, snapshot immutability and organisation-level authorisation work.
+
+Resolve critical blockers before implementing dependent functionality.
+
+Do not automatically approve incomplete previous milestones.
+
+## 3. Preserve the established design system
+
+Follow the design system introduced in Milestone 4.2.1.
+
+Requirements:
+
+- Use semantic background and foreground tokens.
+- Preserve the approved teal and slate visual identity.
+- Maintain readable light and dark themes.
+- Avoid blue text on blue backgrounds.
+- Avoid hardcoded conflicting colours.
+- Use existing reusable components.
+- Maintain consistent spacing, typography and visual hierarchy.
+- Verify applicable WCAG AA contrast requirements.
+- Provide visible keyboard focus states.
+- Do not rely on colour alone for operational status.
+
+Use neutral surfaces and meaningful accent colours.
+
+Do not introduce another UI framework or redesign the entire application.
+
+## 4. Impact Studio architecture
+
+Implement a desktop-oriented three-panel workspace.
+
+Left panel: Scenario Builder.
+
+Centre panel: Interactive Simulation Graph.
+
+Right panel: Impact Intelligence.
+
+Include a responsive alternative for smaller screens.
+
+Allow appropriate panels to collapse or resize where practical.
+
+Reuse the existing Nexus Graph components instead of creating a separate incompatible graph architecture.
+
+Separate frontend presentation state from authoritative simulation results.
+
+## 5. Scenario Builder
+
+Implement an interactive scenario creation form.
+
+Support the scenario events actually implemented by Nexus Engine.
+
+Expected events may include:
+
+- Entity unavailability.
+- Entity restoration.
+- Capacity reduction.
+- Capacity increase.
+- Demand increase.
+- Demand reduction.
+
+Provide:
+
+- Scenario name.
+- Optional description.
+- Snapshot selection.
+- Create snapshot from current organisation state.
+- Event type selector.
+- Entity selector.
+- Entity type filters.
+- Search.
+- Event-specific input fields.
+- Multiple scenario events.
+- Event ordering.
+- Remove and edit events.
+- Validation errors.
+- Scenario summary.
+- Run simulation action.
+
+Validate scenario events on the backend.
+
+Use existing approved API contracts.
+
+Do not allow unsupported events to appear as functional controls.
+
+## 6. Scenario templates
+
+Provide reusable synthetic demonstration scenarios using real graph entities and supported events.
+
+Suggested templates:
+
+- Mathematics teacher unavailable.
+- Multiple teachers unavailable.
+- Teaching capacity reduction.
+- Increased student service demand.
+- Primary server failure.
+- Database unavailability.
+
+Include only templates that match the implemented dataset and engine capabilities.
+
+Templates must generate valid scenario definitions.
+
+Do not hardcode expected simulation results.
+
+Show the actual scenario inputs before execution.
+
+## 7. Simulation execution
+
+Integrate the scenario builder with existing Laravel orchestration.
+
+Support appropriate execution states:
+
+- Ready.
+- Validating.
+- Pending.
+- Running.
+- Completed.
+- Failed.
+- Cancelled, only if supported.
+
+Prevent accidental duplicate submissions.
+
+Show meaningful progress information based on actual backend status.
+
+Do not invent percentage-based progress indicators when the engine does not provide real progress data.
+
+Display structured errors and actionable recovery instructions.
+
+Allow users to retry failed operations safely where supported.
+
+Do not silently rerun completed simulations when users reopen their history.
+
+## 8. Interactive simulation graph
+
+Extend the existing React Flow graph implementation.
+
+Represent the immutable snapshot associated with the selected simulation.
+
+Do not substitute the current live organisation graph when viewing historical results.
+
+Support:
+
+- Zoom and pan.
+- Fit-to-view.
+- Minimap.
+- Node selection.
+- Edge selection.
+- Entity search.
+- Graph filtering.
+- Impact filtering.
+- Causal path highlighting.
+- Full-screen mode.
+- Baseline and outcome visual states.
+
+Preserve graph node readability.
+
+Use neutral node surfaces with semantic status indicators.
+
+Display appropriate labels and icons for:
+
+- Unchanged.
+- Directly modified.
+- Indirectly affected.
+- Operational.
+- Degraded.
+- Unavailable.
+- Unknown or unsupported.
+
+Show actual simulated dependency states.
+
+Do not mark every reachable downstream entity as affected.
+
+## 9. Cascading impact playback
+
+Implement propagation playback using actual engine-provided causal steps.
+
+Provide:
+
+- Play.
+- Pause.
+- Previous step.
+- Next step.
+- Restart.
+- Playback speed.
+- Step indicator.
+
+Highlight relevant nodes and edges at each recorded propagation step.
+
+Allow users to inspect the changes associated with each step.
+
+Clearly identify:
+
+- Scenario event.
+- Direct resource modification.
+- Dependency evaluation.
+- Resource allocation change.
+- Indirect consequence.
+- Final operational outcome.
+
+Do not fabricate propagation steps.
+
+If the engine does not provide ordered steps, display a static causal analysis or implement an explicitly approved engine enhancement.
+
+Do not present algorithmic propagation steps as real-world elapsed time.
+
+Respect reduced-motion preferences.
+
+## 10. Impact Intelligence panel
+
+Create an analytical results panel using actual simulation data.
+
+Display applicable metrics:
+
+- Baseline service coverage.
+- Simulated service coverage.
+- Coverage change.
+- Required capacity.
+- Allocated capacity.
+- Uncovered demand.
+- Available resources.
+- Unavailable resources.
+- Direct impacts.
+- Indirect impacts.
+- Resource utilisation.
+- Dependency satisfaction.
+
+Financial metrics must only be displayed when supported by the actual simulation model.
+
+Distinguish percentage-point changes from relative percentage changes.
+
+Do not aggregate incompatible capacity units.
+
+Handle zero demand and missing metrics explicitly.
+
+Do not invent risk scores or operational statistics.
+
+## 11. Baseline versus outcome comparison
+
+Implement a comparison view showing:
+
+- Baseline values.
+- Simulated values.
+- Absolute changes.
+- Percentage-point changes where applicable.
+- Relevant operational state changes.
+
+Use appropriate chart components already approved in the architecture.
+
+Support meaningful visualisations such as:
+
+- Service coverage comparison.
+- Capacity demand versus allocation.
+- Resource utilisation comparison.
+- Affected resource distribution.
+
+Use charts only when they improve interpretation.
+
+Provide readable numerical values and accessible table alternatives.
+
+Do not visually exaggerate small differences through misleading axis scales.
+
+## 12. Causal path inspector
+
+When an affected entity is selected, display:
+
+- Entity name.
+- Entity type.
+- Original operational state.
+- Simulated operational state.
+- Triggering scenario event.
+- Upstream affected resources.
+- Dependency rules.
+- Required capacity.
+- Allocated capacity.
+- Uncovered demand.
+- Actual causal explanation.
+
+Highlight the corresponding causal path in the graph.
+
+Support multiple contributing causes where returned by the engine.
+
+Allow users to inspect dependency evaluation details.
+
+Distinguish direct impact from indirect consequences.
+
+Explanations must come from actual structured engine results.
+
+Do not generate unsupported causal explanations in React.
+
+## 13. Resource allocation inspector
+
+Provide a detailed view of resource allocation results.
+
+For each applicable provider, display:
+
+- Available capacity.
+- Allocated capacity.
+- Remaining capacity.
+- Capacity unit.
+- Supported dependents.
+- Allocation to each dependent.
+
+For each dependent, display:
+
+- Required capacity.
+- Allocated capacity.
+- Uncovered demand.
+- Eligible providers.
+- Dependency satisfaction.
+
+Make shared resource constraints understandable.
+
+Do not recalculate or override authoritative allocations in the frontend.
+
+Use backend results as the source of truth.
+
+## 14. Simulation history
+
+Implement an organisation-scoped simulation history interface.
+
+Display:
+
+- Scenario name.
+- Run identifier.
+- Snapshot reference.
+- Execution date.
+- Execution status.
+- Engine version.
+- Relevant outcome summary.
+- Available actions.
+
+Support:
+
+- Search.
+- Status filtering.
+- Pagination.
+- View previous results.
+- Reopen the historical simulation workspace.
+- Duplicate a scenario for a new run, where appropriate.
+
+Historical simulation results must remain associated with their original immutable snapshots.
+
+Do not overwrite previous results when a new scenario is executed.
+
+Enforce organisation-level access for all history operations.
+
+## 15. Primary demonstration workflow
+
+Implement and verify the complete teacher-shortage demonstration.
+
+The user should be able to:
+
+1. Open the synthetic school organisation.
+2. Navigate to Impact Studio.
+3. Select the teacher-shortage template.
+4. Inspect the affected teacher.
+5. Review the hypothetical scenario.
+6. Run the actual simulation.
+7. Observe the calculated consequences.
+8. Inspect affected classes.
+9. Compare baseline and simulated teaching coverage.
+10. Examine shared resource allocations.
+11. Inspect causal explanations.
+12. Reopen the saved simulation from history.
+
+Use the independent teacher-shortage correctness fixture where appropriate.
+
+Expected fixture values under the documented capacity-only model:
+
+- Baseline coverage: 100 percent.
+- Required periods: 30.
+- Simulated allocated periods: 25.
+- Uncovered periods: 5.
+- Simulated coverage: approximately 83.3333 percent.
+
+These values are expected test outcomes for that specific fixture, not values to hardcode into the interface.
+
+The larger demonstration dataset may produce different results.
+
+## 16. Secondary demonstration workflow
+
+Verify an infrastructure failure scenario.
+
+A service depends on either a primary server or an eligible backup server.
+
+When the primary server becomes unavailable, the interface must correctly distinguish:
+
+- The unavailable primary server.
+- The functioning backup server.
+- The satisfied redundant dependency.
+- The service that remains operational.
+
+Do not visually imply that the dependent service failed when its calculated dependency remains satisfied.
+
+This demonstration should communicate why ImpactNexus is more intelligent than simple graph reachability analysis.
+
+## 17. Security and data integrity
+
+Verify:
+
+- Organisation-scoped scenario access.
+- Organisation-scoped snapshot access.
+- Organisation-scoped simulation result access.
+- Authorised simulation execution.
+- Safe request validation.
+- Protection against duplicate submissions.
+- Safe error messages.
+- Protection against oversized requests.
+- No internal service credentials exposed to React.
+- No modification of live organisational state.
+- No arbitrary code execution through scenario inputs.
+
+Treat scenario names, entity labels and user-provided attributes as untrusted content.
+
+## 18. Accessibility and responsive behaviour
+
+Test Impact Studio in light and dark themes.
+
+Verify:
+
+- Text contrast.
+- Node label readability.
+- Edge visibility.
+- Chart label readability.
+- Keyboard accessibility.
+- Accessible control names.
+- Focus indicators.
+- Reduced-motion support.
+- Loading states.
+- Empty states.
+- Error states.
+- Dialog behaviour.
+- Responsive panel layouts.
+
+Provide accessible table or list alternatives for important graph information.
+
+Prioritise desktop usability without making mobile navigation unusable.
+
+Preserve the established design system.
+
+## 19. Automated testing
+
+Implement and execute relevant tests for:
+
+- Scenario creation.
+- Scenario validation.
+- Multiple scenario events.
+- Simulation execution.
+- Loading and failure states.
+- Duplicate submission prevention.
+- Result rendering.
+- Baseline and outcome comparison.
+- Graph impact highlighting.
+- Causal path inspection.
+- Resource allocation display.
+- Historical snapshot rendering.
+- Simulation history.
+- Tenant isolation.
+- Unsupported event handling.
+- Missing metric handling.
+
+Run:
+
+- Relevant Laravel tests.
+- Relevant Python regression tests.
+- TypeScript type checking.
+- Frontend linting.
+- Production asset compilation.
+- Available frontend and browser tests.
+
+Do not weaken existing tests to achieve passing results.
+
+## 20. Browser verification
+
+Use an actual browser or Playwright where available.
+
+Verify the complete teacher-shortage and redundant-server workflows.
+
+Inspect both light and dark themes.
+
+Capture genuine screenshots of:
+
+- Impact Studio workspace.
+- Scenario Builder.
+- Simulation execution state.
+- Final impact graph.
+- Baseline versus outcome comparison.
+- Causal path inspector.
+- Resource allocation inspector.
+- Simulation history.
+- Infrastructure redundancy demonstration.
+
+Record actual browser findings and corrective changes.
+
+Do not fabricate screenshots.
+
+If browser testing is unavailable, document the limitation.
+
+## 21. Performance verification
+
+Measure representative behaviour using the actual synthetic dataset.
+
+Evaluate:
+
+- Initial graph rendering.
+- Simulation result loading.
+- Graph filtering.
+- Playback responsiveness.
+- Causal path highlighting.
+- Large result rendering.
+
+Avoid unnecessary React rerenders.
+
+Use memoisation only where justified.
+
+Do not fabricate performance measurements.
+
+## 22. Competition alignment
+
+Maintain alignment with the judging criteria:
+
+- Lifecycle Coverage and Depth: 30 marks.
+- Codex Capability Use and Fit: 25 marks.
+- Model and Reasoning-Effort Discipline: 20 marks.
+- Working Result and Engineering Craft: 15 marks.
+- Problem Worth Solving and Originality: 10 marks.
+
+Use genuine Codex capabilities for frontend implementation, browser verification, debugging, testing and accessibility review.
+
+Recommend Medium reasoning for routine UI implementation.
+
+Recommend High reasoning for complex graph state, causal visualisation and difficult integration problems.
+
+Record the actual model and reasoning effort used.
+
+If settings are unavailable, leave them pending developer confirmation.
+
+Never confuse recommended settings with actual usage.
+
+## 23. Documentation and competition evidence
+
+Create or update relevant documentation covering:
+
+- Impact Studio implementation.
+- Scenario builder.
+- Simulation visualisation.
+- Propagation playback.
+- Causal path inspection.
+- Resource allocation interface.
+- Simulation history.
+- Browser verification.
+- Known limitations.
+- Milestone 4.4 review.
+
+Update:
+
+- README.md
+- DEVELOPMENT_STATUS.md
+- Requirements traceability matrix
+- evidence/MODEL_USAGE.md
+- evidence/CAPABILITY_USAGE.md
+- evidence/HUMAN_DECISIONS.md
+- evidence/RUBRIC_MAPPING.md
+
+Create the next appropriately numbered session evidence entry.
+
+Record actual prompts, settings, capabilities, implementation decisions, commands, test results, defects, debugging activities, screenshots and Git commits.
+
+Do not fabricate competition evidence.
+
+## 24. Git workflow
+
+Preserve existing Git history.
+
+Create focused local commits representing actual work.
+
+Suggested commit messages:
+
+- feat: implement Impact Studio scenario builder
+- feat: integrate interactive simulation graph
+- feat: visualise cascading consequences and causal paths
+- feat: add baseline and outcome analytics
+- feat: implement simulation history
+- test: verify Impact Studio workflows
+- style: polish simulation workspace accessibility
+
+Review changes and test results before committing.
+
+Do not automatically push to GitHub or deploy externally.
+
+## 25. Acceptance criteria
+
+Milestone 4.4 is complete only when:
+
+1. An authorised user can configure a supported scenario.
+2. Scenario validation works.
+3. Real Nexus Engine simulations can be executed.
+4. Execution states are accurately displayed.
+5. Actual impact results appear in the graph.
+6. Direct and indirect consequences are distinguished.
+7. Baseline and outcome metrics are accurate.
+8. Causal explanations can be inspected.
+9. Resource allocation details are visible.
+10. Historical simulations can be reopened.
+11. Historical graphs use their original snapshots.
+12. The teacher-shortage demonstration works.
+13. The redundant-server demonstration works.
+14. Light and dark themes remain readable.
+15. Existing design-system rules are preserved.
+16. Tenant isolation is enforced.
+17. Relevant automated tests are executed.
+18. Frontend assets compile successfully.
+19. Competition evidence is updated.
+20. Known limitations are documented.
+
+Do not mark unverified acceptance criteria as passed.
+
+## 26. Restrictions
+
+- Do not implement advanced recovery optimisation yet.
+- Do not implement reverse simulation yet.
+- Do not introduce AI-generated numerical results.
+- Do not hardcode demonstration outcomes.
+- Do not fabricate propagation steps.
+- Do not modify live organisational data during simulation.
+- Do not reintroduce colour contrast problems.
+- Do not add misleading placeholder controls.
+- Do not silently expand the approved MVP.
+- Do not automatically push or deploy.
+- Do not fabricate evidence.
+
+## 27. Final milestone report
+
+Provide:
+
+1. Previous milestone verification.
+2. Features implemented.
+3. Scenario events supported.
+4. Simulation graph functionality.
+5. Impact analytics functionality.
+6. Causal inspection functionality.
+7. Simulation history functionality.
+8. Teacher-shortage demonstration results.
+9. Infrastructure failure demonstration results.
+10. Actual automated test results.
+11. Browser verification results.
+12. Accessibility findings.
+13. Performance observations.
+14. Files created or modified.
+15. Actual model and reasoning-effort records.
+16. Competition evidence references.
+17. Git commit references.
+18. Known limitations and blockers.
+19. Instructions for demonstrating Impact Studio.
+20. Readiness for Milestone 4.5 — Nexus Recovery.
+
+Begin by verifying the existing Nexus Engine and approved design system.
+
+Implement the actual working Impact Studio interface and execute relevant verification.
+
+Do not stop after generating another planning document.
+
+Stop at the Milestone 4.4 human approval checkpoint.
+
+Do not proceed to Milestone 4.5 without developer approval.
+
+END OF MILESTONE 4.4 BRIEF.
