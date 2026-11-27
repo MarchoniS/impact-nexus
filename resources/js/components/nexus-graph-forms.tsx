@@ -41,7 +41,7 @@ function Errors({ errors }: { errors: Record<string, string> }) {
     return (
         <ul
             role="alert"
-            className="list-inside list-disc space-y-1 text-sm text-destructive"
+            className="list-inside list-disc space-y-1 text-sm text-destructive-foreground"
         >
             {Object.entries(errors).map(([key, message]) => (
                 <li key={key}>{message}</li>

@@ -47,12 +47,20 @@ function layout(
     return levels;
 }
 
-const colors = {
+const lightEdges = {
     allocation: '#0d9488',
     operational: '#6366f1',
     administrative: '#64748b',
     containment: '#64748b',
     financial: '#64748b',
+};
+
+const darkEdges = {
+    allocation: '#2dd4bf',
+    operational: '#a5b4fc',
+    administrative: '#94a3b8',
+    containment: '#94a3b8',
+    financial: '#94a3b8',
 };
 
 export default function NexusGraphCanvas({
@@ -69,6 +77,7 @@ export default function NexusGraphCanvas({
     onSelectRelationship: (id: string) => void;
 }) {
     const { resolvedAppearance } = useAppearance();
+    const colors = resolvedAppearance === 'dark' ? darkEdges : lightEdges;
     const levels = layout(entities, relationships, types);
     const rowsPerColumn = 7;
     const levelSizes = new Map<number, number>();
@@ -142,7 +151,7 @@ export default function NexusGraphCanvas({
 
     return (
         <div
-            className="h-[30rem] overflow-hidden rounded-xl border bg-background"
+            className="nexus-graph-map h-[30rem] overflow-hidden rounded-xl border bg-background"
             aria-label="Directed dependency map"
             data-theme={resolvedAppearance}
         >

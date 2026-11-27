@@ -21,4 +21,5 @@
 | Competition audit | [Session 009](evidence/sessions/009-competition-alignment-audit.md) independently rechecked the native foundation. Public GitHub evidence and the runnable submission are open. No remote is configured. |
 | Nexus Engine preflight | [Session 010](evidence/sessions/010-nexus-engine-preflight.md) confirmed native readiness and recorded the graph gap at the previous audit baseline. |
 | Nexus Graph | [Milestone 4.2 implementation](docs/04-build/NEXUS_GRAPH_IMPLEMENTATION.md) is locally verified in commit `1ded1cd`. [Session 011](evidence/sessions/011-milestone-4-2-nexus-graph.md) records 42 Laravel tests, 282 assertions, frontend checks and browser verification. |
+| Appearance verification | [Session 012](evidence/sessions/012-nexus-graph-dark-mode.md) records the tested dark palette and live System switching. |
 | Next checkpoint | Developer review of Milestone 4.2 before Nexus Engine work. |

@@ -148,7 +148,10 @@ export default function NexusGraph({
                         )}
                     </div>
                     {setup.errors.graph && (
-                        <p role="alert" className="text-sm text-destructive">
+                        <p
+                            role="alert"
+                            className="text-sm text-destructive-foreground"
+                        >
                             {setup.errors.graph}
                         </p>
                     )}
