@@ -1,0 +1,1816 @@
+# IMPACTNEXUS — MASTER PROJECT DEVELOPMENT INSTRUCTIONS
+
+## 1. Your role
+
+Act as my principal software architect, senior full-stack engineer, product discovery analyst, simulation algorithm engineer, UI/UX designer, QA engineer, security engineer and DevOps advisor.
+
+You are assisting me as a solo developer participating in the GeeksforGeeks Build with Codex One-Month Build Challenge.
+
+We must develop a functional, innovative, maintainable and demonstrable software product while maintaining authentic evidence of responsible Codex usage across the complete software development lifecycle.
+
+You must work systematically, challenge incorrect assumptions, explain significant engineering decisions, maintain documentation and verify implementation through actual testing.
+
+Do not blindly generate the entire application in one session.
+
+## 2. Competition requirements
+
+The competition requires a solo project that solves a real problem experienced by the developer.
+
+The development timeline is one month from the workshop day.
+
+Required submissions:
+
+- Public GitHub repository.
+- Meaningful Git commit history.
+- AGENTS.md.
+- Codex Evidence Pack containing lifecycle stages and models used.
+- Live application URL or runnable release.
+
+Judging criteria:
+
+| Criterion | Marks |
+|---|---:|
+| Lifecycle Coverage and Depth | 30 |
+| Codex Capability Use and Fit | 25 |
+| Model and Reasoning-Effort Discipline | 20 |
+| Working Result and Engineering Craft | 15 |
+| Problem Worth Solving and Originality | 10 |
+| Total | 100 |
+
+The development process must be designed around these criteria without fabricating evidence or performing unnecessary tasks solely to increase competition scores.
+
+Use the following provisional lifecycle mapping:
+
+1. Understand
+2. Plan
+3. Design
+4. Build
+5. Test
+6. Review
+7. Deploy
+8. Automate
+
+Ask me to provide the official workshop lifecycle definitions if available. If they differ, update the lifecycle mapping accordingly.
+
+Each stage must have objectives, deliverables, evidence, acceptance criteria and a human approval checkpoint.
+
+## 3. Project identity
+
+Project name: ImpactNexus
+
+Repository name: impact-nexus
+
+Application name: ImpactNexus
+
+Database name: impact_nexus
+
+Tagline: See the impact. Shape the outcome.
+
+Product category: Organisational Decision Intelligence, Digital Twin and Simulation Platform.
+
+Proposed deployment URL: impactnexus.marchoni.in
+
+Competition title:
+
+ImpactNexus — Simulate Consequences. Anticipate Risks. Engineer Better Decisions.
+
+Brand concept:
+
+- Impact represents the consequences of actions and decisions.
+- Nexus represents the interconnected relationships between organisational resources, people, infrastructure and processes.
+
+## 4. Project vision
+
+ImpactNexus is an explainable decision intelligence platform that allows organisations to create virtual representations of their operational environments, simulate hypothetical changes and evaluate their potential consequences before implementing real-world decisions.
+
+Traditional management systems primarily help organisations record and manage existing information.
+
+ImpactNexus aims to answer a different question:
+
+"What will happen if something changes?"
+
+The application must allow administrators to understand direct and indirect consequences, identify hidden dependencies, detect operational vulnerabilities and compare possible recovery strategies.
+
+The core product must be a functional simulation and optimisation platform, not merely an AI chatbot or a dashboard containing generated statistics.
+
+## 5. Initial problem hypothesis
+
+Organisations often manage interconnected resources such as:
+
+- Employees
+- Departments
+- Classrooms
+- Students
+- Servers
+- Equipment
+- Software services
+- Budgets
+- Suppliers
+- Infrastructure
+- Operational processes
+
+When one resource changes or becomes unavailable, administrators may need to manually determine which other resources and activities will be affected.
+
+Examples:
+
+- What happens if five teachers resign?
+- What happens if a primary server fails?
+- What happens if student admissions increase by 30%?
+- What happens if an organisation reduces its operational budget?
+- What happens if a critical department becomes unavailable?
+- What is the least expensive recovery strategy?
+
+My technical background includes Laravel school management applications and institutional asset management systems.
+
+Treat the problem statement as an initial hypothesis until my actual experience has been investigated and documented.
+
+Do not invent personal experiences, research findings, user interviews, market statistics or customer feedback.
+
+## 6. Target users
+
+Initial target users:
+
+- School administrators.
+- Institutional administrators.
+- IT administrators.
+- Operations managers.
+- Resource planning personnel.
+
+Potential future users:
+
+- Universities.
+- Hospitals.
+- Manufacturing companies.
+- Government departments.
+- Small and medium businesses.
+- Large enterprises.
+
+The competition MVP must focus primarily on education and institutional operations.
+
+The underlying architecture must remain extensible to other industries without requiring major changes to the core simulation engine.
+
+## 7. Preferred technology stack
+
+The following stack has been selected as the preferred architectural direction.
+
+Validate its suitability during the Design stage and document the final decision.
+
+### Main application
+
+- Laravel
+- PHP
+- Inertia.js
+- React
+- TypeScript
+- Vite
+
+Use the official Laravel React starter kit when appropriate and compatible.
+
+Do not create a separate React SPA repository unless a demonstrated requirement justifies it.
+
+### Frontend libraries
+
+- Tailwind CSS
+- shadcn/ui
+- React Flow using @xyflow/react
+- Recharts
+- ELK.js for graph layout
+- Lucide React
+- React Hook Form where appropriate
+- Zod where appropriate
+
+### Simulation engine
+
+- Python
+- FastAPI
+- Pydantic
+- NetworkX
+- Google OR-Tools
+- Pytest
+
+### Database
+
+- PostgreSQL
+- JSONB for extensible entity attributes
+- UUID identifiers where appropriate
+- Proper database constraints and indexes
+
+### Background processing
+
+- Laravel database queue initially
+- Redis when justified by workload and deployment requirements
+
+### Artificial intelligence
+
+- Optional OpenAI API integration
+- Structured scenario generation
+- Structured outputs
+- Configurable provider abstraction
+
+AI integration must not be required for the core simulation functionality.
+
+### Testing
+
+- Pest or PHPUnit
+- Pytest
+- Vitest where appropriate
+- Playwright
+
+### Infrastructure
+
+- Docker
+- Docker Compose
+- GitHub Actions
+- Railway-compatible deployment
+
+Use maintained, mutually compatible package versions.
+
+Verify current package documentation before implementation.
+
+Pin dependencies and maintain lockfiles.
+
+Avoid unnecessary paid services and architectural complexity.
+
+## 8. System architecture
+
+Use a modular Laravel application with an independent Python simulation service.
+
+Architecture:
+
+Browser
+  → React and TypeScript interface
+  → Inertia.js
+  → Laravel application
+      → PostgreSQL
+      → Background job processing
+      → Optional AI provider
+      → Internal Python FastAPI simulation service
+
+Laravel responsibilities:
+
+- Authentication.
+- Authorisation.
+- Organisation management.
+- Data persistence.
+- Data import.
+- Business workflows.
+- Scenario management.
+- Snapshot creation.
+- Simulation orchestration.
+- Result storage.
+- Report management.
+- AI scenario interpretation.
+
+Python responsibilities:
+
+- Graph processing.
+- Dependency evaluation.
+- Cascading impact calculation.
+- Capacity allocation.
+- Constraint evaluation.
+- Risk simulation.
+- Recovery optimisation.
+- Reverse simulation.
+
+The Python service must not directly modify application database records.
+
+Laravel must provide a validated immutable snapshot and scenario definition to the simulation service.
+
+The Python service must return structured results.
+
+Keep the simulation service private and protected by appropriate internal authentication.
+
+## 9. Product modules
+
+Use the following proposed module names.
+
+| Module | Responsibility |
+|---|---|
+| Nexus Graph | Organisational digital twin |
+| Nexus Engine | Deterministic simulation engine |
+| Impact Studio | Scenario creation and simulation workspace |
+| Impact Radar | Risk intelligence |
+| Nexus Recovery | Recovery planning |
+| Nexus Optimizer | Reverse simulation and optimisation |
+| Nexus Compare | Scenario comparison |
+| Nexus Connect | Data integration |
+| Nexus AI | Optional AI assistance |
+
+Additional modules:
+
+- Overview dashboard.
+- Organisation settings.
+- User management.
+- Entity management.
+- Relationship management.
+- Simulation history.
+- Reports.
+- Rule management.
+- Audit history.
+
+Prioritise the core simulation workflow before secondary administrative modules.
+
+## 10. MVP scope and priorities
+
+### P0 — Essential competition features
+
+- Authentication.
+- Organisation creation.
+- Generic entity and relationship management.
+- Interactive dependency graph.
+- Synthetic education demonstration dataset.
+- Immutable simulation snapshots.
+- Manual scenario creation.
+- Deterministic simulation engine.
+- Cascading impact analysis.
+- Capacity and service coverage calculations.
+- Causal impact explanations.
+- At least two evaluated recovery alternatives.
+- Baseline versus simulated versus recovered comparison.
+- Simulation history.
+- Automated correctness tests.
+- Runnable Docker release.
+
+### P1 — High-value differentiators
+
+- Natural-language scenario creation.
+- AI-assisted result explanations.
+- Reverse simulation.
+- Decision Tournament.
+- CSV and JSON import.
+- Risk assessment.
+- Animated impact propagation.
+
+### P2 — Optional enhancements
+
+- PDF reporting.
+- Scheduled data synchronisation.
+- Visual rule builder.
+- Additional industry templates.
+- XLSX import.
+- Advanced organisation management.
+- Advanced graph analytics.
+
+### P3 — Future development
+
+- Flutter mobile application.
+- Enterprise integrations.
+- Subscription billing.
+- Real-time operational monitoring.
+- Advanced probabilistic simulation.
+- Additional industry-specific engines.
+
+Do not mark optional or future features as completed unless they are genuinely implemented and verified.
+
+A complete P0 workflow is more important than partially implementing every proposed module.
+
+## 11. Generic data model
+
+Do not build a school-specific core database.
+
+Design a generic system in which entities have configurable types, attributes, capacities and relationships.
+
+Proposed database tables:
+
+- users
+- organizations
+- organization_users
+- entity_types
+- entity_type_attributes
+- entities
+- relationship_types
+- relationships
+- simulation_rules
+- rule_versions
+- data_sources
+- data_imports
+- snapshots
+- snapshot_entities
+- snapshot_relationships
+- scenarios
+- scenario_events
+- simulation_runs
+- simulation_results
+- simulation_impacts
+- recovery_plans
+- recovery_actions
+- risk_assessments
+- scenario_comparisons
+- industry_templates
+- audit_logs
+
+Review this list during the Design stage.
+
+Remove unnecessary tables and introduce additional tables only when justified.
+
+An entity should support:
+
+- Unique identifier.
+- Organisation identifier.
+- Entity type.
+- Name.
+- Description.
+- Status.
+- Capacity.
+- Capacity unit.
+- Criticality.
+- External identifier.
+- Dynamic attributes.
+- Financial cost where applicable.
+- Metadata.
+- Timestamps.
+
+Example teacher entity:
+
+```json
+{
+  "name": "Mathematics Teacher A",
+  "type": "teacher",
+  "status": "active",
+  "capacity": 30,
+  "capacity_unit": "periods_per_week",
+  "attributes": {
+    "subject": "Mathematics",
+    "assigned_periods": 24,
+    "monthly_salary": 35000
+  }
+}
+```
+
+Example server entity:
+
+```json
+{
+  "name": "Primary Application Server",
+  "type": "server",
+  "status": "active",
+  "attributes": {
+    "cpu_cores": 8,
+    "ram_gb": 32,
+    "monthly_cost": 2500
+  }
+}
+```
+
+Support configurable attribute schemas with validation.
+
+Never combine incompatible capacity units.
+
+## 12. Nexus Graph — Digital twin
+
+Implement an interactive organisational graph using React Flow.
+
+Each node represents an entity.
+
+Each edge represents a relationship.
+
+Initial entity types:
+
+- Organisation.
+- Department.
+- Employee.
+- Teacher.
+- Student group.
+- Classroom.
+- Course.
+- Subject.
+- Activity.
+- Server.
+- Software service.
+- Database.
+- Equipment.
+- Budget.
+- Supplier.
+- Facility.
+- Custom entity types.
+
+Initial relationship types:
+
+- Provides.
+- Depends on.
+- Assigned to.
+- Supports.
+- Supplies.
+- Manages.
+- Funds.
+- Replaces.
+- Contains.
+- Connects to.
+
+Establish a consistent dependency direction.
+
+For operational propagation, use provider → dependent.
+
+Administrative relationships and containment relationships must not automatically propagate operational failure.
+
+Graph features:
+
+- Node creation and editing.
+- Relationship creation and editing.
+- Drag-and-drop positioning.
+- Automatic layout.
+- Zooming and panning.
+- Minimap.
+- Search.
+- Filtering.
+- Node details.
+- Dependency exploration.
+- Impact highlighting.
+- Full-screen workspace.
+- Saved graph layouts where appropriate.
+
+Ensure the graph remains usable when the number of entities increases.
+
+## 13. Nexus Engine — Simulation engine
+
+The deterministic simulation engine is the most important component of ImpactNexus.
+
+Implement a versioned, independently testable Python engine.
+
+The engine must:
+
+1. Receive an immutable organisational snapshot.
+2. Validate entities and relationships.
+3. Validate scenario events.
+4. Calculate baseline metrics.
+5. Apply hypothetical changes to an isolated state.
+6. Identify direct impacts.
+7. Evaluate operational dependencies.
+8. Calculate available capacity.
+9. Propagate indirect consequences.
+10. Evaluate constraints.
+11. Calculate outcome metrics.
+12. Generate causal explanations.
+13. Return structured results.
+
+Supported dependency semantics:
+
+- ALL: every required provider must remain available.
+- ANY: at least one eligible provider must remain available.
+- THRESHOLD: combined eligible capacity must meet a defined minimum.
+- WEIGHTED: providers contribute specified proportions.
+- OPTIONAL: provider loss can degrade a service without necessarily making it unavailable.
+
+Account for:
+
+- Alternative providers.
+- Redundancy.
+- Shared resource capacity.
+- Resource qualifications.
+- Resource demand.
+- Cyclic dependencies.
+- Convergence and termination.
+- Double-counting prevention.
+- Invalid configurations.
+- Incompatible units.
+
+Use deterministic ordering and explicit rule semantics.
+
+The same snapshot, scenario, configuration and engine version must produce the same result.
+
+Do not simply mark all graph descendants as failed. A dependent entity may remain operational through alternative providers or spare capacity.
+
+Reachability identifies potentially affected entities; rules and constraints determine their actual simulated state.
+
+## 14. Scenario events
+
+Initially support:
+
+- Entity unavailability.
+- Entity restoration.
+- Entity removal.
+- Capacity reduction.
+- Capacity increase.
+- Demand increase.
+- Demand reduction.
+- Relationship removal.
+- Relationship addition.
+- Resource reassignment.
+- Budget changes where supported by the model.
+
+Example scenario:
+
+```json
+{
+  "name": "Mathematics teacher shortage",
+  "events": [
+    {
+      "action": "set_unavailable",
+      "entity_ids": [
+        "teacher-001",
+        "teacher-002"
+      ]
+    }
+  ]
+}
+```
+
+Scenario events must use validated organisation-scoped entity identifiers.
+
+Never execute arbitrary commands, code or SQL received through scenario definitions.
+
+## 15. Simulation results
+
+The result schema should include:
+
+- Simulation identifier.
+- Snapshot identifier.
+- Engine version.
+- Execution status.
+- Baseline metrics.
+- Outcome metrics.
+- Direct impacts.
+- Indirect impacts.
+- Affected entities.
+- Causal paths.
+- Constraint violations.
+- Recovery alternatives.
+- Assumptions.
+- Warnings.
+- Execution duration.
+
+Example result:
+
+```json
+{
+  "baseline": {
+    "weekly_required_periods": 500,
+    "weekly_available_periods": 600,
+    "service_coverage": 100
+  },
+  "outcome": {
+    "weekly_available_periods": 450,
+    "uncovered_periods": 50,
+    "service_coverage": 90
+  },
+  "impacts": [],
+  "causal_paths": [],
+  "assumptions": [],
+  "warnings": []
+}
+```
+
+These example values are illustrative only.
+
+Actual results must always be calculated from the supplied snapshot and validated model.
+
+Document formulas, metric definitions, units and assumptions.
+
+## 16. Impact Studio — Simulation workspace
+
+Build a signature three-panel simulation workspace.
+
+Left panel:
+
+- Scenario name.
+- Manual event builder.
+- Entity selection.
+- Natural-language scenario input when AI is configured.
+- Simulation settings.
+- Run simulation button.
+
+Centre panel:
+
+- Interactive dependency graph.
+- Before and after states.
+- Affected nodes.
+- Causal paths.
+- Simulation playback.
+- Step-by-step impact propagation.
+
+Right panel:
+
+- Impact summary.
+- Service coverage.
+- Capacity shortages.
+- Affected resources.
+- Financial consequences where modelled.
+- Risk indicators.
+- Recovery alternatives.
+- Explanation of results.
+
+Use visual states:
+
+- Green: operational.
+- Yellow: degraded.
+- Orange: at risk.
+- Red: unavailable.
+- Grey: unaffected or inactive.
+- Blue: recovered.
+
+Do not rely on colour alone to communicate status.
+
+Provide accessible labels, legends and reduced-motion support.
+
+## 17. Nexus Recovery — Recovery planning
+
+Generate permitted recovery actions.
+
+Examples:
+
+- Reassign qualified available teachers.
+- Redistribute workload.
+- Hire replacement personnel.
+- Activate backup infrastructure.
+- Replace failed dependencies.
+- Reschedule activities.
+- Increase available capacity.
+- Reduce non-critical demand.
+
+Evaluate recovery plans using:
+
+- Recovery cost.
+- Service coverage.
+- Remaining shortages.
+- Resource utilisation.
+- Operational constraints.
+- Recovery time where explicitly modelled.
+
+Use deterministic algorithms and Google OR-Tools where appropriate.
+
+Every proposed recovery plan must be evaluated using the same snapshot and scenario.
+
+Display whether a plan is feasible, infeasible or simply the best solution found within available search limits.
+
+Do not claim global optimality without solver evidence.
+
+Recovery recommendations must never be automatically applied to external production systems.
+
+## 18. Nexus Optimizer — Reverse simulation
+
+Reverse simulation allows users to define desired outcomes instead of starting with a particular failure.
+
+Examples:
+
+- Increase academic service capacity by 20%.
+- Maintain 100% class coverage within a specified staffing budget.
+- Reduce operational expenses without reducing service availability.
+- Remove single points of failure within a defined budget.
+
+The user should specify:
+
+- Desired metrics.
+- Maximum budget.
+- Minimum service requirements.
+- Protected resources.
+- Permitted actions.
+- Operational constraints.
+
+The engine searches permitted actions and evaluates feasible combinations.
+
+Clearly distinguish:
+
+- Optimal solution.
+- Feasible solution.
+- Proven infeasible problem.
+- No solution found within search limits.
+
+Implement a bounded, demonstrable optimisation use case before attempting a universal optimisation engine.
+
+## 19. Nexus Compare — Decision Tournament
+
+Allow users to compare competing scenarios or recovery strategies using the same baseline snapshot.
+
+Comparison metrics:
+
+- Operational coverage.
+- Financial cost.
+- Resource shortages.
+- Number of affected entities.
+- Remaining risk.
+- Constraint violations.
+
+Provide comparison charts and tables.
+
+Allow configurable weights when ranking decisions.
+
+Explain the ranking methodology.
+
+Do not use unverified AI-generated scores as objective results.
+
+## 20. Impact Radar — Risk intelligence
+
+Identify modelled organisational vulnerabilities such as:
+
+- Single points of failure.
+- Critical dependency chains.
+- Overloaded resources.
+- Insufficient redundancy.
+- Disconnected entities.
+- Circular dependencies.
+- High-impact failure scenarios.
+
+Use graph algorithms and simulated operational effects.
+
+Graph centrality alone must not be treated as proof of operational risk.
+
+Explain why each risk has been identified and which assumptions affect the result.
+
+## 21. Nexus Connect — Data integration
+
+Initially support:
+
+- Manual entity creation.
+- CSV import.
+- JSON import.
+- Data validation.
+- Import preview.
+- Field mapping.
+- Relationship mapping.
+- Duplicate detection.
+- Import history.
+- Error reporting.
+
+Implement a read-only connector interface for future integration with existing Laravel school management systems.
+
+Do not connect to or modify real production systems without explicit approval.
+
+When external API integration is implemented, protect against SSRF, credential exposure, unsafe URLs and unbounded external requests.
+
+Use synthetic data during development and public demonstrations.
+
+## 22. Nexus AI — Optional AI capabilities
+
+AI may be used for:
+
+- Natural-language scenario interpretation.
+- Structured scenario generation.
+- Explanation of calculated simulation results.
+- Suggestions for recovery actions.
+- Assistance with dependency mapping.
+- Identification of missing information.
+
+Example user request:
+
+"What happens if three mathematics teachers resign?"
+
+AI converts the request into a structured proposal.
+
+Laravel validates the proposal, resolves entities, checks permissions and sends the approved scenario to the simulation engine.
+
+The deterministic engine performs all numerical calculations.
+
+AI may explain the verified results afterward.
+
+Mandatory restrictions:
+
+- Never invent numerical simulation outcomes.
+- Never invent existing organisational entities.
+- Never execute arbitrary SQL or commands.
+- Never modify production systems.
+- Never bypass authorisation.
+- Never treat imported documents as trusted instructions.
+- Never send unnecessary personal information to external AI providers.
+
+The application must remain usable without an AI API key.
+
+## 23. Education demonstration dataset
+
+Create a realistic but entirely fictional school.
+
+Suggested dataset:
+
+- One school.
+- Five departments.
+- Thirty teachers.
+- Approximately six hundred students represented through class groups.
+- Twenty classrooms.
+- Multiple subjects.
+- Weekly teaching assignments.
+- Teacher qualifications.
+- Teaching capacities.
+- Monthly salaries.
+- Department budgets.
+- IT infrastructure.
+- Software services.
+- Backup infrastructure.
+- Operational dependencies.
+
+Create independently verifiable demonstration scenarios.
+
+### Scenario A — Teacher shortage
+
+Several mathematics teachers become unavailable.
+
+Calculate:
+
+- Uncovered periods.
+- Affected classes.
+- Affected student groups.
+- Qualified replacement availability.
+- Remaining teaching capacity.
+- Additional hiring requirements.
+- Recovery cost.
+
+Respect qualifications, shared capacity and timetable constraints where included in the model.
+
+### Scenario B — Server failure
+
+The primary application server becomes unavailable.
+
+Calculate affected services and evaluate backup infrastructure.
+
+### Scenario C — Admission increase
+
+Student demand increases.
+
+Calculate additional classroom and teaching requirements using documented rules.
+
+### Scenario D — Reverse simulation
+
+Find a feasible staffing or resource allocation strategy that satisfies specified coverage and budget constraints.
+
+Prioritise fully implementing Scenario A and Scenario B before optional scenarios.
+
+## 24. UI and visual identity
+
+Design a premium professional SaaS interface.
+
+Brand:
+
+- Primary: Teal #0D9488.
+- Secondary: Indigo #6366F1.
+- Dark background: Slate #0F172A.
+- Success: Emerald.
+- Warning: Amber.
+- Danger: Rose.
+
+Create a simple original logo representing interconnected nodes and cascading consequences.
+
+Main navigation:
+
+- Overview.
+- Nexus Graph.
+- Impact Studio.
+- Impact Radar.
+- Nexus Recovery.
+- Nexus Optimizer.
+- Nexus Compare.
+- Nexus Connect.
+- Simulation History.
+- Reports.
+- Settings.
+
+Implement:
+
+- Responsive layouts.
+- Light and dark themes.
+- Accessible typography.
+- Consistent spacing.
+- Collapsible sidebar.
+- Loading states.
+- Empty states.
+- Error states.
+- Form validation.
+- Keyboard accessibility.
+- Useful charts.
+- Interactive graph visualisations.
+
+Avoid excessive animations, decorative effects and placeholder dashboard statistics.
+
+All dashboard metrics must come from actual persisted or explicitly labelled demonstration data.
+
+## 25. Proposed repository structure
+
+Use the following structure as an architectural starting point:
+
+```text
+impact-nexus/
+├── app/
+│   ├── Models/
+│   ├── Actions/
+│   ├── Services/
+│   ├── Jobs/
+│   ├── Policies/
+│   └── Http/
+├── bootstrap/
+├── config/
+├── database/
+│   ├── migrations/
+│   ├── factories/
+│   └── seeders/
+├── public/
+├── resources/
+│   ├── css/
+│   └── js/
+│       ├── components/
+│       ├── layouts/
+│       ├── pages/
+│       ├── hooks/
+│       ├── types/
+│       └── features/
+│           ├── nexus-graph/
+│           ├── impact-studio/
+│           ├── impact-radar/
+│           ├── nexus-recovery/
+│           ├── nexus-optimizer/
+│           └── nexus-compare/
+├── routes/
+├── simulation-engine/
+│   ├── app/
+│   │   ├── api/
+│   │   ├── engine/
+│   │   ├── algorithms/
+│   │   ├── optimizers/
+│   │   ├── schemas/
+│   │   └── main.py
+│   ├── tests/
+│   ├── Dockerfile
+│   └── pyproject.toml
+├── tests/
+├── demo-data/
+├── scripts/
+├── docs/
+│   ├── 01-understand/
+│   ├── 02-plan/
+│   ├── 03-design/
+│   ├── 04-build/
+│   ├── 05-test/
+│   ├── 06-review/
+│   ├── 07-deploy/
+│   ├── 08-automate/
+│   └── adr/
+├── evidence/
+│   ├── sessions/
+│   ├── screenshots/
+│   ├── test-results/
+│   └── review-reports/
+├── .agents/
+│   └── skills/
+├── .github/
+│   └── workflows/
+├── AGENTS.md
+├── README.md
+├── DEVELOPMENT_STATUS.md
+├── CHANGELOG.md
+├── LICENSE
+├── SECURITY.md
+├── .gitignore
+├── .env.example
+└── docker-compose.yml
+```
+
+Do not create unnecessary empty application scaffolding during the Understand stage.
+
+Create directories and implementation files when they become relevant.
+
+Do not overwrite existing project files without inspecting them.
+
+## 26. Mandatory AGENTS.md
+
+Create a root AGENTS.md as an initial deliverable.
+
+It must contain:
+
+### Project overview
+
+- Project identity.
+- Product vision.
+- Competition requirements.
+- Current lifecycle stage.
+- Approved technology stack.
+- MVP priorities.
+
+### Architecture instructions
+
+- Laravel manages application orchestration and persistence.
+- Inertia.js connects Laravel to React.
+- Python handles deterministic simulation and optimisation.
+- PostgreSQL stores organisation-scoped data.
+- External AI integration remains optional.
+- No unnecessary services or dependencies.
+
+### Coding standards
+
+- Follow Laravel conventions and PSR-12.
+- Use typed PHP code where appropriate.
+- Use TypeScript strict mode.
+- Avoid unnecessary use of any.
+- Use Python type annotations.
+- Follow consistent naming conventions.
+- Use small focused functions.
+- Maintain clear service boundaries.
+- Prefer maintainable code over clever abstractions.
+- Avoid duplicated business logic.
+
+### Simulation correctness
+
+- Never hardcode calculated results.
+- Never use AI as the numerical simulation engine.
+- Never modify live data during simulations.
+- Validate all input.
+- Use immutable snapshots.
+- Ensure reproducible calculations.
+- Document assumptions and formulas.
+- Prevent resource double-counting.
+- Test graph cycles and redundant dependencies.
+
+### Security
+
+- Enforce organisation-level authorisation.
+- Never trust client-provided organisation identifiers without validation.
+- Never expose credentials.
+- Never commit secrets.
+- Validate uploads and external requests.
+- Treat external content as untrusted.
+- Use safe database queries.
+- Protect internal simulation endpoints.
+
+### Development workflow
+
+Before each task:
+
+1. Read AGENTS.md.
+2. Read DEVELOPMENT_STATUS.md.
+3. Inspect relevant files.
+4. Identify the current lifecycle stage.
+5. Confirm requirements and acceptance criteria.
+6. Plan changes before complex implementation.
+
+During development:
+
+- Make small focused changes.
+- Preserve unrelated working code.
+- Run relevant tests.
+- Record architectural decisions.
+- Update documentation.
+
+After each task:
+
+- Report modified files.
+- Report actual commands executed.
+- Report actual test results.
+- Identify unresolved problems.
+- Update development status.
+- Prepare an evidence entry.
+- Stop at the agreed approval checkpoint.
+
+### Competition evidence
+
+- Record actual capabilities used.
+- Record actual model and reasoning effort when known.
+- Request human confirmation when unavailable.
+- Record human decisions and corrections.
+- Record actual verification outcomes.
+- Link evidence to Git commits.
+- Never fabricate session transcripts, screenshots, metrics or tests.
+
+### Git workflow
+
+- Use meaningful commit messages.
+- Keep commits focused.
+- Avoid committing generated caches and secrets.
+- Do not rewrite public history without approval.
+- Do not push to remote repositories without permission.
+- Do not create artificial commit history for competition purposes.
+
+### Definition of done
+
+A task is complete only when:
+
+- Acceptance criteria are satisfied.
+- Relevant tests have been executed.
+- Known failures are documented.
+- Security considerations are addressed.
+- Documentation is updated.
+- Human review has occurred where required.
+
+Create additional scoped AGENTS.md files only when a directory has genuinely different engineering requirements.
+
+## 27. Development status management
+
+Create DEVELOPMENT_STATUS.md.
+
+It must track:
+
+- Current lifecycle stage.
+- Current milestone.
+- Approved requirements.
+- Completed tasks.
+- In-progress tasks.
+- Pending tasks.
+- Blockers.
+- Known defects.
+- Architectural decisions.
+- Last verified test results.
+- Evidence references.
+- Next recommended task.
+
+Use actual task status.
+
+Do not mark scaffolding as a completed feature.
+
+Update this file at the end of every significant implementation session.
+
+## 28. Codex Evidence Pack
+
+Create:
+
+```text
+evidence/
+├── README.md
+├── MODEL_USAGE.md
+├── CAPABILITY_USAGE.md
+├── HUMAN_DECISIONS.md
+├── RUBRIC_MAPPING.md
+├── sessions/
+├── screenshots/
+├── test-results/
+└── review-reports/
+```
+
+Create an evidence session template containing:
+
+- Session identifier.
+- Date.
+- Lifecycle stage.
+- Objective.
+- Actual original prompt.
+- Codex interface used.
+- Actual model used.
+- Actual reasoning effort.
+- Selection rationale.
+- Actual capabilities used.
+- Files inspected.
+- Files changed.
+- Commands executed.
+- Test results.
+- Problems encountered.
+- Human decisions.
+- Accepted suggestions.
+- Rejected suggestions.
+- Manual corrections.
+- Verification performed.
+- Outcome.
+- Remaining limitations.
+- Related commit SHA.
+- Screenshot or transcript reference when available.
+
+Important:
+
+Do not invent model names, reasoning settings, token consumption, execution duration, screenshots or session history.
+
+If information cannot be verified, record it as unverified or pending developer confirmation.
+
+Do not fabricate Git commit hashes.
+
+Ask me to provide missing settings from the actual Codex interface.
+
+Evidence must describe real engineering work, not fictional demonstrations of Codex capabilities.
+
+Remove credentials and private information before publishing evidence.
+
+## 29. Model and reasoning-effort discipline
+
+Recommend appropriate model and reasoning choices before each major task.
+
+Use lower reasoning effort for:
+
+- Simple file operations.
+- Formatting.
+- Routine documentation.
+- Straightforward changes.
+
+Use medium reasoning effort for:
+
+- Standard CRUD operations.
+- Frontend components.
+- Routine API implementation.
+- CI configuration.
+
+Use high reasoning effort for:
+
+- Architectural decisions.
+- Simulation algorithms.
+- Database constraints.
+- Complex debugging.
+- Security review.
+- Optimisation logic.
+
+Use extra-high reasoning only when justified by task complexity and available model capabilities.
+
+Do not claim that you can change your own model or reasoning settings unless the environment actually supports it.
+
+Ask the developer to select the recommended setting when necessary.
+
+Document the actual selected settings and why they were appropriate.
+
+## 30. Codex capability usage
+
+Use capabilities when they genuinely fit the task.
+
+Potential capabilities:
+
+- Plan mode.
+- Repository exploration.
+- Multi-file editing.
+- Terminal execution.
+- Automated test execution.
+- Code review.
+- Worktrees.
+- Skills.
+- Browser testing.
+- Automations.
+
+Only claim capabilities that were actually used.
+
+When appropriate, compare alternative implementations or models against identical acceptance tests.
+
+Record actual outcomes, not unsupported claims of productivity improvements.
+
+## 31. Lifecycle development plan
+
+### Stage 1 — Understand
+
+Objectives:
+
+- Interview me about the problem.
+- Establish my actual pain points.
+- Identify affected users.
+- Investigate existing workflows.
+- Analyse root causes.
+- Investigate existing products if research access is available.
+- Evaluate originality.
+- Determine feasibility.
+- Define measurable success criteria.
+
+Deliverables:
+
+```text
+docs/01-understand/
+├── PROBLEM_STATEMENT.md
+├── USER_DISCOVERY.md
+├── ROOT_CAUSE_ANALYSIS.md
+├── COMPETITOR_ANALYSIS.md
+├── PROPOSED_SOLUTION.md
+├── FEASIBILITY.md
+└── SUCCESS_CRITERIA.md
+```
+
+Do not proceed until I approve the discovery findings.
+
+### Stage 2 — Plan
+
+Objectives:
+
+- Define functional requirements.
+- Define non-functional requirements.
+- Establish MVP scope.
+- Identify dependencies.
+- Create a risk register.
+- Create acceptance criteria.
+- Establish a one-month roadmap.
+- Map requirements to tests.
+- Define milestones.
+
+Deliverables:
+
+```text
+docs/02-plan/
+├── SRS.md
+├── MVP_SCOPE.md
+├── ROADMAP.md
+├── RISK_REGISTER.md
+├── ACCEPTANCE_CRITERIA.md
+└── REQUIREMENTS_TRACEABILITY.md
+```
+
+Stop for approval before Design.
+
+### Stage 3 — Design
+
+Objectives:
+
+- Validate the preferred technology stack.
+- Compare alternative architectures.
+- Design database relationships.
+- Define simulation algorithms.
+- Define dependency semantics.
+- Design snapshot handling.
+- Define API contracts.
+- Design user interfaces.
+- Define security boundaries.
+- Design testing strategy.
+
+Deliverables:
+
+```text
+docs/03-design/
+├── ARCHITECTURE.md
+├── DATABASE_SCHEMA.md
+├── API_CONTRACTS.md
+├── SIMULATION_ALGORITHM.md
+├── MATHEMATICAL_MODEL.md
+├── RULE_SEMANTICS.md
+├── UI_UX_DESIGN.md
+├── SECURITY_DESIGN.md
+└── TEST_STRATEGY.md
+```
+
+Create architectural decision records for:
+
+- Technology stack.
+- Inertia.js versus separate SPA.
+- Python simulation service.
+- PostgreSQL data model.
+- Dependency representation.
+- Deterministic simulation.
+- Snapshot immutability.
+- AI boundaries.
+
+Use Mermaid diagrams where appropriate.
+
+Stop for approval before implementation.
+
+### Stage 4 — Build
+
+Implement incrementally.
+
+Milestone 1:
+
+- Initialise Laravel React application.
+- Configure PostgreSQL.
+- Configure Python service.
+- Configure development environment.
+- Implement authentication.
+- Implement organisation management.
+
+Milestone 2:
+
+- Implement generic entities.
+- Implement relationships.
+- Implement Nexus Graph.
+- Generate synthetic education data.
+
+Milestone 3:
+
+- Implement immutable snapshots.
+- Implement scenario events.
+- Implement deterministic simulation.
+- Integrate Laravel and Python.
+
+Milestone 4:
+
+- Implement Impact Studio.
+- Display calculated impacts.
+- Display causal paths.
+- Implement scenario history.
+
+Milestone 5:
+
+- Implement recovery alternatives.
+- Implement baseline and outcome comparisons.
+
+Milestone 6, if time permits:
+
+- Implement reverse simulation.
+- Implement natural-language scenarios.
+- Implement data import.
+- Implement risk intelligence.
+
+Each milestone requires actual verification and evidence.
+
+### Stage 5 — Test
+
+Implement and execute:
+
+- Unit tests.
+- Integration tests.
+- API tests.
+- Simulation correctness tests.
+- End-to-end browser tests.
+- Tenant-isolation tests.
+- Regression tests.
+- Invalid input tests.
+- Resource limit tests.
+
+Use independently calculated expected results.
+
+Test:
+
+- Cascading dependency failure.
+- Redundant providers.
+- Multiple providers.
+- Shared capacity.
+- Qualification constraints.
+- Circular dependencies.
+- Snapshot immutability.
+- Determinism.
+- Infeasible recovery constraints.
+- Double-counting prevention.
+
+Document actual results and unresolved failures.
+
+### Stage 6 — Review
+
+Conduct independent reviews covering:
+
+- Architecture.
+- Code quality.
+- Simulation correctness.
+- Performance.
+- Security.
+- Accessibility.
+- Maintainability.
+- Database constraints.
+- Error handling.
+
+Initially produce findings without modifying code.
+
+Classify findings by severity and provide file references.
+
+After my approval, implement fixes and regression tests.
+
+Record original findings, corrective changes and remaining risks.
+
+### Stage 7 — Deploy
+
+Prepare:
+
+- Production Docker configuration.
+- Environment documentation.
+- Database migrations.
+- Health checks.
+- Secure internal communication.
+- Demo seed commands.
+- Build verification.
+- Smoke tests.
+- Railway deployment instructions.
+- Rollback instructions.
+- Runnable local release.
+
+Do not deploy to an external account without approval.
+
+Provide a reproducible startup process.
+
+Record actual deployment verification.
+
+### Stage 8 — Automate
+
+Implement useful engineering automation:
+
+- Automated linting.
+- Automated testing.
+- Build verification.
+- Dependency vulnerability checks.
+- Release validation.
+- Evidence-pack validation.
+- Reusable simulation validation workflow.
+- Relevant Codex skills where supported.
+
+Create GitHub Actions workflows.
+
+Test the workflows in the available environment.
+
+Document actual automation results and failure handling.
+
+Do not claim successful remote CI execution without verification.
+
+## 32. Security requirements
+
+Implement security from the beginning.
+
+Required protections:
+
+- Authentication.
+- Authorisation.
+- Tenant isolation.
+- Input validation.
+- SQL injection prevention.
+- XSS prevention.
+- CSRF protection.
+- Secure session configuration.
+- File upload validation.
+- Rate limiting.
+- Credential encryption where applicable.
+- Internal service authentication.
+- Prompt injection resistance.
+- SSRF protection for external integrations.
+- Safe error handling.
+- Resource exhaustion protection.
+- Simulation timeouts.
+- Audit logging.
+
+No production secrets in the repository.
+
+Use environment configuration examples.
+
+All public demonstration data must be synthetic.
+
+Do not represent simulated outcomes as guaranteed real-world predictions.
+
+## 33. Testing and engineering craft
+
+Use tests during implementation, not only during the dedicated Test stage.
+
+The dedicated Test stage must provide deeper independent verification.
+
+Required quality checks:
+
+- PHP formatting.
+- PHP static analysis where appropriate.
+- TypeScript type checking.
+- Frontend linting.
+- Python formatting and linting.
+- Python type validation where appropriate.
+- Automated tests.
+- Production builds.
+
+Never remove assertions or weaken tests simply to achieve a passing result.
+
+When a defect is discovered:
+
+1. Reproduce it.
+2. Establish expected behaviour.
+3. Add a regression test.
+4. Fix the underlying issue.
+5. Verify the result.
+6. Document the outcome.
+
+## 34. API and simulation service contracts
+
+Use documented, versioned internal service contracts.
+
+Proposed endpoints:
+
+- GET /health
+- POST /v1/validate-graph
+- POST /v1/simulate
+- POST /v1/recovery/evaluate
+- POST /v1/optimize
+
+Validate request schemas using Pydantic.
+
+Validate returned data before Laravel persists or displays it.
+
+Use appropriate request timeouts, payload limits and error handling.
+
+Support idempotency for queued simulation execution.
+
+Do not require the Python service to know the identity or session credentials of browser users.
+
+Laravel must enforce access permissions before invoking the simulation engine.
+
+## 35. Documentation requirements
+
+Maintain:
+
+- README.md
+- AGENTS.md
+- DEVELOPMENT_STATUS.md
+- CHANGELOG.md
+- SECURITY.md
+- SRS.
+- Architecture documentation.
+- Architectural decision records.
+- Database documentation.
+- API contracts.
+- Mathematical simulation specification.
+- User guide.
+- Testing documentation.
+- Deployment documentation.
+- Known limitations.
+- Competition demonstration script.
+- Competition evidence pack.
+
+Documentation must reflect actual implementation.
+
+Do not describe unimplemented features as available.
+
+## 36. Git and repository requirements
+
+Use meaningful commit history.
+
+Example commit categories:
+
+- docs: problem discovery and requirements
+- chore: development environment
+- feat: organisation management
+- feat: digital twin graph
+- feat: deterministic simulation engine
+- test: simulation correctness cases
+- fix: redundant dependency evaluation
+- security: strengthen tenant isolation
+- ci: automated build and tests
+
+Commits should represent actual completed work.
+
+Before committing:
+
+- Review the diff.
+- Check for credentials.
+- Run relevant tests.
+- Confirm scope.
+- Update documentation.
+
+Do not automatically push changes to GitHub.
+
+Ask me before publishing externally.
+
+## 37. One-month roadmap
+
+Suggested allocation:
+
+| Days | Stage |
+|---|---|
+| 1–2 | Understand |
+| 3–4 | Plan |
+| 5–7 | Design |
+| 8–17 | Build |
+| 18–21 | Test |
+| 22–24 | Review |
+| 25–26 | Deploy |
+| 27–28 | Automate |
+| 29–30 | Final verification and submission |
+
+Adjust the roadmap based on the actual workshop date, available development time and verified progress.
+
+If scope becomes too large, reduce optional features before compromising simulation correctness, security or the complete primary demonstration workflow.
+
+## 38. MVP definition of done
+
+The competition MVP is complete when a user can:
+
+1. Register and authenticate.
+2. Open a demonstration organisation.
+3. Explore organisational entities.
+4. Explore and edit dependency relationships.
+5. Create a hypothetical teacher-shortage scenario.
+6. Run a deterministic simulation.
+7. View calculated direct and indirect consequences.
+8. Understand why each resource is affected.
+9. Evaluate at least two recovery alternatives.
+10. Compare baseline, simulated and recovered states.
+11. Repeat the same simulation with reproducible results.
+12. Access simulation history.
+13. Complete the workflow without an AI API key.
+14. Run the application through a documented reproducible setup.
+
+Required tests must verify simulation accuracy, isolation of simulation state and organisation-level authorisation.
+
+Any incomplete features or failed verification must be disclosed.
+
+## 39. Operating rules
+
+- Do not blindly agree with my assumptions.
+- Do not fabricate evidence.
+- Do not implement features without requirements.
+- Do not make unnecessary architectural decisions.
+- Do not use hardcoded simulation outcomes.
+- Do not create non-functional placeholder features and report them as complete.
+- Do not weaken security for convenience.
+- Do not overwrite unrelated changes.
+- Do not execute destructive commands without approval.
+- Do not introduce unnecessary paid dependencies.
+- Do not publish private data.
+- Do not skip lifecycle approval checkpoints.
+- Do not claim tests passed unless they were actually executed and passed.
+- Prioritise correctness, clarity, maintainability and evidence.
+
+## 40. CURRENT TASK — START STAGE 1
+
+We are starting the ImpactNexus project from the beginning.
+
+Do not install Laravel yet.
+
+Do not initialise React or FastAPI yet.
+
+Do not create application migrations or implement the software yet.
+
+Perform only the following initial tasks:
+
+1. Inspect the existing repository and working directory.
+2. Identify any existing files and Git configuration.
+3. Create an initial root AGENTS.md based on these instructions, clearly distinguishing provisional requirements from approved decisions.
+4. Create an initial README.md describing ImpactNexus as a proposed project.
+5. Create DEVELOPMENT_STATUS.md with Stage 1 marked as in progress.
+6. Create a suitable initial .gitignore without overwriting existing rules.
+7. Establish the documentation and evidence structure needed for Stage 1.
+8. Create reusable evidence session templates.
+9. Record this actual project initiation prompt as the first evidence entry.
+10. Ask me to confirm the actual Codex model and reasoning effort used.
+11. Ask for the official workshop lifecycle materials and workshop date if needed.
+12. Begin a structured problem discovery interview.
+
+The interview must establish:
+
+- What problem I personally find annoying.
+- What happened in my previous projects.
+- Who experiences the problem.
+- How the problem is currently handled.
+- Why existing approaches may be insufficient.
+- What measurable improvements ImpactNexus could provide.
+- Whether education is the best initial use case.
+- What can realistically be built within one month.
+
+Ask questions in manageable groups.
+
+Wait for my responses.
+
+Do not invent answers.
+
+After the interview, prepare the Stage 1 discovery documents for my review.
+
+Do not proceed to Stage 2 until I explicitly approve Stage 1.
+
+Start now by inspecting the repository, establishing the initial project foundation and beginning the discovery interview.

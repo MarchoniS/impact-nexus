@@ -1,0 +1,47 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+/auth.json
+/storage/*.key
+/.aws/
+
+# PHP and Laravel
+/vendor/
+/.phpunit.cache/
+/.phpunit.result.cache
+/public/hot
+/public/storage
+/storage/pail/
+
+# JavaScript and frontend builds
+node_modules/
+dist/
+/public/build/
+coverage/
+playwright-report/
+test-results/
+!/evidence/test-results/
+*.tsbuildinfo
+npm-debug.log*
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local data, editors and operating systems
+*.sqlite
+*.sqlite-journal
+*.log
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

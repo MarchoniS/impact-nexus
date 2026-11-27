@@ -1,0 +1,13 @@
+# Codex Evidence Pack
+
+This pack records work performed during the ImpactNexus competition project. Date entries, describe observed actions and verification, and distinguish proposals from confirmed decisions. Record unknown settings as pending developer confirmation. Link commits and artifacts when they exist. Review prompts, logs and screenshots for credentials and personal information before publication.
+
+- [Session template](sessions/TEMPLATE.md)
+- [001 — Project initiation](sessions/001-project-initiation.md)
+- [002 — Stage 1 continuation](sessions/002-stage-1-continuation.md)
+- [Model usage](MODEL_USAGE.md)
+- [Capability usage](CAPABILITY_USAGE.md)
+- [Human decisions](HUMAN_DECISIONS.md)
+- [Rubric mapping](RUBRIC_MAPPING.md)
+
+Store actual supporting artifacts in `screenshots/`, `test-results/` and `review-reports/`. Link each artifact from the session where it was produced.
