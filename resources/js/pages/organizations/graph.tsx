@@ -1,4 +1,4 @@
-import { Head, useForm } from '@inertiajs/react';
+import { Head, Link, useForm } from '@inertiajs/react';
 import { GitFork, List, Network, Plus } from 'lucide-react';
 import { useRef, useState } from 'react';
 import NexusGraphCanvas from '@/components/nexus-graph-canvas';
@@ -14,7 +14,7 @@ import {
     DialogDescription,
     DialogTitle,
 } from '@/components/ui/dialog';
-import { graph, index } from '@/routes/organizations';
+import { graph, index, simulations } from '@/routes/organizations';
 import {
     catalog,
     demo,
@@ -102,6 +102,11 @@ export default function NexusGraph({
                         {organization.name} · Revision {revision}
                     </p>
                 </div>
+                <Button asChild variant="outline">
+                    <Link href={simulations(organization.id)}>
+                        Verify simulation
+                    </Link>
+                </Button>
                 {entityTypes.length > 0 && (
                     <div className="flex flex-wrap gap-2">
                         <Button

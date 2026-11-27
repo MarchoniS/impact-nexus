@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\NexusGraphController;
+use App\Http\Controllers\NexusSimulationController;
 use App\Http\Controllers\OrganizationController;
 use App\Http\Controllers\SimulationHealthController;
 use App\Http\Middleware\ResolveOrganization;
@@ -25,6 +26,12 @@ Route::middleware('auth')->group(function () {
             Route::post('relationships', [NexusGraphController::class, 'saveRelationship'])->name('relationship');
             Route::delete('records', [NexusGraphController::class, 'remove'])->name('remove');
         });
+
+        Route::get('simulations', [NexusSimulationController::class, 'index'])->name('organizations.simulations');
+        Route::post('simulations', [NexusSimulationController::class, 'store'])
+            ->middleware('throttle:10,1')->name('organizations.simulations.store');
+        Route::post('simulations/{run}/retry', [NexusSimulationController::class, 'retry'])
+            ->middleware('throttle:10,1')->name('organizations.simulations.retry');
 
         Route::get('settings', [OrganizationController::class, 'edit'])->name('organizations.edit');
         Route::patch('settings', [OrganizationController::class, 'update'])

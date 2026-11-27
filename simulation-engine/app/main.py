@@ -8,6 +8,7 @@ from fastapi.responses import JSONResponse, Response
 from starlette.exceptions import HTTPException
 
 from app.api.health import router
+from app.api.simulation import router as simulation_router
 from app.core.settings import ENGINE_VERSION
 from app.schemas.health import ErrorResponse
 
@@ -20,6 +21,7 @@ app = FastAPI(
     openapi_url=None,
 )
 app.include_router(router)
+app.include_router(simulation_router)
 
 
 def error_response(

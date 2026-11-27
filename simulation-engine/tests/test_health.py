@@ -49,9 +49,10 @@ def test_missing_token_configuration_fails_closed(client: TestClient) -> None:
     assert client.get("/health", headers={"Authorization": f"Bearer {TOKEN}"}).status_code == 401
 
 
-def test_no_public_schema_or_simulation_stub(client: TestClient) -> None:
-    for path in ["/docs", "/openapi.json", "/v1/simulate"]:
+def test_no_public_schema_and_simulation_requires_post(client: TestClient) -> None:
+    for path in ["/docs", "/openapi.json"]:
         assert client.get(path).status_code == 404
+    assert client.get("/v1/simulate").status_code == 405
 
 
 def test_health_rejects_input_outside_its_get_contract(client: TestClient) -> None:
