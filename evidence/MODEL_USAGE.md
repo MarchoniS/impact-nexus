@@ -11,5 +11,7 @@
 | [007](sessions/007-local-php-runtime.md) | Codex desktop | Pending developer confirmation | Pending developer confirmation | Recommendation and rationale were unrecorded for local runtime verification. |
 | [008](sessions/008-milestone-4-1-foundation.md) | Codex desktop | Pending developer confirmation | Pending developer confirmation | Developer approved the GPT-6.2 Sol recommendation at High effort. The session records the recommendation, rationale and verification status separately. |
 | [009](sessions/009-competition-alignment-audit.md) | Codex desktop | Pending developer confirmation | Pending developer confirmation | GPT‑6.2 Sol at High was recommended for independent verification of technical and competition evidence. |
+| [010](sessions/010-nexus-engine-preflight.md) | Codex desktop | Pending developer confirmation | Pending developer confirmation | Suggested Astra High for engine correctness and Sol Medium for routine integration. The session performed prerequisite verification. |
+| [011](sessions/011-milestone-4-2-nexus-graph.md) | Codex desktop | Pending developer confirmation | Pending developer confirmation | Sol Medium recommended for graph implementation, with High reserved for complex tenant constraints. |
 
 Record the displayed model and effort once confirmed. Recommend lower effort for routine editing, medium for standard implementation and high for architecture, simulation, difficult debugging or security review. Record the rationale for extra-high effort when used.

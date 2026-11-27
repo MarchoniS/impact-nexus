@@ -11,5 +11,6 @@
 | 2026-11-27 | Approved Stage 2 subject to checking the documents and acceptance criteria. Requested a local Stage 2 commit and authorised Design. Required explicit approval before Build. | [Design brief](sessions/006-original-prompt.txt) |
 | 2026-11-27 | Approved Stage 3 subject to verification of the architecture, database design, simulation specifications and security design. Requested a local Design commit and authorised Stage 4 Milestone 4.1. | [Build brief](sessions/008-original-prompt.txt) |
 | 2026-11-27 | Confirmed the continuation of the Build brief, including Compose and actual verification. Approved GPT-6.2 Sol at High as the recommendation, with actual settings pending if unverified. Required approval for Milestone 4.2 and limited 4.1 to local implementation and commits. | [Session 008](sessions/008-milestone-4-1-foundation.md#developer-decisions) |
+| 2026-11-27 | Approved Milestone 4.1 and authorised the 4.2 prerequisite work. | [Session 011](sessions/011-milestone-4-2-nexus-graph.md) |
 
 Pending inputs include the exact deadline and workshop materials, actual remaining hours and actual Codex settings.

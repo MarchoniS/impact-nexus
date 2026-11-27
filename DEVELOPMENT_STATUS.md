@@ -4,8 +4,8 @@
 
 | Item | Status |
 | --- | --- |
-| Lifecycle stage | Stage 4 — Build, Milestone 4.1 awaiting developer approval |
-| Authorised work | Review the foundation and the [competition alignment audit](docs/COMPETITION_ALIGNMENT_AUDIT.md). Milestone 4.2 requires explicit approval. |
+| Lifecycle stage | Stage 4 — Build, Milestone 4.2 awaiting developer approval |
+| Authorised work | Developer approved Milestone 4.1 and authorised Nexus Graph. Review the verified 4.2 work before authorising Milestone 4.3. |
 | Stage 3 approval | The developer approved the design package subject to completeness, verified at the [Design checkpoint](docs/03-design/STAGE_REVIEW.md). [Build brief](evidence/sessions/008-original-prompt.txt). Local commit `fe29225` records the approved design. |
 | Stage 1 approval | Developer approved the finalised findings and project direction in the [approval brief](evidence/sessions/005-original-prompt.txt). Local commit `ff0e95f` records the approved discovery. |
 | Discovery work | Nine [Stage 1 deliverables](docs/01-understand/README.md), including expanded alternatives research, assumptions and a [review checkpoint](docs/01-understand/STAGE_REVIEW.md). |
@@ -19,5 +19,6 @@
 | Local PHP | Portable PHP 8.4.28 is available on this workstation in the Git-ignored project runtime folder. Composer and the Laravel 13 server extensions were checked. See [session 007](evidence/sessions/007-local-php-runtime.md). |
 | Stage 2 approval | Developer approved the verified planning package in the [Design brief](evidence/sessions/006-original-prompt.txt). Local commit `53c687a` records the approved Plan. |
 | Competition audit | [Session 009](evidence/sessions/009-competition-alignment-audit.md) independently rechecked the native foundation. Public GitHub evidence and the runnable submission are open. No remote is configured. |
-| Nexus Engine preflight | [Session 010](evidence/sessions/010-nexus-engine-preflight.md) confirmed native readiness and passing foundation tests. Nexus Graph is absent from the current checkout, so 4.3 depends on the outstanding 4.2 work and approval. |
-| Next checkpoint | Developer decision on Milestone 4.1 and the release preflight. After approval, start the tenant-keyed Nexus Graph persistence slice. |
+| Nexus Engine preflight | [Session 010](evidence/sessions/010-nexus-engine-preflight.md) confirmed native readiness and recorded the graph gap at the previous audit baseline. |
+| Nexus Graph | [Milestone 4.2 implementation](docs/04-build/NEXUS_GRAPH_IMPLEMENTATION.md) is locally verified in commit `1ded1cd`. [Session 011](evidence/sessions/011-milestone-4-2-nexus-graph.md) records 42 Laravel tests, 282 assertions, frontend checks and browser verification. |
+| Next checkpoint | Developer review of Milestone 4.2 before Nexus Engine work. |
