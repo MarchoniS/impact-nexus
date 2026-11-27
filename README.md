@@ -8,7 +8,7 @@ The initial hypothesis is that tracing indirect impacts across operational recor
 
 The proposed MVP combines a generic organisational graph, manual scenarios, deterministic simulation against immutable snapshots, explainable results and recovery comparisons using synthetic data. The developer’s preferred stack includes Laravel, Inertia.js, React, TypeScript, Python FastAPI, PostgreSQL, NetworkX, Google OR-Tools, React Flow, Tailwind CSS, shadcn/ui, Docker and GitHub Actions, with optional OpenAI API integration. Design will validate that stack. The core workflow must run without an external AI API key.
 
-ImpactNexus is in **Stage 3 — Design** of the GeeksforGeeks Build with Codex One-Month Build Challenge. The developer approved the discovery findings and the verified planning package.
+ImpactNexus is in **Stage 4 — Build** of the GeeksforGeeks Build with Codex One-Month Build Challenge. The developer approved discovery, planning and the verified system design. Milestone 4.1 covers the application foundation.
 
 - [Development status](DEVELOPMENT_STATUS.md)
 - [Discovery findings](docs/01-understand/README.md)
@@ -22,3 +22,10 @@ ImpactNexus is in **Stage 3 — Design** of the GeeksforGeeks Build with Codex O
 - Delivery · [Product backlog](docs/02-plan/PRODUCT_BACKLOG.md), [roadmap](docs/02-plan/ROADMAP.md), [risk register](docs/02-plan/RISK_REGISTER.md) and [Codex usage plan](docs/02-plan/CODEX_USAGE_PLAN.md)
 - Verification · [Acceptance criteria](docs/02-plan/ACCEPTANCE_CRITERIA.md), [traceability matrix](docs/02-plan/REQUIREMENTS_TRACEABILITY.md), [test plan](docs/02-plan/TEST_PLAN.md) and [demo workflow](docs/02-plan/DEMO_WORKFLOW.md)
 - [Stage 2 review checkpoint](docs/02-plan/STAGE_REVIEW.md)
+
+## Stage 3 design documents
+
+- [Architecture and diagrams](docs/03-design/ARCHITECTURE.md), [schema](docs/03-design/DATABASE_SCHEMA.md) and [ERD](docs/03-design/ERD.md)
+- [Simulation algorithm](docs/03-design/SIMULATION_ALGORITHM.md), [synthetic fixture and expected outcomes](docs/03-design/DEMO_DATA_DESIGN.md) and [private API](docs/03-design/API_CONTRACTS.md)
+- [Wireframes](docs/03-design/UI_UX_DESIGN.md), [security and threat model](docs/03-design/THREAT_MODEL.md) and [test strategy](docs/03-design/TEST_STRATEGY.md)
+- [Implementation blueprint](docs/03-design/IMPLEMENTATION_BLUEPRINT.md) and [Stage 3 review with ADRs](docs/03-design/STAGE_REVIEW.md)

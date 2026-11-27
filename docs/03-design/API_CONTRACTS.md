@@ -1,0 +1,40 @@
+# Laravel–FastAPI contracts
+
+Expose one internal HTTP interface, versioned by path and envelope schema_version. Pin the engine build to the release and reject a mismatched expected version. Laravel constructs all engine-bound inputs after scoped permission checks and validates engine outputs before persistence. Conceptual Pydantic models are discriminated, strictly typed, extra fields forbidden. Explicit cross-field validators check hashes, topology, identifiers, units and bounds. No polymorphic deserialization or user-provided code.
+
+## Shared request types
+
+- `Context` is {schema_version: "1.0", request_id: UUID, expected_engine_version: string, budget_ms: int}. Laravel sets budget_ms to at most 3000 for required operations and at most 2500 for optional search. Engine applies monotonic timing. JSON is UTF-8 with duplicate keys rejected.
+- `SnapshotEnvelope` is {snapshot_id: UUID, content_hash: hex SHA-256, content: SnapshotContent}. SnapshotContent is {schema_version, graph_revision, org_id, engine_compatibility, horizon_days, currency, rule, entity_types, relationship_types, entities, groups, relationships}. The engine receives horizon_days = 7 for the demo and declared unit codes. Compare all references and the content hash against the exact canonical decoded snapshot.
+- `SimRequest` extends Context with {run_id, snapshot: SnapshotEnvelope, scenario: Scenario, input_hash}. Compute input_hash from expected engine build plus snapshot content hash and canonical scenario. Browser and audit IDs are excluded from the hash. For recovery/search add the validated candidate/options and bounds to the operation-specific input fingerprint.
+
+| Snapshot component | Strict shape |
+| --- | --- |
+| Header | schema_version = 1.0, graph_revision: integer ≥ 0, org_id: UUID, engine_compatibility: version string ≤ 64 characters, horizon_days: 7 for the core edition, currency: ISO-format upper-case three-letter code. |
+| Rule | {code, version, content_hash, semantics, recovery_catalog}. Version is a short supported string. Semantics includes supported operators and unit codes, runtime allowlists and stable limits, with no executable expressions. Catalogue entries specify action ID, action enum, provider, optional target, allowed quantity range and currency cost {fixed_minor, per_period_minor}; validated against the graph. Hash the canonical rule object excluding its own content_hash. |
+| Entity and relationship types | Typed {id: UUID, code: slug, attribute_schema: object}, with kind enum for relationship types. Descriptor rules are defined in the entity model. |
+| Entity | {id, type_id, state: running or unavailable, criticality: integer 1–5, capacity: quantity or null, demand: quantity or null, unit: code or null, attributes: object}. Quantity is integer 0–10,000. IDs are UUIDs. |
+| Group | {id: UUID, dependent_id: UUID, semantics: ALL/ANY/THRESHOLD, requirements: object}. A threshold group can define a non-empty bounded list of required qualification codes; all listed codes must be present on a supplier. |
+| Relationship | {id, type_id, provider_id, dependent_id, group_id: UUID or null, pair_limit: quantity or null, attributes: object}. All non-null IDs are UUIDs. Graph policy determines valid group and limit combinations. |
+
+Numeric totals and money stay in JSON-safe integer range, with stricter per-field limits enforced in DTOs. Bounds also apply to nested type definitions and catalogue arrays. Internal requests distinguish operation-specific canonical input_hash from Laravel's stored idempotency submission hash.
+
+| Endpoint | Request and success response | Validation, limits and idempotency |
+| --- | --- | --- |
+| GET /health | No body. 200 {status: ready, engine_version, schema_versions}. 503 if not ready. | Authenticated private readiness. Container probe reads the secret via its mounted environment. Supervisor liveness can check its local process. |
+| POST /v1/validate-graph | Context + snapshot. 200 {valid: true, content_hash, warnings}. | Verify shapes, hashes, groups, graph restrictions, units and node/edge bounds. Pure operation. |
+| POST /v1/simulate | SimRequest. 200 success envelope. | Core allows set_unavailable and validates snapshot at baseline and outcome. Retry of exact compute input is equivalent. |
+| POST /v1/recovery/evaluate | SimRequest + {candidate_id: UUID, actions: RecoveryAction[], budget_minor?: int}. 200 RecoveryEvaluation. | Maximum four catalogued actions. Fingerprint includes budgets and ordered canonical actions. Engine recomputes baseline, shortage and candidate. Domain infeasibility is a successful evaluation with typed reasons. |
+| POST /v1/optimize · Should | SimRequest + {search_id: UUID, minimum_coverage_bps: int [0,10000], target_unit: string, budget_minor: int, allowed_action_ids: UUID[]}. 200 SearchResult. | Verify target unit has nonzero demand, budgets and allowed catalog. Canonical search and work limits. A capped search cannot prove infeasibility or optimality. |
+
+All endpoints use a dedicated rotatable service bearer secret, constant-time verification, private networking and protected transport. Only Laravel has the engine credential in application scope. Reject absent/invalid secrets with 401. A disabled optional endpoint returns 404. Other codes: 400 malformed JSON, 413 request byte cap, 415 unsupported content type, 422 invalid input/rules/references/cycle/feedback, 409 mismatched engine version, 429 per-process compute slot busy, 500 engine failure, 503 unavailable, 504 deadline, and 422 non-convergence if supported in a future version. Return the typed error envelope. No internal route is registered on the web ingress.
+
+## Operational limits and execution mode
+
+Initial ceilings are 1 MiB request, 4 MiB response, 500 nodes, 2,000 relationships/groups each, 20 events, 25 target IDs per event and one in-flight compute operation per engine process. Apply byte limits before parsing and deadline checks throughout the solver. Laravel rejects a response that crosses the output cap, has mismatched scope, IDs, hashes, versions or contract shape, or contains broken impact/ledger references. Use a 250 ms connect timeout for the local engine, 3.5 s total outbound timeout, and a 5 s app/proxy request budget. Recovery requests use the same cap. Under load, report retryable backpressure. Record latency distributions before adjusting ceilings.
+
+Start synchronously to ship and measure the small fixture with the provisional 2 s warm p95 target. Persist pending before calling; acquire a running lease; close on result or typed failure. For an expired lease, an explicit retry can acquire a new attempt, and only the current lease may finalize. Use an 8 s sync lease for a 5 s app budget. Duplicate keys are matched against the original canonical **submission** (stable actor, scenario revision and effects) before capturing a newer graph; conflicting reuse gives 409. An identical submission opens the original run or candidate. Use a separate confirmed submit with a fresh key for a new graph revision, and keep result uniqueness on run_id.
+
+If measured latency, contention or HTTP limits justify asynchronous execution, keep FastAPI synchronous and move Laravel dispatch to a database queue. Create a ready run transactionally, enqueue after commit and reconcile orphaned pending records with bounded retries or explicit retry. Job payload is an ID pair. Authorise at submit and recheck stored actor before execution. Keep worker timeout below queue retry-after, fence writes with a new lease token, and allow no more than two automatic transport attempts. Redis is a measured scaling option only.
+
+Laravel interfaces: RunCoordinator (scope, idempotency, capture, lifecycle), SnapshotStore (validate/capture), EngineClient (typed request, deadline, response verification), RunRepository (scoped lease/finalize), RecoveryCoordinator (pin original run and validate catalog). Browser uses same-origin session routes and receives a scoped status/result view or validation errors. Same-run comparison uses persisted provenance. See [result fields](RESULT_SCHEMA.md).

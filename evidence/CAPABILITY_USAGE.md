@@ -15,3 +15,6 @@
 | [005](sessions/005-stage-2-reconciliation.md) | Repository and terminal inspection | Verified the discovery deliverables, exact approval brief, documentation links, scope and planning consistency. |
 | [005](sessions/005-stage-2-reconciliation.md) | Local Git staging and commit | Reviewed the proposed Stage 1 set and recorded the approved discovery in `ff0e95f`. |
 | [005](sessions/005-stage-2-reconciliation.md) | Multi-file editing | Recorded approval, reconciled the existing Plan package and prepared the Design checkpoint. |
+| [006](sessions/006-stage-3-system-design.md) | Git and repository inspection | Verified the Plan deliverables and created the separate approved Plan commit. |
+| [006](sessions/006-stage-3-system-design.md) | Web source review, structured input and document editing | Checked package compatibility from official sources, invited schedule updates, drafted design, diagrams and ADRs, and updated traceability. |
+| [006](sessions/006-stage-3-system-design.md) | Local documentation and fixture checks | Checked design file coverage, requirement links, contract syntax and school fixture computations. |

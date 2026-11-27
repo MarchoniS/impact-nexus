@@ -7,5 +7,6 @@
 | [003](sessions/003-stage-2-plan.md) | Codex desktop | Pending developer confirmation | Pending developer confirmation | General-purpose coding model at medium effort for research synthesis, planning and traceability. The developer provided a rationale but the displayed setting values were placeholders. |
 | [004](sessions/004-stage-1-finalisation.md) | Codex desktop | Pending developer confirmation | Pending developer confirmation | Developer intended Medium for consolidating discovery, validating documents and preparing the approval checkpoint. The displayed settings are unverified. |
 | [005](sessions/005-stage-2-reconciliation.md) | Codex desktop | Pending developer confirmation | Pending developer confirmation | A general-purpose coding model at Medium effort fits requirements and traceability review. This is a recommendation. |
+| [006](sessions/006-stage-3-system-design.md) | Codex desktop | Pending developer confirmation | Pending developer confirmation | High reasoning effort on an architecture-capable model is recommended for cross-service contracts and deterministic allocation. |
 
 Record the displayed model and effort once confirmed. Recommend lower effort for routine editing, medium for standard implementation and high for architecture, simulation, difficult debugging or security review. Record the rationale for extra-high effort when used.

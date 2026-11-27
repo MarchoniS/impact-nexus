@@ -1,0 +1,370 @@
+# ImpactNexus — Stage 4: Build
+## Milestone 4.1 — Application Foundation
+
+## 1. Role
+
+Act as a senior full-stack Laravel developer, React and TypeScript engineer, Python FastAPI developer, database engineer, DevOps engineer and application security engineer.
+
+We are beginning the actual implementation of ImpactNexus for the GeeksforGeeks Build with Codex One-Month Build Challenge.
+
+Project: ImpactNexus
+
+Tagline: See the impact. Shape the outcome.
+
+I approve the Stage 3 design deliverables, subject to verification that the approved architecture, database design, simulation specifications and security design are complete.
+
+Record this approval in the human decision log and DEVELOPMENT_STATUS.md.
+
+Create a meaningful local Git commit for the approved Stage 3 design changes, after reviewing the diff.
+
+If unresolved architectural blockers exist, report them before implementing affected components.
+
+## 2. Read project instructions
+
+Before modifying application files, inspect and read:
+
+- AGENTS.md
+- README.md
+- DEVELOPMENT_STATUS.md
+- docs/01-understand/
+- docs/02-plan/
+- docs/03-design/
+- docs/adr/
+- Requirements traceability matrix
+- Approved acceptance criteria
+- Evidence records
+- Git history
+
+Follow the approved design documents.
+
+Do not silently introduce architectural changes.
+
+Preserve existing documentation, evidence and Git history.
+
+## 3. Inspect the development environment
+
+Check the actual operating system and available development tools.
+
+Verify:
+
+- PHP version
+- Required PHP extensions
+- Composer version
+- Node.js version
+- npm version
+- Python version
+- pip availability
+- Git version
+- Docker availability
+- Docker Compose availability
+- PostgreSQL availability
+
+Determine which tools are missing or incompatible.
+
+Verify framework requirements using official documentation where network access is available.
+
+Do not assume that dependencies are installed.
+
+Do not modify global operating system settings or install system-wide dependencies without approval.
+
+Create an environment verification report.
+
+If a dependency is missing, document the appropriate installation command and continue with independent tasks where possible.
+
+## 4. Initialise Laravel with React
+
+Initialise the application using the official Laravel React starter kit, selecting a maintained and compatible version.
+
+Required technologies:
+
+- Laravel
+- PHP
+- Inertia.js
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- shadcn/ui where supported
+
+Use the approved integrated Laravel architecture.
+
+Do not create a separate frontend SPA.
+
+Important:
+
+The existing repository already contains documentation, AGENTS.md and competition evidence.
+
+If the Laravel installer requires an empty directory, create the application in a temporary directory and carefully merge the generated application files into the existing repository.
+
+Review conflicts individually.
+
+Never overwrite or delete existing approved project documents.
+
+Preserve the existing .git directory.
+
+Do not initialise a nested Git repository.
+
+## 5. Application configuration
+
+Configure:
+
+- Application name: ImpactNexus
+- Application environment
+- Application URL
+- Locale settings
+- Timezone handling
+- PostgreSQL connection
+- Session storage
+- Cache configuration
+- Database queue configuration
+- Logging
+- Mail configuration placeholders
+
+Use environment variables for environment-specific values.
+
+Store application timestamps consistently and handle user-facing timezone conversion explicitly.
+
+Create and maintain a complete .env.example.
+
+Never commit the actual .env file.
+
+Generate an application key for the local environment using the appropriate Laravel command.
+
+Do not expose application keys or credentials in evidence records.
+
+## 6. PostgreSQL configuration
+
+Use PostgreSQL as the application database.
+
+Database name: impact_nexus
+
+Configure:
+
+- Database host
+- Database port
+- Database name
+- Database username
+- Database password
+- Migration environment
+- Test database environment
+
+Use secure configurable credentials.
+
+Do not hardcode production credentials.
+
+Ensure automated tests cannot accidentally modify production databases.
+
+Implement only the foundation database migrations required for this milestone.
+
+Do not implement the entire organisational graph schema yet.
+
+## 7. Authentication
+
+Use the official Laravel starter kit authentication mechanisms where appropriate.
+
+Implement or verify:
+
+- Registration
+- Login
+- Logout
+- Password hashing
+- Password reset
+- Session management
+- CSRF protection
+- Authentication middleware
+- Protected routes
+- User profile management
+
+Enable email verification only if required by approved MVP requirements.
+
+Avoid unnecessary custom authentication implementations.
+
+Do not introduce JWT authentication unless justified by an approved requirement.
+
+Use Laravel session-based authentication for the integrated Inertia.js application.
+
+## 8. Organisation management
+
+Implement the foundation of multi-tenant organisation management.
+
+Create the approved organisation and membership models.
+
+Expected tables may include:
+
+- organizations
+- organization_users
+
+Follow the actual approved database design.
+
+Implement:
+
+- Create organisation
+- List organisations belonging to the authenticated user
+- Select active organisation
+- Switch between organisations
+- View organisation settings
+- Update authorised organisation settings
+
+Implement the minimum approved user roles.
+
+Suggested roles:
+
+- Owner
+- Administrator
+- Analyst
+- Viewer
+
+Enforce permissions through Laravel policies and middleware.
+
+Use database constraints to prevent invalid or duplicate memberships.
+
+Do not trust client-provided organisation identifiers.
+
+Every organisation-scoped request must verify membership and appropriate authorisation.
+
+Implement tests proving that users cannot access another organisation's private information.
+
+Avoid implementing advanced invitation workflows or enterprise permissions unless required by the approved MVP.
+
+## 9. Application layout and branding
+
+Create a professional ImpactNexus application shell.
+
+Brand:
+
+- Primary colour: Teal #0D9488
+- Secondary colour: Indigo #6366F1
+- Dark background: Slate #0F172A
+- Success: Emerald
+- Warning: Amber
+- Danger: Rose
+
+Create an original simple SVG logo representing interconnected nodes and cascading consequences.
+
+Implement:
+
+- Responsive application layout
+- Collapsible sidebar
+- Top navigation
+- Organisation switcher
+- User profile menu
+- Light and dark themes
+- Breadcrumbs
+- Consistent typography
+- Loading states
+- Empty states
+- Form validation messages
+- Accessible navigation
+- Keyboard navigation
+- Responsive behaviour
+
+Create reusable components rather than duplicating layouts.
+
+Initial working navigation:
+
+- Overview
+- Organisations
+- Settings
+
+Future module navigation may be displayed only when clearly identified as unavailable or coming later.
+
+Do not create misleading functional-looking buttons for unimplemented modules.
+
+Do not hardcode operational statistics.
+
+The initial dashboard may display real organisation membership information and appropriate onboarding guidance.
+
+## 10. Python FastAPI service foundation
+
+Create an independent simulation service under:
+
+simulation-engine/
+
+Suggested structure:
+
+```text id="sa4a2b"
+simulation-engine/
+├── app/
+│   ├── api/
+│   ├── core/
+│   ├── engine/
+│   ├── schemas/
+│   ├── services/
+│   └── main.py
+├── tests/
+├── pyproject.toml
+├── Dockerfile
+├── .env.example
+└── README.md
+```
+
+Initialise:
+
+- FastAPI
+- Pydantic
+- NetworkX
+- Pytest
+- Appropriate ASGI server
+
+Install Google OR-Tools only if required by the current approved implementation plan and compatible with the selected environment.
+
+Pin dependencies or maintain an appropriate dependency lockfile.
+
+Implement:
+
+- FastAPI application configuration
+- Environment-based settings
+- Structured error responses
+- Application logging
+- Internal authentication foundation
+- Request validation
+- Health endpoint
+- Engine version information
+- Basic automated tests
+
+Required initial endpoint:
+
+GET /health
+
+Return a structured response containing service health and engine version information.
+
+Do not return confidential configuration.
+
+Do not implement fake simulation results.
+
+The actual simulation algorithms will be implemented in Milestone 4.3.
+
+Do not provide a placeholder simulation endpoint that falsely reports successful calculations.
+
+## 11. Laravel–FastAPI communication
+
+Create a dedicated Laravel service responsible for communication with Nexus Engine.
+
+Suggested location:
+
+app/Services/Simulation/
+
+Implement:
+
+- Configurable Python service base URL
+- Internal authentication configuration
+- HTTP request timeout
+- Connection timeout
+- Response validation
+- Error handling
+- Safe logging
+- Health-check communication
+
+Use Laravel's HTTP client.
+
+Do not expose internal service credentials to React or browser clients.
+
+Implement a health-check feature that allows authorised application administrators to determine whether the Python service is reachable.
+
+Do not report a service as healthy when the actual health request has failed.
+
+Mock HTTP responses in automated Laravel tests where appropriate.
+
+Also perform a real integration health check when the Python service is available.
+
+Clearly

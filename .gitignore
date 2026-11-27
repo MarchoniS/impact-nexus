@@ -8,6 +8,7 @@
 /.aws/
 
 # PHP and Laravel
+/.local/
 /vendor/
 /.phpunit.cache/
 /.phpunit.result.cache

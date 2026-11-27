@@ -8,6 +8,8 @@ This pack records work performed during the ImpactNexus competition project. Dat
 - [003 — Stage 2 plan](sessions/003-stage-2-plan.md)
 - [004 — Stage 1 finalisation](sessions/004-stage-1-finalisation.md)
 - [005 — Stage 1 approval and Stage 2 reconciliation](sessions/005-stage-2-reconciliation.md)
+- [006 — Stage 2 approval and Stage 3 system design](sessions/006-stage-3-system-design.md)
+- [007 — Local PHP runtime setup](sessions/007-local-php-runtime.md)
 - [Model usage](MODEL_USAGE.md)
 - [Capability usage](CAPABILITY_USAGE.md)
 - [Human decisions](HUMAN_DECISIONS.md)
