@@ -26,7 +26,8 @@ def ratio(numerator: int, denominator: int) -> Ratio | None:
     return Ratio(numerator=numerator, denominator=denominator) if denominator else None
 
 
-def evaluate(graph: Graph, unavailable: set[str], budget: Budget) -> EvaluationRun:
+def evaluate(graph: Graph, unavailable: set[str], budget: Budget,
+             reservations: dict[tuple[str, str], int] | None = None) -> EvaluationRun:
     states: dict[str, State] = {}
     evaluations: dict[str, Evaluation] = {}
 
@@ -67,7 +68,7 @@ def evaluate(graph: Graph, unavailable: set[str], budget: Budget) -> EvaluationR
             for edge in graph.edges_by_group[group.id]
         ]
         ledger = allocate(unit, supplies, {node: d if eligible_consumers.get(node) else 0 for node, d in demands.items()},
-                          edges, budget)
+                          edges, budget, reservations)
         allocations.extend(ledger)
         used: dict[str, int] = defaultdict(int)
         for row in ledger:
@@ -229,9 +230,7 @@ def validate_graph(request: GraphRequest, budget: Budget) -> GraphResult:
     return GraphResult(content_hash=request.snapshot.content_hash, warnings=[])
 
 
-def simulate(request: SimRequest, budget: Budget) -> SimResult:
-    start = monotonic()
-    graph = validated_graph(request, budget)
+def validated_targets(request: SimRequest, graph: Graph) -> list[str]:
     scenario = canonical_scenario(request.scenario)
     targets = [event["entity_ids"][0] for event in scenario["events"]]
     if len(set(targets)) != len(targets):
@@ -239,12 +238,16 @@ def simulate(request: SimRequest, budget: Budget) -> SimResult:
     for target in targets:
         if target not in graph.entities or graph.entities[target].state != "running":
             reject("scenario", "unavailable_or_unknown_target", [target])
-    if digest({"engine_version": ENGINE_VERSION, "snapshot_hash": request.snapshot.content_hash,
-               "scenario": scenario}) != request.input_hash:
-        reject("input_hash", "submission_hash_mismatch")
+    return targets
 
-    original = evaluate(graph, set(), budget)
-    modified = evaluate(graph, set(targets), budget)
+
+def simulation_basis(request: SimRequest) -> dict[str, Any]:
+    return {"engine_version": ENGINE_VERSION, "snapshot_hash": request.snapshot.content_hash,
+            "scenario": canonical_scenario(request.scenario)}
+
+
+def make_result(request: SimRequest, graph: Graph, original: EvaluationRun, modified: EvaluationRun,
+                targets: list[str], start: float, budget: Budget) -> SimResult:
     direct, indirect = explain(graph, original, modified, targets, budget)
     material: dict[str, Any] = {
         "schema_version": "1.0", "engine_version": ENGINE_VERSION, "status": "completed",
@@ -260,3 +263,13 @@ def simulate(request: SimRequest, budget: Budget) -> SimResult:
     hashed = result.model_dump(mode="json", exclude={"result_hash", "run_id", "snapshot_id", "recovery_alternatives", "execution"})
     budget.check()
     return result.model_copy(update={"result_hash": digest(hashed)})
+
+
+def simulate(request: SimRequest, budget: Budget) -> SimResult:
+    start = monotonic()
+    graph = validated_graph(request, budget)
+    targets = validated_targets(request, graph)
+    if digest(simulation_basis(request)) != request.input_hash:
+        reject("input_hash", "submission_hash_mismatch")
+    return make_result(request, graph, evaluate(graph, set(), budget), evaluate(graph, set(targets), budget),
+                       targets, start, budget)

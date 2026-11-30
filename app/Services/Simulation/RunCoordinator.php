@@ -107,7 +107,7 @@ class RunCoordinator
                 'snapshot' => ['snapshot_id' => $snapshot->id, 'content_hash' => $snapshot->hash, 'content' => $content],
                 'scenario' => $scenario,
                 'input_hash' => CanonicalJson::hash([
-                    'engine_version' => $run->engine_version, 'snapshot_hash' => $snapshot->hash, 'scenario' => $this->normalized($scenario),
+                    'engine_version' => $run->engine_version, 'snapshot_hash' => $snapshot->hash, 'scenario' => self::normalized($scenario),
                 ]),
             ];
             $result = $this->engine->simulate($payload, $this->contract);
@@ -149,7 +149,7 @@ class RunCoordinator
      * @param  array<string, mixed>  $scenario
      * @return array<string, mixed>
      */
-    private function normalized(array $scenario): array
+    public static function normalized(array $scenario): array
     {
         $targets = self::canonicalTargets($scenario);
         $scenario['events'] = array_map(

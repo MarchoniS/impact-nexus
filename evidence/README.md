@@ -20,6 +20,7 @@ This pack records work performed during the ImpactNexus competition project. Dat
 - [014 — Milestone 4.4 Impact Studio](sessions/014-milestone-4-4-impact-studio.md)
 - [015 — Milestone 4.4 final acceptance audit](sessions/015-milestone-4-4-acceptance-audit.md)
 - [016 — Milestone 4.4 responsive prerequisite and 4.5 scope](sessions/016-impact-studio-responsive-prerequisite.md)
+- [017 — Milestone 4.5 decision comparison and explainable impact intelligence](sessions/017-milestone-4-5-decision-comparison.md)
 - [Model usage](MODEL_USAGE.md)
 - [Capability usage](CAPABILITY_USAGE.md)
 - [Human decisions](HUMAN_DECISIONS.md)

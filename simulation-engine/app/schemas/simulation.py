@@ -1,6 +1,6 @@
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
 Id = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$")]
 Digest = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
@@ -10,6 +10,9 @@ Quantity = Annotated[int, Field(ge=0, le=10_000)]
 NonNegative = Annotated[int, Field(ge=0, le=5_000_000)]
 State = Literal["running", "degraded", "unavailable"]
 Kind = Literal["operational", "allocation", "administrative", "containment", "financial"]
+PositiveQuantity = Annotated[int, Field(ge=1, le=10_000)]
+Money = Annotated[int, Field(ge=0, le=9_007_199_254_740_991)]
+Currency = Annotated[str, StringConstraints(pattern=r"^[A-Z]{3}$")]
 
 
 class StrictModel(BaseModel):
@@ -69,12 +72,52 @@ class Semantics(StrictModel):
     events: tuple[Literal["set_unavailable"]]
 
 
+class ReserveAllocation(StrictModel):
+    action_id: Id
+    action: Literal["reserve_allocation"]
+    provider_id: Id
+    dependent_id: Id
+    quantity: PositiveQuantity
+
+
+class ActivateStandby(StrictModel):
+    action_id: Id
+    action: Literal["activate_standby"]
+    provider_id: Id
+    quantity: PositiveQuantity
+
+
+RecoveryAction = Annotated[ReserveAllocation | ActivateStandby, Field(discriminator="action")]
+
+
+class RecoveryPrice(StrictModel):
+    currency: Currency
+    fixed_minor: Annotated[int, Field(ge=0, le=1_000_000_000)]
+    per_period_minor: Annotated[int, Field(ge=0, le=1_000_000_000)]
+
+
+class RecoveryOffer(StrictModel):
+    action_id: Id
+    action: Literal["reserve_allocation", "activate_standby"]
+    provider_id: Id
+    dependent_id: Id | None
+    min_quantity: PositiveQuantity
+    max_quantity: PositiveQuantity
+    cost: RecoveryPrice
+
+    @model_validator(mode="after")
+    def validate_bounds(self) -> "RecoveryOffer":
+        if self.min_quantity > self.max_quantity or ((self.dependent_id is None) != (self.action == "activate_standby")):
+            raise ValueError("invalid recovery offer")
+        return self
+
+
 class Rule(StrictModel):
     code: Literal["education"]
-    version: Literal["1.0"]
+    version: Literal["1.0", "1.1"]
     content_hash: Digest
     semantics: Semantics
-    recovery_catalog: list[object] = Field(max_length=0)
+    recovery_catalog: list[RecoveryOffer] = Field(max_length=40)
 
 
 class SnapshotContent(StrictModel):
@@ -83,7 +126,7 @@ class SnapshotContent(StrictModel):
     org_id: Id
     engine_compatibility: Version
     horizon_days: Literal[7]
-    currency: Annotated[str, StringConstraints(pattern=r"^[A-Z]{3}$")]
+    currency: Currency
     rule: Rule
     entity_types: list[EntityType] = Field(max_length=500)
     relationship_types: list[RelationshipType] = Field(max_length=500)
@@ -121,6 +164,12 @@ class SimRequest(GraphRequest):
     run_id: Id
     scenario: Scenario
     input_hash: Digest
+
+
+class RecoveryRequest(SimRequest):
+    candidate_id: Id
+    actions: list[RecoveryAction] = Field(min_length=1, max_length=4)
+    budget_minor: Money | None = None
 
 
 class Ratio(StrictModel):
@@ -169,7 +218,7 @@ class Allocation(StrictModel):
     group_id: Id
     unit: Code
     quantity: Annotated[int, Field(gt=0, le=10_000)]
-    reserved: Literal[0]
+    reserved: Quantity
 
 
 class Constraint(StrictModel):
@@ -251,3 +300,20 @@ class SimResult(StrictModel):
     warnings: list[Notice] = Field(max_length=40)
     recovery_alternatives: list[object] = Field(max_length=0)
     execution: Execution
+
+
+class RecoveryViolation(StrictModel):
+    code: Literal["invalid_offer", "duplicate_action", "invalid_standby", "standby_blocked", "ineligible_pair",
+                  "pair_limit", "provider_capacity", "consumer_demand", "budget_exceeded"]
+    entity_ids: list[Id] = Field(max_length=2)
+
+
+class RecoveryEvaluation(StrictModel):
+    candidate_id: Id
+    feasibility: Literal["feasible", "infeasible"]
+    cost_minor: Money | None
+    currency: Currency
+    input_hash: Digest
+    warnings: list[Notice] = Field(max_length=40)
+    violations: list[RecoveryViolation] = Field(max_length=4)
+    evaluation: SimResult | None

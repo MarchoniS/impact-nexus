@@ -2,6 +2,7 @@
 
 namespace App\Services\Simulation;
 
+use App\Services\Graph\EducationGraph;
 use App\Services\Graph\GraphRules;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -16,29 +17,41 @@ class SnapshotStore
     public function capture(string $orgId, int $revision, string $version): string
     {
         $this->rules->verify($orgId);
+        $query = fn (string $table) => DB::table($table)->where('org_id', $orgId)->orderBy('id');
+        $entities = $query('entities')->get(['id', 'entity_type_id as type_id', 'state', 'criticality', 'capacity', 'demand', 'unit', 'attributes', 'label']);
+        $labels = $entities->pluck('label', 'id')->all();
+        $birch = EducationGraph::fixtureId($orgId, 2);
+        $spruce = EducationGraph::fixtureId($orgId, 4);
+        $science = EducationGraph::fixtureId($orgId, 11);
+        $catalog = isset($labels[$birch], $labels[$spruce], $labels[$science]) ? [
+            ['action_id' => EducationGraph::fixtureId($orgId, 801), 'action' => 'reserve_allocation',
+                'provider_id' => $birch, 'dependent_id' => $science, 'min_quantity' => 1, 'max_quantity' => 1,
+                'cost' => ['currency' => 'INR', 'fixed_minor' => 2000, 'per_period_minor' => 0]],
+            ['action_id' => EducationGraph::fixtureId($orgId, 802), 'action' => 'activate_standby',
+                'provider_id' => $spruce, 'dependent_id' => null, 'min_quantity' => 1, 'max_quantity' => 3,
+                'cost' => ['currency' => 'INR', 'fixed_minor' => 0, 'per_period_minor' => 5000]],
+        ] : [];
+        $ruleVersion = $catalog === [] ? '1.0' : '1.1';
         $rule = [
             'code' => 'education',
-            'version' => '1.0',
+            'version' => $ruleVersion,
             'semantics' => ['operators' => ['ALL', 'ANY', 'THRESHOLD'], 'units' => ['periods-per-week'], 'events' => ['set_unavailable']],
-            'recovery_catalog' => [],
+            'recovery_catalog' => $catalog,
         ];
         $ruleHash = CanonicalJson::hash($rule);
-        $ruleRow = DB::table('rule_versions')->where('org_id', $orgId)->where('code', 'education')->where('version', '1.0')
+        $ruleRow = DB::table('rule_versions')->where('org_id', $orgId)->where('code', 'education')->where('version', $ruleVersion)
             ->select('id')->selectRaw("encode(content_hash, 'hex') as hash")->first();
         $ruleId = $ruleRow?->id;
         if ($ruleRow === null) {
             $ruleId = (string) Str::uuid();
             DB::table('rule_versions')->insert([
-                'id' => $ruleId, 'org_id' => $orgId, 'code' => 'education', 'version' => '1.0',
+                'id' => $ruleId, 'org_id' => $orgId, 'code' => 'education', 'version' => $ruleVersion,
                 'payload' => CanonicalJson::encode($rule), 'content_hash' => $this->bytea($ruleHash),
             ]);
         } elseif (! hash_equals($ruleRow->hash, $ruleHash)) {
             throw ValidationException::withMessages(['targets' => 'The stored graph rule version is incompatible.']);
         }
 
-        $query = fn (string $table) => DB::table($table)->where('org_id', $orgId)->orderBy('id');
-        $entities = $query('entities')->get(['id', 'entity_type_id as type_id', 'state', 'criticality', 'capacity', 'demand', 'unit', 'attributes', 'label']);
-        $labels = $entities->pluck('label', 'id')->all();
         $content = [
             'schema_version' => '1.0', 'graph_revision' => $revision, 'org_id' => $orgId,
             'engine_compatibility' => $version, 'horizon_days' => 7, 'currency' => 'INR',

@@ -36,10 +36,11 @@ class HandleInertiaRequests extends Middleware
         }
 
         $organizations = $user->organizations()->orderBy('name')->orderBy('organizations.id');
+        $scoped = $request->attributes->get('organization');
         $id = $request->session()->get('active_organization_id');
-        $active = is_string($id) && Str::isUuid($id)
-            ? (clone $organizations)->whereKey($id)->first()
-            : null;
+        $active = $scoped instanceof Organization ? $scoped : (
+            is_string($id) && Str::isUuid($id) ? (clone $organizations)->whereKey($id)->first() : null
+        );
 
         if ($active === null && $id !== null) {
             $request->session()->forget('active_organization_id');

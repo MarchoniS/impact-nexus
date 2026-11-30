@@ -239,6 +239,41 @@ class NexusSimulationTest extends TestCase
         Http::assertSentCount(10);
     }
 
+    public function test_decision_comparison_filters_incompatible_and_foreign_runs_and_retains_frozen_sources(): void
+    {
+        [$other, $foreign] = $this->workspace('south-school');
+        $this->fakeCompletedEngine();
+        $this->post(route('organizations.simulations.store', $other), $this->submission($foreign))->assertRedirect();
+        $foreignRun = DB::table('simulation_runs')->where('org_id', $other->id)->value('id');
+
+        [$org, $server] = $this->workspace('north-school');
+        $runRoute = route('organizations.simulations.store', $org);
+        $this->get(route('organizations.decisions', $org))->assertInertia(fn (Assert $page) => $page
+            ->component('organizations/decision-comparison')->has('options', 0)->has('runs', 0));
+        $this->post($runRoute, $this->submission($server))->assertRedirect();
+        $first = DB::table('simulation_runs')->where('org_id', $org->id)->firstOrFail();
+        $this->post($runRoute, [...$this->submission($server), 'name' => 'Alternative', 'snapshot_id' => $first->snapshot_id])->assertRedirect();
+        $second = DB::table('simulation_runs')->where('org_id', $org->id)->where('id', '<>', $first->id)->firstOrFail();
+        $this->post(route('organizations.graph.entity', $org), ['id' => $server, ...$this->entityData($org, 'Renamed server')])->assertSessionHasNoErrors();
+        $this->post($runRoute, [...$this->submission($server), 'name' => 'New revision'])->assertRedirect();
+        $latest = DB::table('simulation_runs')->where('org_id', $org->id)->whereNotIn('id', [$first->id, $second->id])->firstOrFail();
+        $url = route('organizations.decisions', ['organization' => $org, 'runs' => [$first->id, $second->id, $latest->id]]);
+        $this->get($url)->assertInertia(fn (Assert $page) => $page->has('runs', 3)->has('options', 3)
+            ->where('runs.1.compatible', true)->where('runs.2.compatible', false)->where('runs.2.result', null)
+            ->where('graph.entities.0.label', 'Primary server')->where('basis.rule', '1.0')->etc());
+        $this->get(route('organizations.decisions', ['organization' => $org, 'runs' => [$foreignRun]]))->assertNotFound();
+        $this->post(route('organizations.decisions.evaluate', ['organization' => $org, 'run' => $foreignRun]), [
+            'label' => 'Foreign candidate', 'idempotency_key' => (string) Str::uuid(),
+            'actions' => [['action_id' => (string) Str::uuid(), 'quantity' => 1]],
+        ])->assertNotFound();
+        $this->post(route('organizations.decisions.evaluate', ['organization' => $org, 'run' => $first->id]), [
+            'label' => 'Missing catalogue entry', 'idempotency_key' => (string) Str::uuid(),
+            'actions' => [['action_id' => (string) Str::uuid(), 'quantity' => 1]],
+        ])->assertSessionHasErrors('actions');
+        $this->assertDatabaseCount('recovery_plans', 0);
+        Http::assertSentCount(4);
+    }
+
     private function workspace(string $slug): array
     {
         $this->actingAs(User::factory()->create());

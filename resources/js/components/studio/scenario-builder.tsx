@@ -35,28 +35,38 @@ export default function ScenarioBuilder({
     source,
     snapshots,
     selected,
+    duplicate,
     inspect,
     onSubmitting,
-}: Pick<StudioProps, 'organization' | 'source' | 'snapshots' | 'selected'> & {
+}: Pick<
+    StudioProps,
+    'organization' | 'source' | 'snapshots' | 'selected' | 'duplicate'
+> & {
     inspect: (id: string) => void;
     onSubmitting: (busy: boolean) => void;
 }) {
     const form = useForm({
-        name: selected?.scenario ?? '',
+        name: selected
+            ? duplicate && selected.scenario.length <= 110
+                ? 'Copy of ' + selected.scenario
+                : selected.scenario
+            : '',
         description: selected?.description ?? '',
         events: [] as { action: 'set_unavailable'; entity_id: string }[],
         snapshot_id: source.id,
         idempotency_key: '',
     });
     const captureForm = useForm({});
-    const [events, setEvents] = useState<EventRow[]>([]);
+    const [events, setEvents] = useState<EventRow[]>(() =>
+        duplicate && selected ? selected.targets.map(row) : [],
+    );
     const [search, setSearch] = useState('');
     const [type, setType] = useState('');
     const [requestError, setRequestError] = useState('');
     const [captureError, setCaptureError] = useState('');
     const submitKey = useRef('');
     const submitted = useRef(false);
-    const [drafting, setDrafting] = useState(!selected);
+    const [drafting, setDrafting] = useState(!selected || duplicate);
     const typeIndex = new Map(
         source.entity_types.map((item) => [item.id, item]),
     );

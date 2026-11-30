@@ -1,5 +1,6 @@
 import json
 from asyncio import timeout
+from collections.abc import Callable
 from threading import BoundedSemaphore
 from time import monotonic
 from uuid import UUID, uuid4
@@ -11,9 +12,10 @@ from starlette.concurrency import run_in_threadpool
 
 from app.core.security import require_internal_token
 from app.engine.graph import Budget, EngineError
+from app.engine.recovery import recover
 from app.engine.simulator import simulate, validate_graph
 from app.schemas.health import ErrorDetail, ErrorResponse
-from app.schemas.simulation import GraphRequest, GraphResult, SimRequest, SimResult
+from app.schemas.simulation import GraphRequest, GraphResult, RecoveryEvaluation, RecoveryRequest, SimRequest, SimResult, StrictModel
 
 router = APIRouter(prefix="/v1", dependencies=[Depends(require_internal_token)])
 compute_slot = BoundedSemaphore(1)
@@ -36,7 +38,8 @@ def failure(status: int, code: str, request_id: UUID | None = None, detail: Erro
     return JSONResponse(status_code=status, content=payload.model_dump(mode="json"))
 
 
-async def execute(request: Request, simulation: bool) -> Response:
+async def execute[Input: GraphRequest](request: Request, model: type[Input],
+                                      operation: Callable[[Input, Budget], StrictModel]) -> Response:
     if request.headers.get("content-type", "").split(";", 1)[0].strip().lower() != "application/json":
         return failure(415, "unsupported_media_type")
     length = request.headers.get("content-length", "")
@@ -62,14 +65,9 @@ async def execute(request: Request, simulation: bool) -> Response:
         except (UnicodeError, ValueError, RecursionError):
             return failure(400, "invalid_json")
         try:
-            if simulation:
-                parsed_sim = SimRequest.model_validate_json(raw)
-                request_id = UUID(parsed_sim.request_id)
-                result = await run_in_threadpool(simulate, parsed_sim, Budget(accepted + parsed_sim.budget_ms / 1000))
-            else:
-                parsed_graph = GraphRequest.model_validate_json(raw)
-                request_id = UUID(parsed_graph.request_id)
-                result = await run_in_threadpool(validate_graph, parsed_graph, Budget(accepted + parsed_graph.budget_ms / 1000))
+            parsed = model.model_validate_json(raw)
+            request_id = UUID(parsed.request_id)
+            result = await run_in_threadpool(operation, parsed, Budget(accepted + parsed.budget_ms / 1000))
         except ValidationError:
             return failure(422, "invalid_input", request_id)
         payload = result.model_dump_json().encode("utf-8")
@@ -86,9 +84,14 @@ async def execute(request: Request, simulation: bool) -> Response:
 
 @router.post("/validate-graph", response_model=GraphResult)
 async def validation_endpoint(request: Request) -> Response:
-    return await execute(request, simulation=False)
+    return await execute(request, GraphRequest, validate_graph)
 
 
 @router.post("/simulate", response_model=SimResult)
 async def simulate_endpoint(request: Request) -> Response:
-    return await execute(request, simulation=True)
+    return await execute(request, SimRequest, simulate)
+
+
+@router.post("/recovery/evaluate", response_model=RecoveryEvaluation)
+async def recovery_endpoint(request: Request) -> Response:
+    return await execute(request, RecoveryRequest, recover)

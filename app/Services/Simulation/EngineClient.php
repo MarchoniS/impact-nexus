@@ -45,10 +45,28 @@ class EngineClient
     /** @param array<string, mixed> $payload */
     public function simulate(array $payload, ResultContract $contract): stdClass
     {
+        $data = $this->compute('/v1/simulate', $payload);
+        $contract->verify($data, $payload);
+
+        return $data;
+    }
+
+    /** @param array<string, mixed> $payload */
+    public function recover(array $payload, ResultContract $contract, stdClass $shortage): stdClass
+    {
+        $data = $this->compute('/v1/recovery/evaluate', $payload);
+        $contract->verifyRecovery($data, $payload, $shortage);
+
+        return $data;
+    }
+
+    /** @param array<string, mixed> $payload */
+    private function compute(string $endpoint, array $payload): stdClass
+    {
         try {
             $response = $this->request(self::MAX_RESULT_BYTES)
                 ->withBody(CanonicalJson::encode($payload), 'application/json')
-                ->post($this->baseUrl().'/v1/simulate');
+                ->post($this->baseUrl().$endpoint);
             $data = $this->decode($response, self::MAX_RESULT_BYTES);
 
             if ($response->status() !== 200) {
@@ -59,8 +77,6 @@ class EngineClient
                 $reason = $data->code ?? null;
                 throw new EngineFailure(is_string($reason) && in_array($reason, $allowed, true) ? $reason : 'engine_unavailable');
             }
-
-            $contract->verify($data, $payload);
 
             return $data;
         } catch (EngineFailure $failure) {

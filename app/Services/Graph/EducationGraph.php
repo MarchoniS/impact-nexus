@@ -9,6 +9,13 @@ class EducationGraph
 {
     public function __construct(private GraphStore $store, private GraphCatalog $catalog) {}
 
+    public static function fixtureId(string $orgId, int $ordinal): string
+    {
+        $prefix = substr(hash('sha256', 'education-1:'.$orgId), 0, 12);
+
+        return sprintf('%s-%s-4000-8000-%012d', substr($prefix, 0, 8), substr($prefix, 8), $ordinal);
+    }
+
     public function load(string $orgId): void
     {
         $this->store->change($orgId, function () use ($orgId): bool {
@@ -22,9 +29,8 @@ class EducationGraph
             $relationshipTypes = $this->store->scoped('relationship_types', $orgId)->pluck('id', 'code');
             $entities = $groups = [];
             // A tenant-specific prefix keeps the fixture portable and the suffix preserves fixture order.
-            $prefix = substr(hash('sha256', 'education-1:'.$orgId), 0, 12);
             foreach ($fixture['entities'] as $entity) {
-                $id = sprintf('%s-%s-4000-8000-%012d', substr($prefix, 0, 8), substr($prefix, 8), $entity['ordinal']);
+                $id = self::fixtureId($orgId, $entity['ordinal']);
                 $entities[$entity['code']] = $this->store->insert('entities', $orgId, [
                     'entity_type_id' => $entityTypes[$entity['type']],
                     'code' => $entity['code'],

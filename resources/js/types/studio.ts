@@ -12,6 +12,7 @@ export type StudioEntity = {
     capacity: number | null;
     demand: number | null;
     unit: string | null;
+    criticality?: number;
 };
 export type Source = {
     id: string | null;
@@ -93,6 +94,8 @@ export type Result = {
     outcome: Metrics;
     direct_impacts: Impact[];
     indirect_impacts: Impact[];
+    assumptions?: { code: string; entity_ids: string[]; message_key: string }[];
+    warnings?: { code: string; entity_ids: string[]; message_key: string }[];
 };
 export type Run = {
     id: string;
@@ -121,6 +124,7 @@ export type StudioProps = {
     source: Source;
     snapshots: { id: string; graph_revision: number }[];
     selected: Run | null;
+    duplicate: boolean;
     history: HistoryRow[];
     paging: { current: number; last: number };
     filters: { q: string; status: string };

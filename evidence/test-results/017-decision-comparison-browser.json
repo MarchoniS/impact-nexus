@@ -1,0 +1,90 @@
+{
+  "date": "2026-11-30",
+  "prerequisiteCommit": "a7ea03142d9949fd5e4a3bf02dce9db7c4282a18",
+  "browser": "Microsoft Edge 158.0.4370.45",
+  "comparisonViewportCssPixels": 390,
+  "result": {
+    "result": "passed",
+    "timings": {
+      "initial_graph_ms": 1150,
+      "teacher_result_ms_after_submit_release": 2419,
+      "filter_ms": 46,
+      "causal_highlight_ms": 178,
+      "infrastructure_result_ms": 1457,
+      "history_reopen_ms": 905,
+      "multiple_events_ms": 2999,
+      "twenty_event_result_ms": 3035
+    },
+    "contrast": {
+      "dark": {
+        "panelText": 15.25923318691815,
+        "subduedText": 10.727442015634189,
+        "inputText": 17.103975676880832,
+        "inputBorder": 3.346834013875376,
+        "graphNodeText": 15.25923318691815,
+        "graphNodeBorder": 3.751444575665684,
+        "graphEdge": 9.590457161958637,
+        "chart": 10.766506437368184,
+        "focus": 10.766506437368184
+      },
+      "light": {
+        "panelText": 19.79814571052481,
+        "subduedText": 7.577663953533317,
+        "inputText": 18.922492167830423,
+        "inputBorder": 4.758842787868666,
+        "graphNodeText": 21,
+        "graphNodeBorder": 4.548363604249587,
+        "graphEdge": 3.578651828175708,
+        "chart": 5.473250081210842,
+        "focus": 3.7442568195065666
+      }
+    },
+    "observations": {
+      "largerResult": "20 direct \u00b7 2 indirect",
+      "failure": "Failed status, actionable guidance, no outcome metrics",
+      "missingMetrics": "Operational outcomes visible, capacity absence explained",
+      "decisionComparison": {
+        "recoveries": [
+          3,
+          0
+        ],
+        "costMinor": [
+          2000,
+          15000
+        ],
+        "confirmedBudgetFailure": true,
+        "incompatibleRunExcluded": true,
+        "contrast": {
+          "light": {
+            "heading": 19.79814571052481,
+            "columnHeader": 6.950512321325264,
+            "tableBody": 19.79814571052481
+          },
+          "dark": {
+            "heading": 15.25923318691815,
+            "columnHeader": 8.566686529786928,
+            "tableBody": 15.25923318691815
+          }
+        }
+      },
+      "teacher": {
+        "required": 32,
+        "baselineAllocated": 32,
+        "outcomeAllocated": 29,
+        "shortage": 3,
+        "coverage": "90.63%"
+      },
+      "redundancy": {
+        "primary": "unavailable",
+        "backup": "running",
+        "rule": "ANY satisfied",
+        "portal": "running"
+      },
+      "multiEvent": {
+        "primary": "unavailable",
+        "backup": "unavailable",
+        "portal": "unavailable"
+      }
+    }
+  }
+}

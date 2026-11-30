@@ -18,7 +18,7 @@ import type { Phase, Selection } from '@/components/studio/simulation-graph';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { graph, simulations } from '@/routes/organizations';
+import { decisions, graph, simulations } from '@/routes/organizations';
 import { retry } from '@/routes/organizations/simulations';
 import type { Segment, StudioProps } from '@/types/studio';
 
@@ -388,6 +388,7 @@ function Workspace(props: StudioProps) {
                     source={source}
                     snapshots={props.snapshots}
                     selected={selected}
+                    duplicate={props.duplicate}
                     inspect={(id) => select({ kind: 'entity', id })}
                     onSubmitting={setSubmitting}
                 />
@@ -430,11 +431,25 @@ export default function ImpactStudio(props: StudioProps) {
                         {props.organization.name}
                     </p>
                 </div>
-                <Button asChild variant="outline" size="sm">
-                    <Link href={graph(props.organization.id)}>
-                        <ArrowLeft /> Nexus Graph
-                    </Link>
-                </Button>
+                <div className="flex flex-wrap gap-2">
+                    <Button asChild variant="outline" size="sm">
+                        <Link href={graph(props.organization.id)}>
+                            <ArrowLeft /> Nexus Graph
+                        </Link>
+                    </Button>
+                    <Button asChild variant="outline" size="sm">
+                        <Link
+                            href={decisions(props.organization.id, {
+                                query:
+                                    props.selected?.state === 'completed'
+                                        ? { runs: [props.selected.id] }
+                                        : {},
+                            })}
+                        >
+                            Compare decisions
+                        </Link>
+                    </Button>
+                </div>
             </header>
             <nav
                 aria-label="Studio sections"
@@ -463,7 +478,8 @@ export default function ImpactStudio(props: StudioProps) {
                 key={
                     props.organization.id +
                     ':' +
-                    (props.selected?.id ?? props.source.id ?? 'live')
+                    (props.selected?.id ?? props.source.id ?? 'live') +
+                    (props.duplicate ? ':copy' : '')
                 }
                 {...props}
             />

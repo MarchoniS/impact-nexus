@@ -27,6 +27,7 @@ class NexusSimulationController extends Controller
             'q' => ['nullable', 'string', 'max:120'],
             'status' => ['nullable', 'in:pending,running,completed,failed'],
             'page' => ['nullable', 'integer', 'between:1,100000'],
+            'copy' => ['nullable', 'boolean'],
         ]);
         $runId = $this->queryId($request, 'run');
         $snapshotId = $this->queryId($request, 'snapshot');
@@ -96,6 +97,7 @@ class NexusSimulationController extends Controller
             'paging' => ['current' => $history->currentPage(), 'last' => $history->lastPage()],
             'filters' => ['q' => $search, 'status' => $status],
             'selected' => $selected,
+            'duplicate' => $selected !== null && $request->boolean('copy'),
         ]);
     }
 

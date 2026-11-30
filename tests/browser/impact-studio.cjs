@@ -68,8 +68,8 @@ async function createSchool(page) {
     return page.url();
 }
 
-async function contrast(page) {
-    return page.evaluate(() => {
+async function contrast(page, compare = false) {
+    return page.evaluate((compare) => {
         const ctx = document
             .createElement('canvas')
             .getContext('2d', { willReadFrequently: true });
@@ -91,6 +91,17 @@ async function contrast(page) {
             const a = luminance(first);
             const b = luminance(second);
             return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+        }
+        if (compare) {
+            const heading = document.querySelector('#outcomes-heading');
+            const panel = getComputedStyle(heading.closest('section'));
+            const header = getComputedStyle(heading.parentElement.querySelector('thead'));
+            const table = getComputedStyle(heading.parentElement.querySelector('table'));
+            return {
+                heading: ratio(getComputedStyle(heading).color, panel.backgroundColor),
+                columnHeader: ratio(header.color, header.backgroundColor),
+                tableBody: ratio(table.color, panel.backgroundColor),
+            };
         }
         const select = getComputedStyle(
             document.querySelector('#studio-snapshot'),
@@ -127,7 +138,87 @@ async function contrast(page) {
             chart: ratio(chart.backgroundColor, panel.backgroundColor),
             focus: ratio(focus, panel.backgroundColor),
         };
-    });
+    }, compare);
+}
+
+async function verifyDecisionComparison(page, teacherUrl) {
+    await page.goto(teacherUrl);
+    await page.getByRole('link', { name: 'Compare decisions' }).click();
+    await page.getByRole('heading', { name: 'Decision comparison', exact: true }).waitFor();
+    assert.match(await page.getByRole('button', { name: 'Switch organisation' }).innerText(), /Northbridge Learning Academy/);
+    const recovery = page.getByRole('region', { name: 'Nexus Recovery' });
+    const recoveryTable = recovery.getByRole('region', { name: 'Baseline, scenario and recoveries' });
+    await recovery.getByLabel('Catalogue action').selectOption({ label: 'Reserve Birch for Science' });
+    await recovery.getByRole('button', { name: 'Evaluate recovery' }).click();
+    await recovery.getByText('Reserve Birch for Science · feasible', { exact: true }).waitFor();
+    await recovery.getByLabel('Catalogue action').selectOption({ label: 'Activate Spruce' });
+    await recovery.getByRole('button', { name: 'Evaluate recovery' }).click();
+    await recovery.getByText('Activate Spruce · feasible', { exact: true }).waitFor();
+    const recovered = await recoveryTable.getByRole('row').filter({ hasText: 'Uncovered' }).getByRole('cell').allTextContents();
+    assert.deepEqual(recovered, ['0', '3', '0', '3']);
+    const cost = await recoveryTable.getByRole('row').filter({ hasText: 'Incremental recovery cost' }).getByRole('cell').allTextContents();
+    assert.ok(cost[2].includes('150.00') && cost[3].includes('20.00'));
+    await recovery.getByLabel('Decision priority').selectOption('coverage');
+    await recovery.getByText('Leads on this measure · Activate Spruce').waitFor();
+    const reserve = recovery.locator('details').filter({ hasText: 'Reserve Birch for Science · feasible' });
+    await reserve.locator('summary').click();
+    await reserve.getByText(/Mathematics.*uncovered 2 → 3/).waitFor();
+    await reserve.getByText(/Science.*uncovered 1 → 0/).waitFor();
+    await capture(page, 'decision-recovery');
+    await recovery.getByLabel('Budget (optional, minor units)').fill('14999');
+    await recovery.getByLabel('Option name (optional)').fill('Below standby budget');
+    await recovery.getByRole('button', { name: 'Evaluate recovery' }).click();
+    await recovery.getByText('Below standby budget · infeasible', { exact: true }).click();
+    await recovery.getByText('The catalogue price exceeds the budget.').waitFor();
+
+    const saved = page.getByRole('region', { name: 'Saved scenarios' });
+    await saved.getByText(/^Teacher shortage ·/).locator('../..').getByRole('link', { name: 'Duplicate scenario' }).click();
+    const builder = page.getByRole('region', { name: 'Scenario Builder' });
+    assert.equal(await builder.getByLabel('Scenario name').inputValue(), 'Copy of Teacher shortage');
+    await builder.getByLabel('Scenario name').fill('Alternative teacher decision');
+    await builder.getByLabel('Event 1 entity', { exact: true }).selectOption({ label: 'Birch' });
+    await builder.getByRole('button', { name: 'Run simulation', exact: true }).click();
+    await builder.getByRole('button', { name: 'Duplicate scenario' }).waitFor();
+    await page.goto(teacherUrl);
+    await page.getByRole('link', { name: 'Compare decisions' }).click();
+    await saved.getByRole('checkbox', { name: /^Alternative teacher decision/ }).check();
+    await saved.getByRole('checkbox', { name: /^Primary server failure/ }).first().check();
+    await saved.getByRole('button', { name: 'Compare selected runs' }).click();
+    const outcomes = page.getByRole('region', { name: 'Common baseline and outcomes' });
+    await outcomes.getByRole('columnheader', { name: 'Alternative teacher decision' }).waitFor();
+    await saved.getByText('Different comparison basis', { exact: true }).waitFor();
+    assert.equal(await outcomes.getByRole('columnheader', { name: 'Primary server failure' }).count(), 0);
+    await outcomes.getByRole('rowheader', { name: 'Direct impacts', exact: true }).waitFor();
+    const lightContrast = await contrast(page, true);
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.waitForFunction(() => document.documentElement.classList.contains('dark'));
+    const darkContrast = await contrast(page, true);
+    for (const ratio of [...Object.values(lightContrast), ...Object.values(darkContrast)]) {
+        assert.ok(ratio >= 4.5, `Decision comparison text contrast: ${ratio}`);
+    }
+    await outcomes.getByRole('heading', { name: 'Common baseline and outcomes' }).scrollIntoViewIfNeeded();
+    await capture(page, 'decision-comparison');
+    const evidence = page.getByRole('region', { name: 'Impact evidence' });
+    await evidence.getByText(/^Teacher shortage · 1 direct/).click();
+    await evidence.getByRole('button', { name: 'Mathematics · degraded', exact: true }).click();
+    await evidence.getByRole('button', { name: 'Highlight causal path 1' }).waitFor();
+    await capture(page, 'decision-evidence');
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert.equal(await outcomes.evaluate((section) => {
+        const wrapper = section.querySelector('table').parentElement;
+        wrapper.scrollLeft = wrapper.scrollWidth;
+        return section.getBoundingClientRect().right <= window.innerWidth &&
+            wrapper.getBoundingClientRect().right <= window.innerWidth &&
+            wrapper.querySelector('thead th:last-child').getBoundingClientRect().right <= window.innerWidth;
+    }), true);
+    await outcomes.getByRole('heading', { name: 'Common baseline and outcomes' }).scrollIntoViewIfNeeded();
+    await capture(page, 'decision-mobile');
+    await saved.getByRole('button', { name: 'Reset selection' }).click();
+    await outcomes.waitFor({ state: 'hidden' });
+    await page.setViewportSize({ width: 1680, height: 1050 });
+    return { recoveries: [3, 0], costMinor: [2000, 15000], confirmedBudgetFailure: true,
+        incompatibleRunExcluded: true, contrast: { light: lightContrast, dark: darkContrast } };
 }
 
 (async () => {
@@ -628,6 +719,7 @@ async function contrast(page) {
             .waitFor();
         observations.missingMetrics =
             'Operational outcomes visible, capacity absence explained';
+        observations.decisionComparison = await verifyDecisionComparison(page, teacherUrl);
         assert.deepEqual(errors, []);
         observations.teacher = {
             required: 32,

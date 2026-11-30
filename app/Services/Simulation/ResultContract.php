@@ -11,7 +11,7 @@ class ResultContract
     /**
      * @param  array<string, mixed>  $request
      */
-    public function verify(stdClass $result, array $request): void
+    public function verify(stdClass $result, array $request, bool $recovery = false): void
     {
         $data = $this->object($result, 'schema_version engine_version status run_id snapshot_id input_hash result_hash baseline outcome direct_impacts indirect_impacts assumptions warnings recovery_alternatives execution');
         $snapshot = $request['snapshot'];
@@ -41,10 +41,28 @@ class ResultContract
             }
         }
         $baseline = $this->metrics($data['baseline'], $entities, $groups, $pairs, $groupProviders);
-        $outcome = $this->metrics($data['outcome'], $entities, $groups, $pairs, $groupProviders);
         $targets = RunCoordinator::canonicalTargets($request['scenario']);
+        $unavailable = $targets;
+        $reserved = [];
+        if ($recovery) {
+            foreach ($request['actions'] as $action) {
+                $provider = $action['provider_id'];
+                if ($action['action'] === 'activate_standby') {
+                    $entities[$provider] = (object) [...(array) $entities[$provider], 'capacity' => $action['quantity']];
+                    $targets[] = $provider;
+                } else {
+                    $dependent = $action['dependent_id'];
+                    $pair = $provider.':'.$dependent;
+                    $reserved[$pair] = ($reserved[$pair] ?? 0) + $action['quantity'];
+                    $targets[] = $dependent;
+                }
+            }
+            $targets = array_values(array_unique($targets));
+            sort($targets, SORT_STRING);
+        }
+        $outcome = $this->metrics($data['outcome'], $entities, $groups, $pairs, $groupProviders, $reserved);
         $expectedDirect = array_fill_keys($targets, true);
-        foreach ($targets as $id) {
+        foreach ($unavailable as $id) {
             $this->check($outcome[$id]->state === 'unavailable');
         }
         $expectedIndirect = [];
@@ -122,14 +140,54 @@ class ResultContract
         }
     }
 
+    /** @param array<string, mixed> $request */
+    public function verifyRecovery(stdClass $result, array $request, stdClass $shortage): void
+    {
+        $data = $this->object($result, 'candidate_id feasibility cost_minor currency input_hash warnings violations evaluation');
+        $content = $request['snapshot']['content'];
+        $this->check($data['candidate_id'] === $request['candidate_id'] && $data['input_hash'] === $request['input_hash']
+            && $data['currency'] === $content->currency && $data['warnings'] === []);
+        $catalogue = array_column($content->rule->recovery_catalog, null, 'action_id');
+        $cost = 0;
+        foreach ($request['actions'] as $action) {
+            $entry = $catalogue[$action['action_id']];
+            $cost += $entry->cost->fixed_minor + $entry->cost->per_period_minor * $action['quantity'];
+        }
+        $this->check($data['cost_minor'] === null || $data['cost_minor'] === $cost);
+        if ($data['feasibility'] === 'infeasible') {
+            $issues = $this->items($data['violations'], 4);
+            $this->check($issues !== [] && $data['evaluation'] === null);
+            $entities = array_column($content->entities, null, 'id');
+            foreach ($issues as $issue) {
+                $violation = $this->object($issue, 'code entity_ids');
+                $this->check(in_array($violation['code'], ['invalid_offer', 'duplicate_action', 'invalid_standby',
+                    'standby_blocked', 'ineligible_pair', 'pair_limit', 'provider_capacity', 'consumer_demand', 'budget_exceeded'], true));
+                foreach ($this->items($violation['entity_ids'], 2) as $id) {
+                    $this->ref($id, $entities);
+                }
+            }
+
+            return;
+        }
+        $evaluation = $data['evaluation'];
+        $this->check($data['feasibility'] === 'feasible' && $data['violations'] === [] && $data['cost_minor'] === $cost
+            && ($request['budget_minor'] === null || $cost <= $request['budget_minor']));
+        if (! $evaluation instanceof stdClass) {
+            throw new EngineFailure('invalid_response');
+        }
+        $this->verify($evaluation, $request, true);
+        $this->check(CanonicalJson::encode($evaluation->baseline) === CanonicalJson::encode($shortage->baseline));
+    }
+
     /**
      * @param  array<string, stdClass>  $entities
      * @param  array<string, stdClass>  $groups
      * @param  array<string, array<string, stdClass>>  $pairs
      * @param  array<string, array<string, true>>  $groupProviders
+     * @param  array<string, int>  $reserved
      * @return array<string, stdClass>
      */
-    private function metrics(mixed $value, array $entities, array $groups, array $pairs, array $groupProviders): array
+    private function metrics(mixed $value, array $entities, array $groups, array $pairs, array $groupProviders, array $reserved = []): array
     {
         $metrics = $this->object($value, 'pools entities dependency_evaluations allocations constraint_violations');
         $used = $served = $seen = [];
@@ -140,14 +198,18 @@ class ResultContract
             $group = $this->ref($row['group_id'], $groups);
             $edge = $pairs[$group][$provider] ?? null;
             $quantity = $this->number($row['quantity'], 10_000);
+            $pair = $provider.':'.$dependent;
+            $fixed = $reserved[$pair] ?? 0;
             $this->check($edge !== null && $groups[$group]->semantics === 'THRESHOLD'
                 && $edge->dependent_id === $dependent && $row['unit'] === $entities[$provider]->unit && $row['unit'] === $entities[$dependent]->unit
                 && $quantity > 0 && ($edge->pair_limit === null || $quantity <= $edge->pair_limit)
-                && $row['reserved'] === 0 && ! isset($seen[$group][$provider]));
+                && $row['reserved'] === $fixed && $fixed <= $quantity && ! isset($seen[$group][$provider]));
+            unset($reserved[$pair]);
             $seen[$group][$provider] = true;
             $used[$provider] = ($used[$provider] ?? 0) + $quantity;
             $served[$dependent] = ($served[$dependent] ?? 0) + $quantity;
         }
+        $this->check($reserved === []);
 
         $records = [];
         $required = $covered = 0;

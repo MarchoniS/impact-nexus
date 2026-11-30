@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DecisionComparisonController;
 use App\Http\Controllers\NexusGraphController;
 use App\Http\Controllers\NexusSimulationController;
 use App\Http\Controllers\OrganizationController;
@@ -34,6 +35,9 @@ Route::middleware('auth')->group(function () {
             ->middleware('throttle:studio-snapshot')->name('organizations.simulations.capture');
         Route::post('simulations/{run}/retry', [NexusSimulationController::class, 'retry'])
             ->middleware('throttle:studio-run')->name('organizations.simulations.retry');
+        Route::get('decisions', [DecisionComparisonController::class, 'show'])->name('organizations.decisions');
+        Route::post('decisions/{run}/recovery', [DecisionComparisonController::class, 'evaluate'])
+            ->middleware('throttle:studio-run')->name('organizations.decisions.evaluate');
 
         Route::get('settings', [OrganizationController::class, 'edit'])->name('organizations.edit');
         Route::patch('settings', [OrganizationController::class, 'update'])

@@ -1,6 +1,6 @@
 # Milestone 4.4 review
 
-**Checkpoint** · The responsive comparison defect has been corrected and retested. Milestone 4.4 is ready for developer approval. Milestone 4.5 work begins after that approval.
+**Checkpoint** · The responsive comparison defect was corrected and retested. The developer accepted Milestone 4.4 on 30 November 2026 and authorised the combined Milestone 4.5. [Session 017](../../evidence/sessions/017-milestone-4-5-decision-comparison.md)
 
 ## Prerequisites
 

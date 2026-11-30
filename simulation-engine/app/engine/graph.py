@@ -38,6 +38,7 @@ def digest(value: object) -> str:
 
 def canonical_content(snapshot: SnapshotContent) -> dict[str, Any]:
     data = snapshot.model_dump(mode="json")
+    data["rule"]["recovery_catalog"].sort(key=lambda row: row["action_id"])
     for key in ("entities", "groups", "relationships", "entity_types", "relationship_types"):
         data[key].sort(key=lambda row: row["id"])
     for key, field in (("entities", "attributes"), ("groups", "requirements"), ("relationships", "attributes")):
@@ -75,8 +76,14 @@ def build(snapshot: SnapshotContent, budget: Budget) -> Graph:
     if snapshot.engine_compatibility != ENGINE_VERSION:
         raise EngineError("version_mismatch", "engine_compatibility", "incompatible_engine")
     rule = snapshot.rule.model_dump(mode="json", exclude={"content_hash"})
+    rule["recovery_catalog"].sort(key=lambda row: row["action_id"])
     if digest(rule) != snapshot.rule.content_hash:
         raise EngineError("unsupported_rule", "rule", "rule_hash_mismatch")
+    catalogue = snapshot.rule.recovery_catalog
+    if (snapshot.rule.version == "1.0" and catalogue) or len({offer.action_id for offer in catalogue}) != len(catalogue):
+        reject("recovery_catalog", "invalid_catalogue")
+    if any(offer.cost.currency != snapshot.currency for offer in catalogue):
+        reject("recovery_catalog", "incompatible_currency")
 
     entity_types = {record.id: record for record in snapshot.entity_types}
     types = {record.id: record for record in snapshot.relationship_types}

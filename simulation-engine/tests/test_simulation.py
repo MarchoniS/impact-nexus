@@ -9,9 +9,10 @@ from pydantic import SecretStr
 
 from app.core.settings import ENGINE_VERSION, Settings, get_settings
 from app.engine.graph import Budget, EngineError, canonical_content, canonical_scenario, digest
+from app.engine.recovery import recover
 from app.engine.simulator import simulate
 from app.main import app
-from app.schemas.simulation import Scenario, SimRequest, SnapshotContent
+from app.schemas.simulation import RecoveryRequest, Scenario, SimRequest, SnapshotContent
 
 
 def uid(value: int) -> str:
@@ -195,5 +196,101 @@ def test_api_authentication_limits_contracts_and_result(monkeypatch: pytest.Monk
             assert expired.json()["code"] == "deadline_exceeded" and expired.json()["retryable"] is True
             payload["scenario"]["events"][0]["action"] = "increase_capacity"
             assert client.post("/v1/simulate", json=payload, headers=headers).status_code == 422
+    finally:
+        app.dependency_overrides.clear()
+
+def recovery_submission(*, budget: int | None = None, action_numbers: tuple[int, ...] = (801,)) -> dict:
+    graph = shortage()
+    capacities = {uid(1): 6, uid(2): 4, uid(3): 3}
+    demands = {uid(10): 6, uid(11): 4}
+    for row in graph["entities"]:
+        if row["id"] in capacities:
+            row["capacity"] = capacities[row["id"]]
+        if row["id"] in demands:
+            row["demand"] = demands[row["id"]]
+    standby = entity(4, 3)
+    standby["state"] = "unavailable"
+    graph["entities"].append(standby)
+    graph["relationships"].append(edge(49, 4, 10, 30))
+    rule = graph["rule"]
+    rule["version"] = "1.1"
+    rule["recovery_catalog"] = [
+        {"action_id": uid(801), "action": "reserve_allocation", "provider_id": uid(2), "dependent_id": uid(11),
+         "min_quantity": 1, "max_quantity": 5, "cost": {"currency": "INR", "fixed_minor": 2000, "per_period_minor": 0}},
+        {"action_id": uid(802), "action": "activate_standby", "provider_id": uid(4), "dependent_id": None,
+         "min_quantity": 1, "max_quantity": 3, "cost": {"currency": "INR", "fixed_minor": 0, "per_period_minor": 5000}},
+    ]
+    rule["content_hash"] = digest({key: value for key, value in rule.items() if key != "content_hash"})
+    payload = submission(graph)
+    offers = {801: {"action_id": uid(801), "action": "reserve_allocation", "provider_id": uid(2),
+                    "dependent_id": uid(11), "quantity": 1},
+              802: {"action_id": uid(802), "action": "activate_standby", "provider_id": uid(4), "quantity": 3}}
+    payload.update(candidate_id=str(uuid4()), actions=[offers[number] for number in action_numbers], budget_minor=budget)
+    return payload
+
+
+def recovery_request(payload: dict) -> RecoveryRequest:
+    payload["input_hash"] = digest({
+        "engine_version": ENGINE_VERSION, "snapshot_hash": payload["snapshot"]["content_hash"],
+        "scenario": canonical_scenario(Scenario.model_validate(payload["scenario"])),
+        "actions": sorted(payload["actions"], key=lambda action: action["action_id"]),
+        "budget_minor": payload["budget_minor"],
+    })
+    return RecoveryRequest.model_validate_json(json.dumps(payload))
+
+
+@pytest.mark.parametrize(("number", "cost", "served", "maths", "science"),
+                         [(801, 2000, 7, 3, 4), (802, 15000, 10, 6, 4)])
+def test_recovery_matches_independent_class_and_cost_fixture(number, cost, served, maths, science):
+    payload = recovery_submission(action_numbers=(number,))
+    original = copy.deepcopy(payload["snapshot"])
+    result = recover(recovery_request(payload), Budget(monotonic() + 3))
+    assert result.feasibility == "feasible"
+    assert result.cost_minor == cost
+    assert result.evaluation is not None
+    assert result.evaluation.baseline.pools[0].served == 10
+    assert result.evaluation.outcome.pools[0].served == served
+    by_id = {row.entity_id: row for row in result.evaluation.outcome.entities}
+    assert (by_id[uid(10)].served, by_id[uid(11)].served) == (maths, science)
+    if number == 801:
+        ledger = {(row.provider_id, row.dependent_id): row for row in result.evaluation.outcome.allocations}
+        assert ledger[uid(2), uid(11)].reserved == 1
+        assert by_id[uid(4)].state == "unavailable"
+    assert payload["snapshot"] == original
+
+
+def test_recovery_rejects_infeasible_budget_and_reserved_capacity():
+    over_budget = recover(recovery_request(recovery_submission(budget=14999, action_numbers=(802,))), Budget(monotonic() + 3))
+    assert over_budget.evaluation is None
+    assert over_budget.cost_minor == 15000 and over_budget.violations[0].code == "budget_exceeded"
+    payload = recovery_submission()
+    payload["actions"][0]["quantity"] = 5
+    over_capacity = recover(recovery_request(payload), Budget(monotonic() + 3))
+    assert over_capacity.evaluation is None and over_capacity.violations[0].code == "provider_capacity"
+
+
+def test_recovery_canonical_action_order_and_unchanged_legacy_operation():
+    original = recovery_submission(action_numbers=(801, 802))
+    reversed_actions = recovery_submission(action_numbers=(802, 801))
+    left = recover(recovery_request(original), Budget(monotonic() + 3))
+    right = recover(recovery_request(reversed_actions), Budget(monotonic() + 3))
+    assert left.evaluation is not None and right.evaluation is not None
+    assert left.evaluation.result_hash == right.evaluation.result_hash
+    plain = submission(original["snapshot"]["content"])
+    assert run(plain).outcome.pools[0].uncovered == 3
+
+
+def test_recovery_endpoint_requires_authentication_and_rejects_price_overrides():
+    token = "recovery-test-only-secret-0000000000"
+    app.dependency_overrides[get_settings] = lambda: Settings(token=SecretStr(token))
+    try:
+        with TestClient(app) as client:
+            payload = recovery_request(recovery_submission(action_numbers=(802,))).model_dump(mode="json")
+            headers = {"Authorization": f"Bearer {token}"}
+            assert client.post("/v1/recovery/evaluate", json=payload).status_code == 401
+            result = client.post("/v1/recovery/evaluate", json=payload, headers=headers)
+            assert result.status_code == 200 and result.json()["cost_minor"] == 15000
+            payload["actions"][0]["cost_minor"] = 0
+            assert client.post("/v1/recovery/evaluate", json=payload, headers=headers).status_code == 422
     finally:
         app.dependency_overrides.clear()
