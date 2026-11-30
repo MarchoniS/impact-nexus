@@ -164,6 +164,10 @@ async function verifyDecisionComparison(page, teacherUrl) {
     await reserve.locator('summary').click();
     await reserve.getByText(/Mathematics.*uncovered 2 → 3/).waitFor();
     await reserve.getByText(/Science.*uncovered 1 → 0/).waitFor();
+    await reserve.getByText('Gross recovery 1 · Displaced shortage 1 · Net recovery 0 periods per week').waitFor();
+    const standby = recovery.locator('details').filter({ hasText: 'Activate Spruce · feasible' });
+    await standby.locator('summary').click();
+    await standby.getByText('Gross recovery 3 · Displaced shortage 0 · Net recovery 3 periods per week').waitFor();
     await capture(page, 'decision-recovery');
     await recovery.getByLabel('Budget (optional, minor units)').fill('14999');
     await recovery.getByLabel('Option name (optional)').fill('Below standby budget');

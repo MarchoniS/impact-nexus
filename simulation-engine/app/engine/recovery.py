@@ -24,6 +24,12 @@ def recover(request: RecoveryRequest, budget: Budget) -> RecoveryEvaluation:
     envelope = {"candidate_id": request.candidate_id, "input_hash": request.input_hash,
                 "currency": request.snapshot.content.currency, "warnings": []}
     catalogue = {offer.action_id: offer for offer in request.snapshot.content.rule.recovery_catalog}
+    eligible_standbys = {
+        edge.provider_id
+        for group in graph.thresholds.values()
+        for edge in graph.edges_by_group[group.id]
+        if edge.pair_limit != 0
+    }
     entities = graph.entities.copy()
     activated: set[str] = set()
     seen: set[str] = set()
@@ -46,7 +52,8 @@ def recover(request: RecoveryRequest, budget: Budget) -> RecoveryEvaluation:
         else:
             provider = graph.entities.get(action.provider_id)
             if (provider is None or provider.state != "unavailable" or provider.capacity is None
-                    or action.quantity > provider.capacity or action.provider_id in activated):
+                    or action.quantity > provider.capacity or action.provider_id in activated
+                    or action.provider_id not in eligible_standbys):
                 ids = [provider.id] if provider is not None else []
                 return infeasible(envelope, RecoveryViolation(code="invalid_standby", entity_ids=ids))
             activated.add(provider.id)

@@ -12,13 +12,13 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { evaluate } from '@/routes/organizations/decisions';
 import type { Recovery, RecoveryOffer, SavedRun } from '@/types/decisions';
-import type { Result, Source } from '@/types/studio';
+import type { Metrics, Result, Source } from '@/types/studio';
 
 const violationMessages: Record<string, string> = {
     invalid_offer: 'The action does not match the frozen catalogue.',
     duplicate_action: 'An action was selected more than once.',
     invalid_standby:
-        'The provider is not eligible for standby activation at that quantity.',
+        'Standby activation requires an eligible allocation edge and a valid quantity.',
     standby_blocked: 'An operational prerequisite blocks the standby provider.',
     ineligible_pair:
         'The provider and dependent have no eligible allocation edge.',
@@ -27,6 +27,41 @@ const violationMessages: Record<string, string> = {
     consumer_demand: 'The reservation exceeds available consumer demand.',
     budget_exceeded: 'The catalogue price exceeds the budget.',
 };
+
+function RecoveryMovement({
+    before,
+    after,
+}: {
+    before: Metrics;
+    after: Metrics;
+}) {
+    const previous = new Map(
+        before.entities.map((entity) => [entity.entity_id, entity]),
+    );
+    const totals = new Map<string, { gross: number; displaced: number }>();
+    for (const entity of after.entities) {
+        const original = previous.get(entity.entity_id);
+        if (
+            entity.unit === null ||
+            entity.shortage === null ||
+            !original ||
+            original.unit !== entity.unit ||
+            original.shortage === null
+        )
+            continue;
+        const movement = totals.get(entity.unit) ?? { gross: 0, displaced: 0 };
+        const restored = original.shortage - entity.shortage;
+        movement.gross += Math.max(0, restored);
+        movement.displaced += Math.max(0, -restored);
+        totals.set(entity.unit, movement);
+    }
+    return [...totals].map(([unit, { gross, displaced }]) => (
+        <p key={unit} className="mt-2 text-sm tabular-nums">
+            Gross recovery {gross} · Displaced shortage {displaced} · Net
+            recovery {gross - displaced} {unit.replaceAll('-', ' ')}
+        </p>
+    ));
+}
 
 export default function RecoveryOptions({
     org,
@@ -251,6 +286,11 @@ export default function RecoveryOptions({
                             {money(result.cost_minor, result.currency)}
                         </p>
                     )}
+                    {result?.cost_minor === null && (
+                        <p className="mt-2 text-sm">
+                            Incremental cost unavailable
+                        </p>
+                    )}
                     {result?.violations.map(({ code, entity_ids }) => (
                         <p key={code} className="mt-2 text-sm">
                             {violationMessages[code]}{' '}
@@ -264,31 +304,39 @@ export default function RecoveryOptions({
                         </p>
                     )}
                     {result?.evaluation && (
-                        <ul className="mt-2 space-y-1 text-sm">
-                            {result.evaluation.outcome.entities.flatMap(
-                                (entity) => {
-                                    const before =
-                                        anchor.result.outcome.entities.find(
-                                            ({ entity_id }) =>
-                                                entity_id === entity.entity_id,
-                                        );
-                                    if (
-                                        !before ||
-                                        (before.shortage === entity.shortage &&
-                                            before.state === entity.state)
-                                    )
-                                        return [];
-                                    return [
-                                        <li key={entity.entity_id}>
-                                            {name(entity.entity_id)} ·{' '}
-                                            {before.state} → {entity.state}
-                                            {entity.shortage !== null &&
-                                                ` · uncovered ${before.shortage} → ${entity.shortage} ${entity.unit}`}
-                                        </li>,
-                                    ];
-                                },
-                            )}
-                        </ul>
+                        <>
+                            <RecoveryMovement
+                                before={anchor.result.outcome}
+                                after={result.evaluation.outcome}
+                            />
+                            <ul className="mt-2 space-y-1 text-sm">
+                                {result.evaluation.outcome.entities.flatMap(
+                                    (entity) => {
+                                        const before =
+                                            anchor.result.outcome.entities.find(
+                                                ({ entity_id }) =>
+                                                    entity_id ===
+                                                    entity.entity_id,
+                                            );
+                                        if (
+                                            !before ||
+                                            (before.shortage ===
+                                                entity.shortage &&
+                                                before.state === entity.state)
+                                        )
+                                            return [];
+                                        return [
+                                            <li key={entity.entity_id}>
+                                                {name(entity.entity_id)} ·{' '}
+                                                {before.state} → {entity.state}
+                                                {entity.shortage !== null &&
+                                                    ` · uncovered ${before.shortage} → ${entity.shortage} ${entity.unit}`}
+                                            </li>,
+                                        ];
+                                    },
+                                )}
+                            </ul>
+                        </>
                     )}
                 </details>
             ))}

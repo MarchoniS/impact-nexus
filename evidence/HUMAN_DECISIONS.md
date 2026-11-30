@@ -19,5 +19,6 @@
 | 2026-11-30 | Directed correction of blockers before 4.5 and selected the combined scope of Nexus Recovery and independently saved decision comparison. | [Session 016](sessions/016-impact-studio-responsive-prerequisite.md#developer-decisions) |
 | 2026-11-30 | Accepted Milestone 4.4 and authorised the combined Milestone 4.5. | [Session 017](sessions/017-milestone-4-5-decision-comparison.md) |
 | 2026-11-30 | Approved the implemented and locally verified Milestone 4.5 at `adcbf78`. | [Session 017 approval](sessions/017-milestone-4-5-decision-comparison.md#developer-approval) |
+| 2026-11-30 | Requested the final Build and roadmap audit. Authorised fixes for confirmed existing acceptance defects and directed Codex to stop at the human decision gate before any next-stage work. | [Session 018](sessions/018-build-readiness-audit.md) |
 
 Pending inputs include the exact deadline and workshop materials, actual remaining hours and actual Codex settings.

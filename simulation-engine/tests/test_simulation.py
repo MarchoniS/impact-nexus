@@ -280,6 +280,22 @@ def test_recovery_canonical_action_order_and_unchanged_legacy_operation():
     assert run(plain).outcome.pools[0].uncovered == 3
 
 
+def test_standby_without_qualified_capacity_edge_is_infeasible_and_unpriced():
+    payload = recovery_submission(action_numbers=(802,))
+    graph = payload["snapshot"]["content"]
+    standby = next(entity for entity in graph["entities"] if entity["id"] == uid(4))
+    standby["attributes"]["qualifications"] = ["science"]
+    graph["relationships"] = [edge for edge in graph["relationships"] if edge["provider_id"] != uid(4)]
+    payload["snapshot"]["content_hash"] = submission(graph)["snapshot"]["content_hash"]
+
+    result = recover(recovery_request(payload), Budget(monotonic() + 3))
+
+    assert result.feasibility == "infeasible"
+    assert result.cost_minor is None and result.evaluation is None
+    assert result.violations[0].code == "invalid_standby"
+    assert result.violations[0].entity_ids == [uid(4)]
+
+
 def test_recovery_endpoint_requires_authentication_and_rejects_price_overrides():
     token = "recovery-test-only-secret-0000000000"
     app.dependency_overrides[get_settings] = lambda: Settings(token=SecretStr(token))
