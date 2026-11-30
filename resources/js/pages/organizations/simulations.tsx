@@ -382,7 +382,7 @@ function Workspace(props: StudioProps) {
                     </details>
                 )}
             </div>
-            <div className="grid items-start gap-4 lg:grid-cols-[minmax(13rem,1fr)_minmax(20rem,2fr)] xl:grid-cols-[minmax(13rem,1fr)_minmax(19rem,1.8fr)_minmax(17rem,1.25fr)]">
+            <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(13rem,1fr)_minmax(20rem,2fr)] xl:grid-cols-[minmax(13rem,1fr)_minmax(19rem,1.8fr)_minmax(17rem,1.25fr)]">
                 <ScenarioBuilder
                     organization={organization}
                     source={source}
@@ -415,7 +415,7 @@ function Workspace(props: StudioProps) {
 
 export default function ImpactStudio(props: StudioProps) {
     return (
-        <div className="impact-studio mx-auto max-w-[112rem] space-y-4 p-4 lg:p-6">
+        <div className="impact-studio mx-auto w-full max-w-[112rem] space-y-4 p-4 lg:p-6">
             <Head title="Impact Studio" />
             <header className="flex flex-wrap items-end justify-between gap-3">
                 <div className="space-y-1">

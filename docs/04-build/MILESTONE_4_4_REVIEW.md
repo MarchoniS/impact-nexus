@@ -1,6 +1,6 @@
 # Milestone 4.4 review
 
-**Checkpoint** · The final audit found a responsive comparison defect. Milestone 4.4 is ready for findings review. Acceptance remains open. Milestone 4.5 — Nexus Recovery requires developer approval of 4.4.
+**Checkpoint** · The responsive comparison defect has been corrected and retested. Milestone 4.4 is ready for developer approval. Milestone 4.5 work begins after that approval.
 
 ## Prerequisites
 
@@ -96,10 +96,18 @@ Sampled text contrast minima were **7.58:1 in light** and **10.73:1 in dark**. S
 
 The browser receipt records a single timing sample for each action. Initial graph render took 1.44 s, filtering 86 ms, causal highlighting 236 ms, history reopen 0.90 s and the 20-event result 1.49 s. The first teacher submission took 9.56 s on this run. The audit did not establish a warm-run p95. Docker startup and release-load verification remain open.
 
-### Approval blocker · comparison clipped in the stacked layout
+### Original audit finding · comparison clipped in the stacked layout
 
 Open the saved Teacher shortage result, set the viewport to **390 CSS px** and follow the **Impact** section link. Impact Intelligence extends to x=749 px while the application content ends at x=390 px. The Outcome and Change columns are outside the visible area. The table wrapper reports equal client and scroll widths and remains at `scrollLeft = 0`. The application shell clips the excess, so the browser suite's document-width check passes even while the result is inaccessible.
 
 The same failure reproduced at **320 and 768 CSS px**. At 1024 px the comparison wrapper could scroll to the last column. At 1280 and 1680 px the last column fit. The workspace grid uses a stacked layout below its first explicit column definition, and the shell applies `overflow-x-clip`. This blocks approval of the brief’s responsive results and accessible comparison requirements. [Workspace grid](../../resources/js/pages/organizations/simulations.tsx) · [Application layout](../../resources/js/layouts/app/app-sidebar-layout.tsx) · [390 px screenshot](../../evidence/screenshots/015-studio-teacher-mobile-clipping.png) · [Browser and layout measurements](../../evidence/test-results/015-impact-studio-audit.json)
 
-**Recommendation** · Hold Milestone 4.4 acceptance until the responsive result is corrected and rechecked. The audit changed documentation and evidence only. [Session 015](../../evidence/sessions/015-milestone-4-4-acceptance-audit.md)
+**Original recommendation** · Hold Milestone 4.4 acceptance until the responsive result is corrected and rechecked. [Session 015](../../evidence/sessions/015-milestone-4-4-acceptance-audit.md)
+
+## Responsive fix and re-verification · 30 November 2026
+
+Impact Studio now fills the available width within its existing maximum, and the stacked grid track can shrink within that width. The browser regression checks whether the Impact Intelligence panel fits inside the application content and whether the final columns can be reached, including when a comparison table scrolls.
+
+Edge verified the previously failing **320, 390 and 768 CSS px** layouts. The teacher comparison’s Change column ended at x=287, x=357 and x=735 respectively. All columns were visible at those widths. At 1024 CSS px the comparison table could scroll to the last column. At 1280 and 1680 CSS px all columns fit. The full browser suite also reproduced the 3 uncovered periods, correct server redundancy, history reopen, causal and allocation evidence, and the unavailable-engine state. [Fixed 390 px comparison](../../evidence/screenshots/016-studio-teacher-mobile-fixed.png) · [Browser and layout receipts](../../evidence/test-results/016-impact-studio-responsive-fix.json)
+
+The Laravel suite passed 52 tests and 572 assertions. Python passed 18 tests. TypeScript, frontend lint and formatting, and the production build passed. The existing React compiler directive warning remains. **Milestone 4.4 is ready for developer approval.** The release-level accessibility and performance checks remain open. [Session 016](../../evidence/sessions/016-impact-studio-responsive-prerequisite.md)

@@ -470,13 +470,50 @@ async function contrast(page) {
                 name: /School portal · Indirect · unavailable/,
             }),
         );
-        await page.setViewportSize({ width: 390, height: 844 });
-        assert.equal(
-            await page.evaluate(
-                () => document.documentElement.scrollWidth <= innerWidth,
-            ),
-            true,
-        );
+        for (const width of [320, 768, 390]) {
+            await page.setViewportSize({ width, height: 844 });
+            const layout = await intelligence.evaluate(async (panel) => {
+                await new Promise((resolve) =>
+                    requestAnimationFrame(() => requestAnimationFrame(resolve)),
+                );
+                const main = panel.closest('main');
+                const panelFits =
+                    panel.getBoundingClientRect().right <=
+                    main.getBoundingClientRect().right;
+                const comparisonTables = Array.from(
+                    panel.querySelectorAll('table'),
+                );
+                const finalColumnsReachable = comparisonTables.every((table) => {
+                    const wrapper = table.parentElement;
+                    const change = table.querySelector('thead th:last-child');
+                    wrapper.scrollLeft = wrapper.scrollWidth;
+                    const right = change.getBoundingClientRect().right;
+                    const reachable =
+                        right <= wrapper.getBoundingClientRect().right + 1 &&
+                        right <= window.innerWidth + 1;
+                    wrapper.scrollLeft = 0;
+                    return reachable;
+                });
+
+                return {
+                    pageFits:
+                        document.documentElement.scrollWidth <= window.innerWidth,
+                    panelFits,
+                    hasComparisonTables: comparisonTables.length >= 2,
+                    finalColumnsReachable,
+                };
+            });
+            assert.deepEqual(
+                layout,
+                {
+                    pageFits: true,
+                    panelFits: true,
+                    hasComparisonTables: true,
+                    finalColumnsReachable: true,
+                },
+                `Comparison columns are clipped at ${width}px`,
+            );
+        }
         await page
             .getByRole('navigation', { name: 'Studio sections' })
             .getByRole('link', { name: 'Impact' })

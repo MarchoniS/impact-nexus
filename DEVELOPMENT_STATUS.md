@@ -4,7 +4,7 @@
 
 | Item | Status |
 | --- | --- |
-| Lifecycle stage | Stage 4 — Build, Milestone 4.4 final audit awaiting developer review |
+| Lifecycle stage | Stage 4 — Build, Milestone 4.4 ready for developer approval after responsive re-verification |
 | Authorised work | The developer directed Milestone 4.4 to begin after verifying Milestones 4.1–4.3 and the theme work. |
 | Stage 3 approval | The developer approved the design package subject to completeness, verified at the [Design checkpoint](docs/03-design/STAGE_REVIEW.md). [Build brief](evidence/sessions/008-original-prompt.txt). Local commit `fe29225` records the approved design. |
 | Stage 1 approval | Developer approved the finalised findings and project direction in the [approval brief](evidence/sessions/005-original-prompt.txt). Local commit `ff0e95f` records the approved discovery. |
@@ -24,5 +24,5 @@
 | Appearance verification | [Session 012](evidence/sessions/012-nexus-graph-dark-mode.md) records the tested dark palette and live System switching. |
 | Nexus Engine | [Milestone 4.3 implementation](docs/04-build/NEXUS_ENGINE_IMPLEMENTATION.md) delivers immutable snapshots, deterministic shared allocation and simulation history. [Review and test evidence](docs/04-build/MILESTONE_4_3_REVIEW.md). |
 | Impact Studio | [Implementation](docs/04-build/IMPACT_STUDIO_IMPLEMENTATION.md) adds the scenario builder, immutable snapshot graph, outcome comparisons, causal and allocation inspectors, and scoped history. [Review](docs/04-build/MILESTONE_4_4_REVIEW.md) · [Session 014](evidence/sessions/014-milestone-4-4-impact-studio.md). |
-| Impact Studio acceptance audit | Core workflows, saved three-period shortage, deterministic replay and automated checks verified. The comparison clips outcome columns in the stacked layout at 320, 390 and 768 CSS px. [Final audit](docs/04-build/MILESTONE_4_4_REVIEW.md#final-acceptance-audit--30-november-2026) · [Session 015](evidence/sessions/015-milestone-4-4-acceptance-audit.md). |
-| Next checkpoint | Developer approval of Milestone 4.4 before Milestone 4.5 — Nexus Recovery. |
+| Impact Studio acceptance audit | Core workflows, saved three-period shortage, deterministic replay and automated checks verified. The responsive comparison was corrected and rechecked at 320, 390 and 768 CSS px. [Review and re-verification](docs/04-build/MILESTONE_4_4_REVIEW.md) · [Session 016](evidence/sessions/016-impact-studio-responsive-prerequisite.md). |
+| Next checkpoint | Developer approval of Milestone 4.4. The developer confirmed that Milestone 4.5 will include Nexus Recovery and independently saved decision comparison. |
