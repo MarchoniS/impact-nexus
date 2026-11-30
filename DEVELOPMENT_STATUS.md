@@ -4,8 +4,8 @@
 
 | Item | Status |
 | --- | --- |
-| Lifecycle stage | Stage 4 — Build, Milestone 4.5 locally verified and awaiting developer review |
-| Authorised work | The developer accepted the corrected Milestone 4.4 and authorised Milestone 4.5 with Nexus Recovery and independently saved decision comparison. |
+| Lifecycle stage | Stage 4 — Build, Milestone 4.5 locally verified and approved by the developer on 30 November 2026 |
+| Authorised work | The developer approved the Milestone 4.5 implementation and evidence at `adcbf78`. |
 | Stage 3 approval | The developer approved the design package subject to completeness, verified at the [Design checkpoint](docs/03-design/STAGE_REVIEW.md). [Build brief](evidence/sessions/008-original-prompt.txt). Local commit `fe29225` records the approved design. |
 | Stage 1 approval | Developer approved the finalised findings and project direction in the [approval brief](evidence/sessions/005-original-prompt.txt). Local commit `ff0e95f` records the approved discovery. |
 | Discovery work | Nine [Stage 1 deliverables](docs/01-understand/README.md), including expanded alternatives research, assumptions and a [review checkpoint](docs/01-understand/STAGE_REVIEW.md). |
@@ -26,4 +26,4 @@
 | Impact Studio | [Implementation](docs/04-build/IMPACT_STUDIO_IMPLEMENTATION.md) adds the scenario builder, immutable snapshot graph, outcome comparisons, causal and allocation inspectors, and scoped history. [Review](docs/04-build/MILESTONE_4_4_REVIEW.md) · [Session 014](evidence/sessions/014-milestone-4-4-impact-studio.md). |
 | Impact Studio acceptance audit | Core workflows, saved three-period shortage, deterministic replay and automated checks verified. The responsive comparison was corrected and rechecked at 320, 390 and 768 CSS px. [Review and re-verification](docs/04-build/MILESTONE_4_4_REVIEW.md) · [Session 016](evidence/sessions/016-impact-studio-responsive-prerequisite.md). |
 | Decision comparison and Nexus Recovery | Locally verified both synthetic recovery options, saved comparisons on matching snapshots, causal evidence and priority assessment. [Implementation and demo](docs/04-build/DECISION_COMPARISON_IMPLEMENTATION.md) · [Session 017](evidence/sessions/017-milestone-4-5-decision-comparison.md). |
-| Next checkpoint | Developer review of Milestone 4.5 before advancing past Build. |
+| Next checkpoint | Developer direction to begin Stage 5 — Test. |

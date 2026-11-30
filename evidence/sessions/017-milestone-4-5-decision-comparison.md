@@ -6,6 +6,10 @@
 - **Developer authorisation** · After choosing the combined scope of Nexus Recovery and independently saved decision comparison, the developer replied “accept” to the explicit request to approve Milestone 4.4 and begin 4.5.
 - **Objective** · Compare deterministic recovery options and independently saved scenarios against frozen evidence, and explain measurable trade-offs without unsupported scoring.
 
+## Developer approval
+
+On 30 November 2026, the developer replied “approved” after receiving the Milestone 4.5 implementation and verification report for local commit `adcbf78ac5f7ee118b042ae1baacab9baa33871c`. This records acceptance of Milestone 4.5 at the Build checkpoint. Stage 5 — Test awaits developer direction.
+
 ## Approach
 
 The implementation reuses the bounded FastAPI request path, graph policy, residual allocator, Laravel result validator and Impact Studio graph and evidence components. Recovery uses a frozen synthetic catalogue, a tenant-scoped idempotency key and lease, a separate immutable candidate result, and strict response verification. Saved comparisons suppress numerical columns for incompatible runs. Assessment derives a leader or tie on a user-selected measure.

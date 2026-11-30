@@ -1,5 +1,7 @@
 # Milestone 4.5 · Decision comparison and explainable impact intelligence
 
+The developer approved the locally verified milestone on 30 November 2026 at implementation commit `adcbf78`. [Decision log](../../evidence/HUMAN_DECISIONS.md)
+
 Milestone 4.5 combines the approved Nexus Recovery deliverable with independently saved decision comparisons. Impact Studio continues to own scenario authoring. The Decision comparison view reads the same immutable run results and shows the baseline once.
 
 ## Demonstration
