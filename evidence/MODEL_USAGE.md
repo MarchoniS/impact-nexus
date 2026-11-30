@@ -17,5 +17,6 @@
 | [013](sessions/013-milestone-4-3-nexus-engine.md) | Codex desktop | Pending developer confirmation | Pending developer confirmation | Developer accepted the recommendation of GPT‑6.2 Astra at High for mathematical correctness and GPT‑6.2 Sol at Medium for routine integration. Actual selection and any deviation remain unverified. |
 
 | [014](sessions/014-milestone-4-4-impact-studio.md) | Codex desktop | Pending developer confirmation | Pending developer confirmation | Recommendation was GPT‑6.2 Sol at Medium for routine UI and GPT‑6.2 Astra at High for graph and causal integration. The developer replied “ok do it.” |
+| [015](sessions/015-milestone-4-4-acceptance-audit.md) | Codex desktop | GPT‑6 family reported by the runtime. Displayed variant pending developer confirmation. | Pending developer confirmation | GPT‑6.2 Sol at High recommended for the combined source, data integrity and browser audit. |
 
 Record the displayed model and effort once confirmed. Recommend lower effort for routine editing, medium for standard implementation and high for architecture, simulation, difficult debugging or security review. Record the rationale for extra-high effort when used.

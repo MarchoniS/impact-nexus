@@ -18,6 +18,7 @@ This pack records work performed during the ImpactNexus competition project. Dat
 - [012 — Nexus Graph dark-mode verification](sessions/012-nexus-graph-dark-mode.md)
 - [013 — Milestone 4.3 Nexus Engine](sessions/013-milestone-4-3-nexus-engine.md)
 - [014 — Milestone 4.4 Impact Studio](sessions/014-milestone-4-4-impact-studio.md)
+- [015 — Milestone 4.4 final acceptance audit](sessions/015-milestone-4-4-acceptance-audit.md)
 - [Model usage](MODEL_USAGE.md)
 - [Capability usage](CAPABILITY_USAGE.md)
 - [Human decisions](HUMAN_DECISIONS.md)

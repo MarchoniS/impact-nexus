@@ -1,0 +1,169 @@
+{
+  "auditDate": "2026-11-30",
+  "baseline": "23e4c6be89ea1d84b64d9ccdaea7a1f19e3b4716",
+  "browser": "Microsoft Edge 158.0.4370.45",
+  "services": {
+    "postgresql": "18.0",
+    "engine": "0.1.0",
+    "schema": "1.0"
+  },
+  "trackedWorkflowWithAdditionalChecks": {
+    "result": "passed",
+    "timings": {
+      "initial_graph_ms": 1435,
+      "teacher_result_ms_after_submit_release": 9555,
+      "filter_ms": 86,
+      "causal_highlight_ms": 236,
+      "infrastructure_result_ms": 2038,
+      "history_reopen_ms": 898,
+      "multiple_events_ms": 1471,
+      "twenty_event_result_ms": 1489
+    },
+    "contrast": {
+      "dark": {
+        "panelText": 15.25923318691815,
+        "subduedText": 10.727442015634189,
+        "inputText": 17.103975676880832,
+        "inputBorder": 3.346834013875376,
+        "graphNodeText": 15.25923318691815,
+        "graphNodeBorder": 3.751444575665684,
+        "graphEdge": 8.955192687305324,
+        "chart": 10.766506437368184,
+        "focus": 10.766506437368184
+      },
+      "light": {
+        "panelText": 19.79814571052481,
+        "subduedText": 7.577663953533317,
+        "inputText": 18.922492167830423,
+        "inputBorder": 4.758842787868666,
+        "graphNodeText": 21,
+        "graphNodeBorder": 4.548363604249587,
+        "graphEdge": 4.26932769694405,
+        "chart": 5.473250081210842,
+        "focus": 3.7442568195065666
+      }
+    },
+    "observations": {
+      "persistedTeacherPool": {
+        "unit": "periods-per-week",
+        "horizonDays": 7,
+        "required": 32,
+        "baselineAllocated": 32,
+        "outcomeAllocated": 29,
+        "uncovered": 3
+      },
+      "persistedSnapshot": {
+        "entities": 41,
+        "relationships": 41
+      },
+      "determinism": "Two real runs with distinct IDs on the original snapshot have equal input and result hashes and identical material results, even after a live graph edit.",
+      "responsiveWidths": {
+        "320": 320,
+        "390": 390,
+        "768": 768,
+        "1024": 1024,
+        "1280": 1280,
+        "1680": 1680
+      },
+      "largerResult": "20 direct \u00b7 2 indirect",
+      "failure": "Failed status, actionable guidance, no outcome metrics",
+      "missingMetrics": "Operational outcomes visible, capacity absence explained",
+      "teacher": {
+        "required": 32,
+        "baselineAllocated": 32,
+        "outcomeAllocated": 29,
+        "shortage": 3,
+        "coverage": "90.63%"
+      },
+      "redundancy": {
+        "primary": "unavailable",
+        "backup": "running",
+        "rule": "ANY satisfied",
+        "portal": "running"
+      },
+      "multiEvent": {
+        "primary": "unavailable",
+        "backup": "unavailable",
+        "portal": "unavailable"
+      }
+    }
+  },
+  "teacherComparisonViewportProbe": {
+    "measurements": [
+      {
+        "viewport": 320,
+        "documentScrollWidth": 320,
+        "panelRight": 749,
+        "mainRight": 320,
+        "mainOverflowX": "clip",
+        "outcomeRight": 612,
+        "changeRight": 732,
+        "tableScrollWidth": 699,
+        "tableClientWidth": 699,
+        "tableScrollLeftAfterAttempt": 0
+      },
+      {
+        "viewport": 390,
+        "documentScrollWidth": 390,
+        "panelRight": 749,
+        "mainRight": 390,
+        "mainOverflowX": "clip",
+        "outcomeRight": 612,
+        "changeRight": 732,
+        "tableScrollWidth": 699,
+        "tableClientWidth": 699,
+        "tableScrollLeftAfterAttempt": 0
+      },
+      {
+        "viewport": 768,
+        "documentScrollWidth": 768,
+        "panelRight": 1005,
+        "mainRight": 768,
+        "mainOverflowX": "clip",
+        "outcomeRight": 868,
+        "changeRight": 988,
+        "tableScrollWidth": 699,
+        "tableClientWidth": 699,
+        "tableScrollLeftAfterAttempt": 0
+      },
+      {
+        "viewport": 1024,
+        "documentScrollWidth": 1024,
+        "panelRight": 519,
+        "mainRight": 1024,
+        "mainOverflowX": "clip",
+        "outcomeRight": 482,
+        "changeRight": 532,
+        "tableScrollWidth": 235,
+        "tableClientWidth": 205,
+        "tableScrollLeftAfterAttempt": 30
+      },
+      {
+        "viewport": 1280,
+        "documentScrollWidth": 1280,
+        "panelRight": 1256,
+        "mainRight": 1280,
+        "mainOverflowX": "clip",
+        "outcomeRight": 1188,
+        "changeRight": 1239,
+        "tableScrollWidth": 257,
+        "tableClientWidth": 257,
+        "tableScrollLeftAfterAttempt": 0
+      },
+      {
+        "viewport": 1680,
+        "documentScrollWidth": 1680,
+        "panelRight": 1656,
+        "mainRight": 1680,
+        "mainOverflowX": "clip",
+        "outcomeRight": 1574,
+        "changeRight": 1639,
+        "tableScrollWidth": 381,
+        "tableClientWidth": 381,
+        "tableScrollLeftAfterAttempt": 0
+      }
+    ],
+    "pageErrors": []
+  },
+  "approvalRecommendation": "Hold acceptance pending correction of responsive comparison clipping and re-verification."
+}
