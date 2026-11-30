@@ -1,0 +1,735 @@
+{
+  "result": "passed",
+  "timings": {
+    "initial_graph_ms": 892,
+    "teacher_result_ms_after_submit_release": 1371,
+    "filter_ms": 49,
+    "causal_highlight_ms": 146,
+    "infrastructure_result_ms": 1470,
+    "history_reopen_ms": 905,
+    "multiple_events_ms": 1437,
+    "twenty_event_result_ms": 1455
+  },
+  "contrast": {
+    "dark": {
+      "panelText": 15.25923318691815,
+      "subduedText": 10.727442015634189,
+      "inputText": 17.103975676880832,
+      "inputBorder": 3.346834013875376,
+      "graphNodeText": 15.25923318691815,
+      "graphNodeBorder": 3.751444575665684,
+      "graphEdge": 6.9626547485416275,
+      "chart": 10.766506437368184,
+      "focus": 10.766506437368184
+    },
+    "light": {
+      "panelText": 19.79814571052481,
+      "subduedText": 7.577663953533317,
+      "inputText": 18.922492167830423,
+      "inputBorder": 4.758842787868666,
+      "graphNodeText": 21,
+      "graphNodeBorder": 4.548363604249587,
+      "graphEdge": 4.548363604249587,
+      "chart": 5.473250081210842,
+      "focus": 3.7442568195065666
+    }
+  },
+  "observations": {
+    "unauthenticatedDashboardRedirected": true,
+    "keyboardOpenedGraphList": true,
+    "largerResult": "20 direct · 2 indirect",
+    "failure": "Failed status, actionable guidance, no outcome metrics",
+    "missingMetrics": "Operational outcomes visible, capacity absence explained",
+    "decisionComparison": {
+      "recoveries": [
+        3,
+        0
+      ],
+      "costMinor": [
+        2000,
+        15000
+      ],
+      "confirmedBudgetFailure": true,
+      "incompatibleRunExcluded": true,
+      "contrast": {
+        "light": {
+          "heading": 19.79814571052481,
+          "columnHeader": 6.950512321325264,
+          "tableBody": 19.79814571052481
+        },
+        "dark": {
+          "heading": 15.25923318691815,
+          "columnHeader": 8.566686529786928,
+          "tableBody": 15.25923318691815
+        }
+      }
+    },
+    "confirmedLogoutProtectionAndSignIn": true,
+    "teacher": {
+      "required": 32,
+      "baselineAllocated": 32,
+      "outcomeAllocated": 29,
+      "shortage": 3,
+      "coverage": "90.63%"
+    },
+    "redundancy": {
+      "primary": "unavailable",
+      "backup": "running",
+      "rule": "ANY satisfied",
+      "portal": "running"
+    },
+    "multiEvent": {
+      "primary": "unavailable",
+      "backup": "unavailable",
+      "portal": "unavailable"
+    }
+  },
+  "scans": [
+    {
+      "name": "Guest sign-in",
+      "version": "4.10.3",
+      "passedRules": 26,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "name": "Registration",
+      "version": "4.10.3",
+      "passedRules": 23,
+      "incomplete": [],
+      "violations": []
+    },
+    {
+      "name": "Empty organisations",
+      "version": "4.10.3",
+      "passedRules": 26,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": null,
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=axeAPI",
+          "nodes": []
+        }
+      ],
+      "violations": []
+    },
+    {
+      "name": "Nexus Graph map",
+      "version": "4.10.3",
+      "passedRules": 24,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "help": "Elements must only use permitted ARIA attributes",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/aria-prohibited-attr?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".nexus-graph-map"
+              ],
+              "failureSummary": "Fix all of the following:\n  aria-label attribute is not well supported on a div with no valid role attribute."
+            },
+            {
+              "target": [
+                ".react-flow__controls"
+              ],
+              "failureSummary": "Fix all of the following:\n  aria-label attribute is not well supported on a div with no valid role attribute."
+            }
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": null,
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=axeAPI",
+          "nodes": []
+        }
+      ],
+      "violations": []
+    },
+    {
+      "name": "Nexus Graph structured list",
+      "version": "4.10.3",
+      "passedRules": 23,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": null,
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=axeAPI",
+          "nodes": []
+        }
+      ],
+      "violations": []
+    },
+    {
+      "name": "Impact Studio ready in dark mode",
+      "version": "4.10.3",
+      "passedRules": 27,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "help": "Elements must only use permitted ARIA attributes",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/aria-prohibited-attr?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".nexus-graph-map"
+              ],
+              "failureSummary": "Fix all of the following:\n  aria-label attribute is not well supported on a div with no valid role attribute."
+            },
+            {
+              "target": [
+                ".react-flow__controls"
+              ],
+              "failureSummary": "Fix all of the following:\n  aria-label attribute is not well supported on a div with no valid role attribute."
+            }
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": null,
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=axeAPI",
+          "nodes": []
+        }
+      ],
+      "violations": []
+    },
+    {
+      "name": "Completed teacher shortage in light mode",
+      "version": "4.10.3",
+      "passedRules": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "help": "Elements must only use permitted ARIA attributes",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/aria-prohibited-attr?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".nexus-graph-map"
+              ],
+              "failureSummary": "Fix all of the following:\n  aria-label attribute is not well supported on a div with no valid role attribute."
+            },
+            {
+              "target": [
+                ".react-flow__controls"
+              ],
+              "failureSummary": "Fix all of the following:\n  aria-label attribute is not well supported on a div with no valid role attribute."
+            }
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": null,
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=axeAPI",
+          "nodes": []
+        }
+      ],
+      "violations": []
+    },
+    {
+      "name": "Unavailable engine feedback",
+      "version": "4.10.3",
+      "passedRules": 30,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "help": "Elements must only use permitted ARIA attributes",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/aria-prohibited-attr?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".nexus-graph-map"
+              ],
+              "failureSummary": "Fix all of the following:\n  aria-label attribute is not well supported on a div with no valid role attribute."
+            },
+            {
+              "target": [
+                ".react-flow__controls"
+              ],
+              "failureSummary": "Fix all of the following:\n  aria-label attribute is not well supported on a div with no valid role attribute."
+            }
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": null,
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=axeAPI",
+          "nodes": []
+        }
+      ],
+      "violations": []
+    },
+    {
+      "name": "Saved decision and recovery tables in dark mode",
+      "version": "4.10.3",
+      "passedRules": 29,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": null,
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=axeAPI",
+          "nodes": []
+        }
+      ],
+      "violations": []
+    },
+    {
+      "name": "Saved decision comparison at 390 CSS px",
+      "version": "4.10.3",
+      "passedRules": 32,
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "help": "Elements must only use permitted ARIA attributes",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/aria-prohibited-attr?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".nexus-graph-map"
+              ],
+              "failureSummary": "Fix all of the following:\n  aria-label attribute is not well supported on a div with no valid role attribute."
+            },
+            {
+              "target": [
+                ".react-flow__controls"
+              ],
+              "failureSummary": "Fix all of the following:\n  aria-label attribute is not well supported on a div with no valid role attribute."
+            }
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "section[aria-labelledby=\"outcomes-heading\"] > .rounded-lg.overflow-x-auto[role=\"region\"] > table > tbody > tr:nth-child(1) > .max-w-36.min-w-28.lg\\:max-w-none"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements"
+            },
+            {
+              "target": [
+                "section[aria-labelledby=\"outcomes-heading\"] > .rounded-lg.overflow-x-auto[role=\"region\"] > table > tbody > tr:nth-child(2) > .max-w-36.min-w-28.lg\\:max-w-none"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements"
+            },
+            {
+              "target": [
+                "section[aria-labelledby=\"outcomes-heading\"] > .rounded-lg.overflow-x-auto[role=\"region\"] > table > tbody > tr:nth-child(5) > .max-w-36.min-w-28.lg\\:max-w-none"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements"
+            },
+            {
+              "target": [
+                "section[aria-labelledby=\"recovery-heading\"] > .rounded-lg.overflow-x-auto[role=\"region\"] > table > tbody > tr:nth-child(1) > .p-3:nth-child(4)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "tbody > tr:nth-child(1) > .p-3:nth-child(5)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "tr:nth-child(2) > .p-3:nth-child(5)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+            },
+            {
+              "target": [
+                "tr:nth-child(3) > .p-3:nth-child(5)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+            },
+            {
+              "target": [
+                "tr:nth-child(4) > .p-3:nth-child(5)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+            },
+            {
+              "target": [
+                "section[aria-labelledby=\"recovery-heading\"] > .rounded-lg.overflow-x-auto[role=\"region\"] > table > tbody > tr:nth-child(5) > .p-3:nth-child(4)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "tr:nth-child(5) > .p-3:nth-child(5)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "svg:nth-child(4) > .react-flow__edge.react-flow__edge-smoothstep[aria-label=\"supply · Partially satisfied\"] > .react-flow__edge-textwrapper[visibility=\"visible\"] > text"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "svg:nth-child(7) > .react-flow__edge.react-flow__edge-smoothstep[aria-label=\"requires · Satisfied\"] > .react-flow__edge-textwrapper[visibility=\"visible\"] > text"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "svg:nth-child(9) > .react-flow__edge.react-flow__edge-smoothstep[aria-label=\"supply · Partially satisfied\"] > .react-flow__edge-textwrapper[visibility=\"visible\"] > text"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "svg:nth-child(14) > .react-flow__edge.react-flow__edge-smoothstep[aria-label=\"supply · Partially satisfied\"] > .react-flow__edge-textwrapper[visibility=\"visible\"] > text"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "svg:nth-child(31) > .react-flow__edge.react-flow__edge-smoothstep[aria-label=\"requires · Satisfied\"] > .react-flow__edge-textwrapper[visibility=\"visible\"] > text"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "svg:nth-child(36) > .react-flow__edge.react-flow__edge-smoothstep[aria-label=\"supply · Partially satisfied\"] > .react-flow__edge-textwrapper[visibility=\"visible\"] > text"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "svg:nth-child(37) > .react-flow__edge.react-flow__edge-smoothstep[aria-label=\"requires · Satisfied\"] > .react-flow__edge-textwrapper[visibility=\"visible\"] > text"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "svg:nth-child(38) > .react-flow__edge.react-flow__edge-smoothstep[aria-label=\"requires · Satisfied\"] > .react-flow__edge-textwrapper[visibility=\"visible\"] > text"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "svg:nth-child(40) > .react-flow__edge.react-flow__edge-smoothstep[aria-label=\"supply · Partially satisfied\"] > .react-flow__edge-textwrapper[visibility=\"visible\"] > text"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(1) > strong"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(1) > .gap-1.capitalize.justify-center"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(1) > .block"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "div[aria-label=\"Birch, running, Unchanged\"] > strong"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "div[aria-label=\"Birch, running, Unchanged\"] > .gap-1.capitalize.justify-center"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "div[aria-label=\"Birch, running, Unchanged\"] > .block"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "div[aria-label=\"Cedar, running, Unchanged\"] > strong"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "div[aria-label=\"Cedar, running, Unchanged\"] > .gap-1.capitalize.justify-center"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "div[aria-label=\"Cedar, running, Unchanged\"] > .block"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "div[aria-label=\"Spruce, unavailable, Unchanged\"] > strong"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "div[aria-label=\"Spruce, unavailable, Unchanged\"] > .gap-1.capitalize.justify-center"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "div[aria-label=\"Spruce, unavailable, Unchanged\"] > .block"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(7) > strong"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(7) > .gap-1.capitalize.justify-center"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(7) > .block"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(10) > .gap-1.capitalize.justify-center"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "div[aria-label=\"STEM, running, Unchanged\"] > .gap-1.capitalize.justify-center"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "div[aria-label=\"STEM, running, Unchanged\"] > .block"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(14) > strong"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(14) > .gap-1.capitalize.justify-center"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(14) > .block"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "div[aria-label=\"Humanities, running, Unchanged\"] > strong"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "div[aria-label=\"Humanities, running, Unchanged\"] > .gap-1.capitalize.justify-center"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                "div[aria-label=\"Humanities, running, Unchanged\"] > .block"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(19) > strong"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(19) > .gap-1.capitalize.justify-center"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(19) > .block"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(20) > strong"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(22) > strong"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(22) > .gap-1.capitalize.justify-center"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(22) > .block"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(23) > .gap-1.capitalize.justify-center"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(23) > .block"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(24) > strong"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(24) > .gap-1.capitalize.justify-center"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(24) > .block"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(25) > strong"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(25) > .gap-1.capitalize.justify-center"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(25) > .block"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(26) > strong"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(26) > .gap-1.capitalize.justify-center"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(26) > .block"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(27) > strong"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(31) > strong"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(32) > strong"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(32) > .gap-1.capitalize.justify-center"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".react-flow__node.react-flow__node-default.studio-node:nth-child(32) > .block"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            }
+          ]
+        }
+      ],
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "a[target=\"_blank\"]"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #999999, background color: #fcfdfe, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

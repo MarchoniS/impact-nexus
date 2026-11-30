@@ -1,0 +1,282 @@
+{
+  "baseline": "296b27f",
+  "platform": "Windows 11 Home Single Language",
+  "cpu": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+  "logicalCpus": 8,
+  "ramBytes": 16993144832,
+  "browser": "158.0.4370.45",
+  "environment": "Windows native loopback; no container CPU/RAM limit",
+  "paceMs": 6250,
+  "fixtures": [
+    {
+      "name": "standard",
+      "entities": 41,
+      "relationships": 41,
+      "groups": 17,
+      "firstVisit": {
+        "graphMs": 980,
+        "resultMs": 7094,
+        "engineMs": 10
+      },
+      "graph": {
+        "n": 20,
+        "min": 648,
+        "median": 863.5,
+        "p95": 1212,
+        "max": 1229
+      },
+      "result": {
+        "n": 20,
+        "min": 1382,
+        "median": 1429.5,
+        "p95": 2014,
+        "max": 2975
+      },
+      "engine": {
+        "n": 20,
+        "min": 2,
+        "median": 2,
+        "p95": 4,
+        "max": 4
+      },
+      "warm": [
+        {
+          "graphMs": 867,
+          "resultMs": 1459,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 700,
+          "resultMs": 1382,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 883,
+          "resultMs": 1416,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 815,
+          "resultMs": 2014,
+          "engineMs": 4
+        },
+        {
+          "graphMs": 1229,
+          "resultMs": 1398,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 648,
+          "resultMs": 1475,
+          "engineMs": 3
+        },
+        {
+          "graphMs": 860,
+          "resultMs": 1413,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 815,
+          "resultMs": 1444,
+          "engineMs": 3
+        },
+        {
+          "graphMs": 916,
+          "resultMs": 1401,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 836,
+          "resultMs": 2975,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 1035,
+          "resultMs": 1422,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 983,
+          "resultMs": 1402,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 944,
+          "resultMs": 1470,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 812,
+          "resultMs": 1395,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 750,
+          "resultMs": 1987,
+          "engineMs": 4
+        },
+        {
+          "graphMs": 1212,
+          "resultMs": 1931,
+          "engineMs": 4
+        },
+        {
+          "graphMs": 965,
+          "resultMs": 1433,
+          "engineMs": 3
+        },
+        {
+          "graphMs": 1163,
+          "resultMs": 1914,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 800,
+          "resultMs": 1426,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 831,
+          "resultMs": 1402,
+          "engineMs": 2
+        }
+      ],
+      "failures": 0
+    },
+    {
+      "name": "stretch",
+      "entities": 205,
+      "relationships": 205,
+      "groups": 85,
+      "firstVisit": {
+        "graphMs": 837,
+        "resultMs": 2581,
+        "engineMs": 14
+      },
+      "graph": {
+        "n": 20,
+        "min": 820,
+        "median": 1084,
+        "p95": 2033,
+        "max": 2602
+      },
+      "result": {
+        "n": 20,
+        "min": 1403,
+        "median": 1965,
+        "p95": 5341,
+        "max": 7673
+      },
+      "engine": {
+        "n": 20,
+        "min": 10,
+        "median": 16,
+        "p95": 46,
+        "max": 50
+      },
+      "warm": [
+        {
+          "graphMs": 879,
+          "resultMs": 1594,
+          "engineMs": 19
+        },
+        {
+          "graphMs": 876,
+          "resultMs": 1444,
+          "engineMs": 10
+        },
+        {
+          "graphMs": 887,
+          "resultMs": 1433,
+          "engineMs": 16
+        },
+        {
+          "graphMs": 861,
+          "resultMs": 1403,
+          "engineMs": 10
+        },
+        {
+          "graphMs": 913,
+          "resultMs": 1957,
+          "engineMs": 16
+        },
+        {
+          "graphMs": 1246,
+          "resultMs": 2488,
+          "engineMs": 18
+        },
+        {
+          "graphMs": 1310,
+          "resultMs": 2532,
+          "engineMs": 15
+        },
+        {
+          "graphMs": 2033,
+          "resultMs": 2624,
+          "engineMs": 22
+        },
+        {
+          "graphMs": 1854,
+          "resultMs": 1960,
+          "engineMs": 11
+        },
+        {
+          "graphMs": 1680,
+          "resultMs": 2462,
+          "engineMs": 13
+        },
+        {
+          "graphMs": 1027,
+          "resultMs": 1447,
+          "engineMs": 10
+        },
+        {
+          "graphMs": 904,
+          "resultMs": 1438,
+          "engineMs": 11
+        },
+        {
+          "graphMs": 836,
+          "resultMs": 1963,
+          "engineMs": 12
+        },
+        {
+          "graphMs": 1279,
+          "resultMs": 2458,
+          "engineMs": 17
+        },
+        {
+          "graphMs": 820,
+          "resultMs": 2015,
+          "engineMs": 16
+        },
+        {
+          "graphMs": 1141,
+          "resultMs": 7673,
+          "engineMs": 46
+        },
+        {
+          "graphMs": 2602,
+          "resultMs": 5341,
+          "engineMs": 50
+        },
+        {
+          "graphMs": 1930,
+          "resultMs": 2214,
+          "engineMs": 20
+        },
+        {
+          "graphMs": 1161,
+          "resultMs": 1967,
+          "engineMs": 22
+        },
+        {
+          "graphMs": 1002,
+          "resultMs": 1492,
+          "engineMs": 17
+        }
+      ],
+      "failures": 0
+    }
+  ]
+}

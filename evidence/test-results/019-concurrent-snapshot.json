@@ -1,0 +1,9 @@
+{
+    "baseline": "296b27f",
+    "operation": "competing PostgreSQL transactions using GraphStore and SnapshotStore",
+    "originalRevision": 2,
+    "capturedRevision": 3,
+    "waitAndCaptureMs": 808,
+    "bothCommittedLabelsPresent": true,
+    "mixedRevisionObserved": false
+}

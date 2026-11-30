@@ -1,0 +1,12 @@
+{
+  "guestRedirect": "/login",
+  "foreignIntendedDestinationAfterRegistration": 404,
+  "authenticatedOtherOwnerStatus": 404,
+  "authenticatedPostWithoutCsrfStatus": 419,
+  "session": {
+    "httpOnly": true,
+    "sameSite": "Lax",
+    "secure": false
+  },
+  "productionCookieVerified": false
+}

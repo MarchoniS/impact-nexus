@@ -2,6 +2,8 @@
 
 **30 November 2026 · Audit baseline `7a8a322`.**
 
+The developer accepted the audited Build at `296b27f` on 30 November 2026 and authorised M6. [Decision log](../../evidence/HUMAN_DECISIONS.md)
+
 ## Executive summary
 
 **Decision C · Mandatory Build milestones are complete and ready for human acceptance.** The audit covered the approved roadmap through M5 and found one recovery defect. A catalogue standby with no eligible allocation edge had been accepted as a paid option despite supplying no class. The corrected engine rejects it before evaluation, and a regression test covers the exact case. The comparison now labels gross recovery, displaced shortage and net recovery separately. The next lifecycle stage is **Stage 5 — Test, M6**, subject to developer approval. [Original roadmap](../02-plan/ROADMAP.md) · [Implementation blueprint](../03-design/IMPLEMENTATION_BLUEPRINT.md) · [Milestone 4.5 review](MILESTONE_4_5_REVIEW.md)

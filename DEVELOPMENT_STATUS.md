@@ -4,8 +4,8 @@
 
 | Item | Status |
 | --- | --- |
-| Lifecycle stage | Stage 4 — Build readiness audited on 30 November 2026 and awaiting final developer acceptance |
-| Authorised work | The developer approved the Milestone 4.5 implementation and evidence at `adcbf78`. |
+| Lifecycle stage | Stage 5 — Test, M6 evidence ready for developer review |
+| Authorised work | The developer accepted audited Build commit `296b27f` and authorised M6. |
 | Stage 3 approval | The developer approved the design package subject to completeness, verified at the [Design checkpoint](docs/03-design/STAGE_REVIEW.md). [Build brief](evidence/sessions/008-original-prompt.txt). Local commit `fe29225` records the approved design. |
 | Stage 1 approval | Developer approved the finalised findings and project direction in the [approval brief](evidence/sessions/005-original-prompt.txt). Local commit `ff0e95f` records the approved discovery. |
 | Discovery work | Nine [Stage 1 deliverables](docs/01-understand/README.md), including expanded alternatives research, assumptions and a [review checkpoint](docs/01-understand/STAGE_REVIEW.md). |
@@ -27,4 +27,5 @@
 | Impact Studio acceptance audit | Core workflows, saved three-period shortage, deterministic replay and automated checks verified. The responsive comparison was corrected and rechecked at 320, 390 and 768 CSS px. [Review and re-verification](docs/04-build/MILESTONE_4_4_REVIEW.md) · [Session 016](evidence/sessions/016-impact-studio-responsive-prerequisite.md). |
 | Decision comparison and Nexus Recovery | Locally verified both synthetic recovery options, saved comparisons on matching snapshots, causal evidence and priority assessment. [Implementation and demo](docs/04-build/DECISION_COMPARISON_IMPLEMENTATION.md) · [Session 017](evidence/sessions/017-milestone-4-5-decision-comparison.md). |
 | Build readiness | All mandatory Build milestones through M5 are ready for acceptance. The audit corrected catalogue standby eligibility and verified both recovery alternatives, displacement and replay. [Build readiness review](docs/04-build/BUILD_READINESS_REVIEW.md) · [Session 018](evidence/sessions/018-build-readiness-audit.md). |
-| Next checkpoint | Final developer acceptance of the audited Build and explicit direction to begin Stage 5 — Test, M6. |
+| Test evidence | Independent fixture results matched the Design ledger and the concurrent snapshot captured a consistent revision. The local Edge audit found a 2.79:1 attribution contrast ratio at 390 CSS px. The standard native result p95 was 2,014 ms against a provisional 2,000 ms budget. [M6 checkpoint](docs/05-test/STAGE_REVIEW.md) · [Session 019](evidence/sessions/019-stage-5-test.md). |
+| Next checkpoint | Developer review of M6 evidence before Stage 6 — Review. |
