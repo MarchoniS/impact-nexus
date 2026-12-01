@@ -7,7 +7,7 @@ services:
       APP_NAME: ImpactNexus
       APP_ENV: local
       APP_DEBUG: 'false'
-      APP_URL: http://127.0.0.1:8000
+      APP_URL: http://127.0.0.1:${COMPOSE_HTTP_PORT:-8000}
       APP_KEY: ${COMPOSE_APP_KEY:?Generate a local Laravel application key}
       DB_CONNECTION: pgsql
       DB_HOST: db
@@ -30,7 +30,7 @@ services:
         condition: service_completed_successfully
       engine:
         condition: service_healthy
-    ports: ['127.0.0.1:8000:8000']
+    ports: ['127.0.0.1:${COMPOSE_HTTP_PORT:-8000}:8000']
     networks: [web, database, engine]
 
   migrate:

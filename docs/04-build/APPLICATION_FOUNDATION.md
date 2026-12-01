@@ -33,6 +33,8 @@ Open [ImpactNexus](http://127.0.0.1:8000), create an account, and create a works
 
 `docker compose --env-file .env.compose down` stops the stack and retains data. The database role initializer runs when the volume is first created. Rotate credentials on a retained volume by altering each database role and updating its environment value together.
 
+If another application uses port 8000, add `COMPOSE_HTTP_PORT=18450` to the ignored `.env.compose` and open the app on that port. Compose also uses the selected port in Laravel’s application URL. The [M8 release runbook](../07-deploy/LOCAL_RELEASE.md) covers a clean smoke test, backup and rollback.
+
 ## Start without Docker
 
 1. Use PHP 8.4, Composer 2, Node 22, Python 3.12 or 3.13, and PostgreSQL 18. In an isolated development cluster, create `impact_nexus` and provision the two restricted login roles using the SQL in [the role initializer](../../docker/postgres/10-roles.sh). Set both role passwords through the initializer's process environment variables.
