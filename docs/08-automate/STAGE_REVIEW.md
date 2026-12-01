@@ -2,6 +2,8 @@
 
 **1 December 2026 · Local CI verification.** The developer replied “next step” to the M8 decision request. This session interpreted that direction as approval to proceed with local verification automation. [M8 evidence](../07-deploy/STAGE_REVIEW.md) · [M9 scope](../02-plan/ROADMAP.md)
 
+The later detailed M8 brief restored the M8 approval gate. This page keeps the results observed in the earlier M9 session. Further workflow and submission work waits for the [M8 completion decision](../07-deploy/STAGE_REVIEW.md#documentation-evidence-and-approval).
+
 ## Workflow
 
 The verification workflow runs on a push, a pull request, or manual dispatch. The jobs use Ubuntu 24.04 and repository read permissions. Actions are pinned to release commits, checkout persistence is disabled, and the workflow requires no repository secrets. [Workflow](../../.github/workflows/verification.yml) · [GitHub secure use reference](https://docs.github.com/en/actions/reference/security/secure-use)

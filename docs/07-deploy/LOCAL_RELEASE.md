@@ -2,7 +2,15 @@
 
 ## Build and start a clean release
 
-Use a fresh checkout at the release SHA and a working Docker Engine with Compose. Generate a fresh, ignored `.env.compose` using the [foundation instructions](../04-build/APPLICATION_FOUNDATION.md#start-with-docker-compose). Keep the values private and preserve the original `COMPOSE_APP_KEY` when restoring data from an existing deployment. Set `COMPOSE_HTTP_PORT=18450` in `.env.compose` if another application uses port 8000.
+Use Git, Docker Engine with Compose and Python 3.12 or newer for the environment generator. The first build needs registry access for the pinned base images and dependencies. Obtain the approved repository URL and release SHA, set them as `$repositoryUrl` and `$releaseSha`, then prepare a fresh checkout.
+
+```powershell
+git clone $repositoryUrl impact-nexus
+Set-Location impact-nexus
+git checkout $releaseSha
+```
+
+Generate a fresh, ignored `.env.compose` using the [foundation instructions](../04-build/APPLICATION_FOUNDATION.md#start-with-docker-compose). Keep the values private and preserve the original `COMPOSE_APP_KEY` when restoring data from an existing deployment. Set `COMPOSE_HTTP_PORT=18450` in `.env.compose` if another application uses port 8000.
 
 Use a project name that has never been used on the test host. Compose gives it a new database volume. Set `$envFile` and `$project` once in the shell and use the same values for the lifecycle of that stack.
 
@@ -28,6 +36,19 @@ Require the database and private engine to be healthy, the migrator to exit with
 5. Repeat the [browser workflow](../04-build/IMPACT_STUDIO_IMPLEMENTATION.md#repeat-the-browser-checks) with `STUDIO_BASE_URL` set to the Compose loopback URL. Recheck the [standard and five-region timing fixtures](../05-test/STAGE_REVIEW.md#performance-method) with one first visit and 20 warm repetitions each. Record the checked-out SHA, image and dependency versions, Docker host resources, and browser version. Use the measured result and engine timings to decide whether request profiling is needed.
 
 The loopback profile uses local HTTP settings. Check TLS and secure session cookies separately on an approved hosted target before public access. [Deployment decision](../adr/ADR-011-deployment.md)
+
+## Normal stop, restart and troubleshooting
+
+Use the original project name and environment file so Compose finds the same database volume.
+
+```powershell
+docker compose -p $project --env-file $envFile stop
+docker compose -p $project --env-file $envFile up -d --no-build
+docker compose -p $project --env-file $envFile ps --all
+docker compose -p $project --env-file $envFile run --rm --no-deps migrate
+```
+
+After restart, reopen a saved run and its recovery options. The final command should report that there is nothing to migrate on a current database. For a startup failure, check `docker version`, verify the loopback port is free, and inspect the service status and short logs. The migrator waits for PostgreSQL health and the web container waits for the migrator and engine. Use the documented synthetic seed action after sign-in. The seed is a demo action, and service startup does not populate workspaces.
 
 ## Backup and recover
 

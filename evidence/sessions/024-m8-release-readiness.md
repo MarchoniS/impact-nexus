@@ -1,0 +1,22 @@
+# Session 024 · Detailed M8 release readiness verification
+
+- **Date** · 1 December 2026
+- **Interface** · Codex desktop on Windows
+- **Starting point** · Clean `master` at `71d9e5a`. The developer approved M7 candidate `eee02cb` for Docker verification and explicitly retained the minimap, live screen-reader and full keyboard-only limitations. The verified container source was the existing clean export of `2fb8c0d`.
+- **Model and reasoning effort** · The brief recommended GPT‑6.2 at High. The runtime identifies the GPT‑6 family. The exact displayed variant and selected effort could not be verified. High is appropriate for correlating container privileges, network and authentication behavior, isolated database changes, and browser evidence across the release stack.
+- **Scope** · Supplement the existing M8 evidence and return to its human approval gate. The developer authorised local Docker verification. The model and product behavior remain at the reviewed release source.
+
+## Work and verification
+
+| Command or action | Observed result |
+| --- | --- |
+| Docker version, configuration and isolated `compose up -d --build` | Reused Docker Desktop 4.101.0, Engine 29.10.1 and Compose 5.8.1. Earlier `build --pull --no-cache` and clean asset compilation are in [Session 022](022-stage-7-docker-release.md). This turn built with the available cache and brought up a fresh synthetic volume in a separate project on port 18454. Both dependencies became healthy and migrations exited successfully. |
+| Edge smoke extended from `tests/browser/impact-studio.cjs` | Passed the teacher shortage, recoveries, immutable snapshot after a live rename, infrastructure scenario, stored causal evidence and 390 px comparison. The Backup server was activated with Enter in the structured graph list and its inspector opened. [Browser receipt](../test-results/024-m8-restart-browser.json) · [Screenshot](../screenshots/024-backup-server-mobile-list.png) |
+| `compose restart db engine web`, `compose stop`, `compose up -d --no-build`, `compose run --rm --no-deps migrate` | Browser reopened the same shortage and both recoveries after each restart. Counts and ordered row fingerprints were unchanged across seven tables, including snapshots, results and recovery plans. The migration rerun reported there was nothing to migrate. The temporary project's volume was retained. |
+| `composer install`, `php vendor/bin/pint --test`, `php vendor/bin/phpstan analyse --memory-limit=512M --no-progress`, `php vendor/bin/phpunit` | Disposable PHP container derived from the web release image, with locked development dependencies and a separate PostgreSQL database. Pint and PHPStan passed. PHPUnit passed 53 tests and 628 assertions. |
+| `pip install -r requirements-test.lock`, `python -m pip check` and `python -m pytest -q -p no:cacheprovider` | The disposable container used the release's pinned Python base image. Dependency consistency passed and all 24 tests passed. |
+| `npm run build`, `npm run types:check`, `npm run check` | The native frontend build, types, lint and formatting passed. The build retained the existing React compiler directive warning. The clean Docker production build and asset checks are recorded separately. |
+| `docker inspect`, image file and extension checks, internal health probe, and service log comparison | Effective UID, debug, key presence, app asset and extension, private networking and engine token behavior checked. The unauthenticated and authenticated internal health requests returned 401 and 200. Comparison found none of the five configured secret values in the collected service logs. [Container security receipt](../test-results/024-m8-container-security.json) |
+| `composer audit --locked --no-interaction` and `npm audit --package-lock-only` | Both reported no advisories. Python's consistency check covered dependency requirements. Python advisories and operating-system image CVEs were outside the tools exercised. |
+
+The original build’s default port was occupied and the Compose host-port override resolved the conflict. The supplemental Windows `docker top` formatting probe could not find its PID field. Reading the database container’s `/proc/1/status` and process name verified PostgreSQL’s effective identity directly. The isolated supplemental stack was stopped and the original Docker login still returned 200 on port 18450. All changes in this session are documentation and evidence. [Completion report](../../docs/07-deploy/STAGE_REVIEW.md)

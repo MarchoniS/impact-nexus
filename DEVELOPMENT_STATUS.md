@@ -4,8 +4,8 @@
 
 | Item | Status |
 | --- | --- |
-| Lifecycle stage | Stage 8 — Automate, M9 local verification ready for developer review |
-| Authorised work | The developer requested the next step after M8. The session proceeded with local CI configuration and checks. |
+| Lifecycle stage | Stage 7 — Deploy, M8 detailed verification passed and awaiting human approval |
+| Authorised work | The developer approved the M7 candidate `eee02cb` for local Docker verification under the detailed M8 brief and explicitly retained the three accessibility limitations. |
 | Stage 3 approval | The developer approved the design package subject to completeness, verified at the [Design checkpoint](docs/03-design/STAGE_REVIEW.md). [Build brief](evidence/sessions/008-original-prompt.txt). Local commit `fe29225` records the approved design. |
 | Stage 1 approval | Developer approved the finalised findings and project direction in the [approval brief](evidence/sessions/005-original-prompt.txt). Local commit `ff0e95f` records the approved discovery. |
 | Discovery work | Nine [Stage 1 deliverables](docs/01-understand/README.md), including expanded alternatives research, assumptions and a [review checkpoint](docs/01-understand/STAGE_REVIEW.md). |
@@ -31,5 +31,6 @@
 | Review findings | Confirmed weak attribution contrast, reviewed graph naming and manual accessibility coverage, and ranked native tail latency for measurement on the Docker reference stack. [M7 checkpoint](docs/06-review/STAGE_REVIEW.md) · [Session 020](evidence/sessions/020-stage-6-review.md). |
 | Approved fixes | Shipped locally in the shared graph. The attribution measured 17.85:1 in light mode and 15.26:1 in dark mode at 390 CSS px. Edge exposed the named graph group, the keyboard checks passed and the saved recovery outcomes held. The mobile minimap overlap and live screen-reader walkthrough remain open. [Regression evidence](evidence/sessions/021-stage-6-accessibility-fixes.md). |
 | Local Docker release | Clean images built from `2fb8c0d`. Compose started on loopback port 18450, completed migrations, and served the keyless demo. The benchmark measured standard result p95 at 305 ms. A restore into a fresh volume matched the source. [M8 evidence](docs/07-deploy/STAGE_REVIEW.md) · [Runbook](docs/07-deploy/LOCAL_RELEASE.md). |
-| Verification automation | The workflow, quality suites, evidence checks and Docker smoke passed local verification. Hosted GitHub execution remains open. [M9 checkpoint](docs/08-automate/STAGE_REVIEW.md) · [Session 023](evidence/sessions/023-stage-8-automation.md). |
-| Next checkpoint | Developer approval of M9 evidence and submission preparation. A GitHub target and separate publication approval are required for a hosted run. |
+| Supplemental Docker checks | Both containerized suites passed. Saved records survived restart and repeat migration, and the Backup server remained accessible through the mobile graph list. [Session 024](evidence/sessions/024-m8-release-readiness.md). |
+| Verification automation | Earlier local M9 checks are recorded. Further automation is paused at the M8 approval gate. Hosted GitHub execution remains open. [M9 checkpoint](docs/08-automate/STAGE_REVIEW.md). |
+| Next checkpoint | Developer approval of the detailed M8 evidence before resuming M9 — Automate. |

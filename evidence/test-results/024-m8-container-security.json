@@ -1,0 +1,52 @@
+{
+  "web": {
+    "privileged": false,
+    "imageCredentialSettingPresent": false,
+    "configuredImageUser": "www-data",
+    "hostPublishCount": 1,
+    "networks": [
+      "impact-nexus-m8-review_database",
+      "impact-nexus-m8-review_engine",
+      "impact-nexus-m8-review_web"
+    ],
+    "runtimeUid": 33,
+    "buildAssetsAndExtensionsVerified": true,
+    "runtimeConfiguration": {
+      "appDebug": false,
+      "appKeyPresent": true,
+      "secureCookieSetting": false
+    }
+  },
+  "engine": {
+    "privileged": false,
+    "imageCredentialSettingPresent": false,
+    "configuredImageUser": "engine",
+    "hostPublishCount": 0,
+    "networks": [
+      "impact-nexus-m8-review_engine"
+    ],
+    "runtimeUid": 999,
+    "imageArtifactsAndPipConsistencyVerified": true,
+    "runtimeDatabaseSettingsPresent": false
+  },
+  "db": {
+    "privileged": false,
+    "imageCredentialSettingPresent": false,
+    "configuredImageUser": null,
+    "hostPublishCount": 0,
+    "networks": [
+      "impact-nexus-m8-review_database"
+    ],
+    "postgresProcessUsesUnprivilegedAccount": true
+  },
+  "logCredentialCheck": "No exact matches for the five configured secret values in the isolated stack service logs.",
+  "internalHealth": {
+    "withToken": 200,
+    "withoutToken": 401
+  },
+  "packageAdvisories": {
+    "npmLockfile": "Zero vulnerabilities reported",
+    "composerLocked": "No advisories reported",
+    "python": "Dependency consistency check passed"
+  }
+}
