@@ -8,6 +8,7 @@ const { chromium } = require(
 );
 const base = process.env.STUDIO_BASE_URL || 'http://127.0.0.1:8000';
 const captures = process.env.STUDIO_SCREENSHOTS;
+const axePath = process.env.STUDIO_AXE_PATH;
 const errors = [];
 const timings = {};
 const observations = {};
@@ -68,13 +69,17 @@ async function createSchool(page) {
     return page.url();
 }
 
-async function contrast(page, compare = false) {
-    return page.evaluate((compare) => {
+async function contrast(page, surface = 'studio') {
+    return page.evaluate((surface) => {
         const ctx = document
             .createElement('canvas')
             .getContext('2d', { willReadFrequently: true });
-        function luminance(color) {
+        function luminance(color, backdrop) {
             ctx.clearRect(0, 0, 1, 1);
+            if (backdrop) {
+                ctx.fillStyle = backdrop;
+                ctx.fillRect(0, 0, 1, 1);
+            }
             ctx.fillStyle = color;
             ctx.fillRect(0, 0, 1, 1);
             const rgb = [...ctx.getImageData(0, 0, 1, 1).data]
@@ -87,12 +92,21 @@ async function contrast(page, compare = false) {
                 });
             return rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722;
         }
-        function ratio(first, second) {
+        function ratio(first, second, backdrop) {
             const a = luminance(first);
-            const b = luminance(second);
+            const b = luminance(second, backdrop);
             return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
         }
-        if (compare) {
+        if (surface === 'graph-attribution') {
+            const map = document.querySelector('.nexus-graph-map');
+            const link = map.querySelector('.react-flow__attribution a');
+            return ratio(
+                getComputedStyle(link).color,
+                getComputedStyle(link.parentElement).backgroundColor,
+                getComputedStyle(map).backgroundColor,
+            );
+        }
+        if (surface === 'comparison') {
             const heading = document.querySelector('#outcomes-heading');
             const panel = getComputedStyle(heading.closest('section'));
             const header = getComputedStyle(heading.parentElement.querySelector('thead'));
@@ -138,7 +152,41 @@ async function contrast(page, compare = false) {
             chart: ratio(chart.backgroundColor, panel.backgroundColor),
             focus: ratio(focus, panel.backgroundColor),
         };
-    }, compare);
+    }, surface);
+}
+
+async function verifyGraphAccessibility(page) {
+    const map = page.locator('.nexus-graph-map');
+    const attribution = map.getByRole('link', { name: 'React Flow attribution' });
+    await attribution.waitFor();
+    const ratio = await contrast(page, 'graph-attribution');
+    assert.ok(ratio >= 4.5, `Graph attribution contrast: ${ratio.toFixed(2)}:1`);
+
+    const group = page.getByRole('group', { name: 'Directed dependency map' });
+    assert.equal(await group.count(), 1, 'The graph is exposed as a named group');
+    const accessibility = await page.context().newCDPSession(page);
+    try {
+        const { nodes } = await accessibility.send('Accessibility.getFullAXTree');
+        for (const [role, name] of [
+            ['group', 'Directed dependency map'],
+            ['button', 'Zoom In'],
+            ['link', 'React Flow attribution'],
+        ]) {
+            assert.ok(nodes.some((node) => !node.ignored &&
+                node.role?.value === role && node.name?.value === name),
+            `Edge exposes ${role} ${name} to assistive technology`);
+        }
+    } finally {
+        await accessibility.detach();
+    }
+    await page.keyboard.press('Tab');
+    await attribution.focus();
+    assert.equal(await attribution.evaluate((link) => {
+        const style = getComputedStyle(link);
+        return link.matches(':focus-visible') && style.outlineStyle === 'solid' &&
+            Number.parseFloat(style.outlineWidth) >= 2;
+    }), true, 'The attribution link has a visible keyboard focus outline');
+    return Number(ratio.toFixed(2));
 }
 
 async function verifyDecisionComparison(page, teacherUrl) {
@@ -149,10 +197,10 @@ async function verifyDecisionComparison(page, teacherUrl) {
     const recovery = page.getByRole('region', { name: 'Nexus Recovery' });
     const recoveryTable = recovery.getByRole('region', { name: 'Baseline, scenario and recoveries' });
     await recovery.getByLabel('Catalogue action').selectOption({ label: 'Reserve Birch for Science' });
-    await recovery.getByRole('button', { name: 'Evaluate recovery' }).click();
+    await recovery.getByRole('button', { name: 'Evaluate recovery' }).press('Enter');
     await recovery.getByText('Reserve Birch for Science · feasible', { exact: true }).waitFor();
     await recovery.getByLabel('Catalogue action').selectOption({ label: 'Activate Spruce' });
-    await recovery.getByRole('button', { name: 'Evaluate recovery' }).click();
+    await recovery.getByRole('button', { name: 'Evaluate recovery' }).press('Enter');
     await recovery.getByText('Activate Spruce · feasible', { exact: true }).waitFor();
     const recovered = await recoveryTable.getByRole('row').filter({ hasText: 'Uncovered' }).getByRole('cell').allTextContents();
     assert.deepEqual(recovered, ['0', '3', '0', '3']);
@@ -185,6 +233,8 @@ async function verifyDecisionComparison(page, teacherUrl) {
     await builder.getByRole('button', { name: 'Duplicate scenario' }).waitFor();
     await page.goto(teacherUrl);
     await page.getByRole('link', { name: 'Compare decisions' }).click();
+    await recovery.getByText('Reserve Birch for Science · feasible', { exact: true }).waitFor();
+    await recovery.getByText('Activate Spruce · feasible', { exact: true }).waitFor();
     await saved.getByRole('checkbox', { name: /^Alternative teacher decision/ }).check();
     await saved.getByRole('checkbox', { name: /^Primary server failure/ }).first().check();
     await saved.getByRole('button', { name: 'Compare selected runs' }).click();
@@ -193,22 +243,48 @@ async function verifyDecisionComparison(page, teacherUrl) {
     await saved.getByText('Different comparison basis', { exact: true }).waitFor();
     assert.equal(await outcomes.getByRole('columnheader', { name: 'Primary server failure' }).count(), 0);
     await outcomes.getByRole('rowheader', { name: 'Direct impacts', exact: true }).waitFor();
-    const lightContrast = await contrast(page, true);
+    const lightContrast = await contrast(page, 'comparison');
     await page.emulateMedia({ colorScheme: 'dark' });
     await page.waitForFunction(() => document.documentElement.classList.contains('dark'));
-    const darkContrast = await contrast(page, true);
+    const darkContrast = await contrast(page, 'comparison');
     for (const ratio of [...Object.values(lightContrast), ...Object.values(darkContrast)]) {
         assert.ok(ratio >= 4.5, `Decision comparison text contrast: ${ratio}`);
     }
     await outcomes.getByRole('heading', { name: 'Common baseline and outcomes' }).scrollIntoViewIfNeeded();
     await capture(page, 'decision-comparison');
     const evidence = page.getByRole('region', { name: 'Impact evidence' });
-    await evidence.getByText(/^Teacher shortage · 1 direct/).click();
-    await evidence.getByRole('button', { name: 'Mathematics · degraded', exact: true }).click();
+    await evidence.getByText(/^Teacher shortage · 1 direct/).press('Enter');
+    await evidence.getByRole('button', { name: 'Mathematics · degraded', exact: true }).press('Enter');
     await evidence.getByRole('button', { name: 'Highlight causal path 1' }).waitFor();
     await capture(page, 'decision-evidence');
-    await page.emulateMedia({ colorScheme: 'light' });
     await page.setViewportSize({ width: 390, height: 844 });
+    observations.graphAccessibility.mobileDecisionDark = await verifyGraphAccessibility(page);
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.waitForFunction(() => !document.documentElement.classList.contains('dark'));
+    observations.graphAccessibility.mobileDecisionLight = await verifyGraphAccessibility(page);
+    if (axePath) {
+        await page.addScriptTag({ path: axePath });
+        const scan = await page.evaluate(async () => {
+            const { testEngine, violations, incomplete } = await window.axe.run(document, {
+                runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'],
+            });
+            return {
+                version: testEngine.version,
+                violations: violations.map(({ id, nodes }) => ({ id, targets: nodes.map(({ target }) => target) })),
+                ariaReview: incomplete.find(({ id }) => id === 'aria-prohibited-attr')?.nodes.map(({ target }) => target) ?? [],
+                contrastReviewCount: incomplete.find(({ id }) => id === 'color-contrast')?.nodes.length ?? 0,
+            };
+        });
+        assert.ok(!scan.violations.some(({ id }) => id === 'color-contrast'), JSON.stringify(scan.violations));
+        assert.ok(!scan.ariaReview.some((target) => target.includes('.nexus-graph-map')));
+        observations.graphAccessibility.mobileAxe = scan;
+    }
+    if (captures) {
+        await page.locator('.nexus-graph-map').screenshot({
+            path: path.join(captures, 'mobile-evidence-graph.png'),
+            animations: 'disabled',
+        });
+    }
     assert.equal(await outcomes.evaluate((section) => {
         const wrapper = section.querySelector('table').parentElement;
         wrapper.scrollLeft = wrapper.scrollWidth;
@@ -241,6 +317,16 @@ async function verifyDecisionComparison(page, teacherUrl) {
         page.on('pageerror', (error) => errors.push(error.message));
         page.setDefaultTimeout(20000);
         const graphUrl = await createSchool(page);
+        observations.graphAccessibility = { nexusGraphDark: await verifyGraphAccessibility(page) };
+        const map = page.getByRole('group', { name: 'Directed dependency map' });
+        const viewport = map.locator('.react-flow__viewport');
+        const transform = await viewport.evaluate((element) => element.style.transform);
+        await map.getByRole('button', { name: /zoom in/i }).press('Enter');
+        await page.waitForFunction((previous) =>
+            document.querySelector('.react-flow__viewport').style.transform !== previous, transform);
+        await page.getByRole('button', { name: 'Structured list', exact: true }).press('Enter');
+        await page.getByRole('button', { name: 'Alder', exact: true }).waitFor();
+        observations.graphAccessibility.keyboardZoomAndStructuredList = true;
         await actAndMeasure(
             page,
             'initial_graph_ms',
@@ -264,6 +350,7 @@ async function verifyDecisionComparison(page, teacherUrl) {
             name: 'Simulation history',
         });
         assert.equal(await page.locator('.studio-node').count(), 41);
+        observations.graphAccessibility.studioDark = await verifyGraphAccessibility(page);
         await capture(page, 'workspace-dark');
 
         await builder

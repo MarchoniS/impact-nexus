@@ -24,6 +24,7 @@ This pack records work performed during the ImpactNexus competition project. Dat
 - [018 — Nexus Recovery acceptance and Build readiness audit](sessions/018-build-readiness-audit.md)
 - [019 — Stage 5 Test evidence](sessions/019-stage-5-test.md)
 - [020 — Stage 6 review and fix proposal](sessions/020-stage-6-review.md)
+- [021 — Approved graph accessibility fixes](sessions/021-stage-6-accessibility-fixes.md)
 - [Model usage](MODEL_USAGE.md)
 - [Capability usage](CAPABILITY_USAGE.md)
 - [Human decisions](HUMAN_DECISIONS.md)

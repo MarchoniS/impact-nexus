@@ -4,8 +4,8 @@
 
 | Item | Status |
 | --- | --- |
-| Lifecycle stage | Stage 6 — Review, M7 findings ready for fix approval |
-| Authorised work | The developer accepted M6 evidence commit `5486368` and authorised Review. |
+| Lifecycle stage | Stage 6 — Review, M7 fixes verified and ready for developer review |
+| Authorised work | The developer accepted M6 evidence commit `5486368`, authorised Review and approved the scoped graph accessibility fixes from `bcc3f40`. |
 | Stage 3 approval | The developer approved the design package subject to completeness, verified at the [Design checkpoint](docs/03-design/STAGE_REVIEW.md). [Build brief](evidence/sessions/008-original-prompt.txt). Local commit `fe29225` records the approved design. |
 | Stage 1 approval | Developer approved the finalised findings and project direction in the [approval brief](evidence/sessions/005-original-prompt.txt). Local commit `ff0e95f` records the approved discovery. |
 | Discovery work | Nine [Stage 1 deliverables](docs/01-understand/README.md), including expanded alternatives research, assumptions and a [review checkpoint](docs/01-understand/STAGE_REVIEW.md). |
@@ -29,4 +29,5 @@
 | Build readiness | All mandatory Build milestones through M5 are ready for acceptance. The audit corrected catalogue standby eligibility and verified both recovery alternatives, displacement and replay. [Build readiness review](docs/04-build/BUILD_READINESS_REVIEW.md) · [Session 018](evidence/sessions/018-build-readiness-audit.md). |
 | Test evidence | Independent fixture results matched the Design ledger and the concurrent snapshot captured a consistent revision. The local Edge audit found a 2.79:1 attribution contrast ratio at 390 CSS px. The standard native result p95 was 2,014 ms against a provisional 2,000 ms budget. [M6 checkpoint](docs/05-test/STAGE_REVIEW.md) · [Session 019](evidence/sessions/019-stage-5-test.md). |
 | Review findings | Confirmed weak attribution contrast, reviewed graph naming and manual accessibility coverage, and ranked native tail latency for measurement on the Docker reference stack. [M7 checkpoint](docs/06-review/STAGE_REVIEW.md) · [Session 020](evidence/sessions/020-stage-6-review.md). |
-| Next checkpoint | Developer approval of the scoped M7 fixes before implementation and post-fix regressions. |
+| Approved fixes | Shipped locally in the shared graph. The attribution measured 17.85:1 in light mode and 15.26:1 in dark mode at 390 CSS px. Edge exposed the named graph group, the keyboard checks passed and the saved recovery outcomes held. The mobile minimap overlap and live screen-reader walkthrough remain open. [Regression evidence](evidence/sessions/021-stage-6-accessibility-fixes.md). |
+| Next checkpoint | Developer decision on release-candidate acceptance and the open accessibility checks before M8. |

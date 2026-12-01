@@ -1,6 +1,6 @@
 # Stage 6 — Review · Milestone M7
 
-**1 December 2026 · Fix approval pending.** The developer accepted M6 evidence at `5486368` and authorised Review. The reviewed application baseline is `296b27f`. [M6 evidence](../05-test/STAGE_REVIEW.md) · [Approved roadmap](../02-plan/ROADMAP.md)
+**1 December 2026 · Scoped fixes approved.** The developer accepted M6 evidence at `5486368`, authorised Review and approved the two proposed accessibility changes in `bcc3f40`. The application baseline before the fixes was `296b27f`. [M6 evidence](../05-test/STAGE_REVIEW.md) · [Approved roadmap](../02-plan/ROADMAP.md)
 
 ## Ranked findings
 
@@ -16,8 +16,12 @@ P2 is a focused correction before release-candidate approval. P3 calls for furth
 
 **AC-NFR-REL-001 and production transport remain open.** Compose 5.8.0 accepted the configuration on 1 December. The `ps` check could not connect to the local `docker_engine` pipe. M8 needs a Docker-capable host for a clean build, migrations, private-engine health, and the seed-to-recovery workflow with AI disabled. The current Compose binds the web service to loopback with local HTTP settings. A public deployment also needs separate HTTPS and secure-session verification. [Compose configuration](../../compose.yaml#L8) · [Release acceptance criteria](../02-plan/ACCEPTANCE_CRITERIA.md) · [M6 local security receipt](../../evidence/test-results/019-local-tenant-isolation.json)
 
-## Approval and regression plan
+## Approved changes and regression results
 
-The M6 numerical, regression and tenant results support retaining the current simulation baseline. Approve M7-01 and the app-owned wrapper change and manual checks in M7-02. Carry M7-03 and the Docker prerequisite to the M8 reference-host run. Report any additional verified accessibility defect before expanding the patch.
+The developer approved M7-01 and the app-owned wrapper change and verification for M7-02. The shared graph now uses a theme foreground and opaque theme card background for the attribution. Its named group retains the existing graph label. Edge exposed the group, zoom control and attribution link in its accessibility tree. Keyboard checks activated zoom, opened the structured list, submitted both recovery options and opened saved decision evidence. The attribution showed its focus outline. Both recovery options were still present after reopening the saved shortage comparison. [Browser receipt](../../evidence/test-results/021-m7-browser.json)
 
-After approval, rerun frontend build, types, lint and format checks. Repeat the browser demo, the contrast checks and the keyboard and screen-reader walkthrough. Recheck the saved shortage and both recovery options through history and comparison. Bring the regression results back for release-candidate approval before M8. [Session 020](../../evidence/sessions/020-stage-6-review.md)
+At 390 CSS px the decision graph attribution measured **17.85:1 in light mode** and **15.26:1 in dark mode**. Nexus Graph and Impact Studio each measured 15.26:1 in dark mode. Axe-core 4.10.3 reported zero violations on the tested mobile comparison. It retained a manual-review item for the dependency-generated controls container and 64 contrast items for manual review. The captured mobile map shows the minimap covering part of the **Backup server** node at the initial fit. Treat that overlap as a follow-up finding. Live screen-reader speech and a complete keyboard-only walkthrough remain unverified. [Mobile graph screenshot](../../evidence/screenshots/021-mobile-evidence-graph.png)
+
+Frontend build, types, lint and formatting passed. Laravel passed 53 tests and 628 assertions, and Python passed 24 tests. The browser verified the three-period shortage, the ₹20 reservation that shifts one period from Mathematics to Science, and the ₹150 substitute that restores all three periods. The production build retained its existing React compiler directive warning. [Session 021](../../evidence/sessions/021-stage-6-accessibility-fixes.md)
+
+**Decision requested** · Review the verified fixes and the open accessibility checks. Approve the release candidate before M8. Carry the timing repeat and clean Docker startup to the M8 reference host. [Original findings and approval request](../../evidence/sessions/020-stage-6-review.md)

@@ -167,6 +167,19 @@
     border-color: #64748b;
 }
 
+.nexus-graph-map .react-flow__attribution {
+    --xy-attribution-background-color: var(--card);
+}
+
+.nexus-graph-map .react-flow__attribution a {
+    color: var(--foreground);
+}
+
+.nexus-graph-map .react-flow__attribution a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 0;
+}
+
 .nexus-graph-map .studio-node:focus-visible,
 .impact-studio :is(input, select, textarea, a, button, summary):focus-visible {
     outline: 2px solid var(--ring);

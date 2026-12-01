@@ -244,6 +244,7 @@ export default function NexusGraphCanvas({
     return (
         <div
             className={`nexus-graph-map overflow-hidden rounded-xl border bg-background ${expanded ? 'h-full' : evidence ? 'h-[34rem]' : 'h-[30rem]'}`}
+            role="group"
             aria-label="Directed dependency map"
             data-theme={resolvedAppearance}
         >

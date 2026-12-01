@@ -38,4 +38,4 @@ $env:STUDIO_SCREENSHOTS = "$PWD/.local/studio-44"
 node tests/browser/impact-studio.cjs
 ```
 
-The optional `STUDIO_FAILURE_BASE_URL` points to a second local instance using the same development data and an unreachable engine URL. It exercises the failed-run screen while the main instance remains available. Use the foundation guide’s test database for the Laravel suite.
+The optional `STUDIO_AXE_PATH` points to a local `axe.min.js` for the mobile decision comparison scan. The optional `STUDIO_FAILURE_BASE_URL` points to a second local instance using the same development data and an unreachable engine URL. It exercises the failed-run screen while the main instance remains available. Use the foundation guide’s test database for the Laravel suite.
