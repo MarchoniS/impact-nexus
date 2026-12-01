@@ -21,5 +21,6 @@
 | 2026-11-30 | Approved the implemented and locally verified Milestone 4.5 at `adcbf78`. | [Session 017 approval](sessions/017-milestone-4-5-decision-comparison.md#developer-approval) |
 | 2026-11-30 | Requested the final Build and roadmap audit. Authorised fixes for confirmed existing acceptance defects and directed Codex to stop at the human decision gate before any next-stage work. | [Session 018](sessions/018-build-readiness-audit.md) |
 | 2026-11-30 | Accepted audited Build commit `296b27f` and authorised Stage 5 — Test, M6. | [Session 019](sessions/019-stage-5-test.md) |
+| 2026-12-01 | Accepted M6 evidence commit `5486368` and authorised Stage 6 — Review, M7. | [Session 020](sessions/020-stage-6-review.md) |
 
 Pending inputs include the exact deadline and workshop materials, actual remaining hours and actual Codex settings.
