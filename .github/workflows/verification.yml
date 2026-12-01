@@ -51,6 +51,7 @@ jobs:
         run: |
           composer validate --strict
           composer install --no-interaction --prefer-dist
+          php artisan key:generate
           php artisan key:generate --env=testing
           npm ci --no-audit --no-fund
           npm run build
@@ -78,6 +79,11 @@ jobs:
           python -m pytest -q
       - name: Validate repository documentation and evidence
         run: python .github/scripts/check-evidence.py
+      - name: Validate workflow and smoke script
+        run: |
+          validator='rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667'
+          docker run --rm --network none --volume "$GITHUB_WORKSPACE/.github:/repo/.github:ro" --workdir /repo "$validator" .github/workflows/verification.yml
+          docker run --rm --network none --volume "$GITHUB_WORKSPACE/.github:/repo/.github:ro" --workdir /repo --entrypoint shellcheck "$validator" .github/scripts/compose-smoke.sh
 
   release-smoke:
     name: Keyless Docker browser smoke
