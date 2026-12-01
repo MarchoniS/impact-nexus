@@ -1,0 +1,291 @@
+{
+  "baseline": "2fb8c0d",
+  "platform": "Windows 11 Home Single Language",
+  "cpu": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+  "logicalCpus": 8,
+  "ramBytes": 16993144832,
+  "browser": "158.0.4370.45",
+  "environment": "Docker Desktop Linux containers on Windows WSL 2, Edge on the Windows host",
+  "docker": {
+    "dockerDesktop": "4.101.0",
+    "serverVersion": "29.10.1",
+    "composeVersion": "5.8.1",
+    "operatingSystem": "Docker Desktop",
+    "kernel": "6.6.114.1-microsoft-standard-WSL2",
+    "cpus": 8,
+    "memoryBytes": 8233521152
+  },
+  "paceMs": 6250,
+  "fixtures": [
+    {
+      "name": "standard",
+      "entities": 41,
+      "relationships": 41,
+      "groups": 17,
+      "firstVisit": {
+        "graphMs": 420,
+        "resultMs": 343,
+        "engineMs": 2
+      },
+      "graph": {
+        "n": 20,
+        "min": 250,
+        "median": 283,
+        "p95": 333,
+        "max": 433
+      },
+      "result": {
+        "n": 20,
+        "min": 250,
+        "median": 274.5,
+        "p95": 305,
+        "max": 376
+      },
+      "engine": {
+        "n": 20,
+        "min": 2,
+        "median": 2,
+        "p95": 3,
+        "max": 3
+      },
+      "warm": [
+        {
+          "graphMs": 283,
+          "resultMs": 266,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 333,
+          "resultMs": 261,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 250,
+          "resultMs": 250,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 267,
+          "resultMs": 290,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 269,
+          "resultMs": 272,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 317,
+          "resultMs": 281,
+          "engineMs": 3
+        },
+        {
+          "graphMs": 283,
+          "resultMs": 267,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 283,
+          "resultMs": 287,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 269,
+          "resultMs": 302,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 332,
+          "resultMs": 276,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 283,
+          "resultMs": 284,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 316,
+          "resultMs": 376,
+          "engineMs": 3
+        },
+        {
+          "graphMs": 433,
+          "resultMs": 305,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 266,
+          "resultMs": 293,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 300,
+          "resultMs": 273,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 301,
+          "resultMs": 261,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 299,
+          "resultMs": 270,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 266,
+          "resultMs": 267,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 265,
+          "resultMs": 265,
+          "engineMs": 2
+        },
+        {
+          "graphMs": 267,
+          "resultMs": 282,
+          "engineMs": 2
+        }
+      ],
+      "failures": 0
+    },
+    {
+      "name": "stretch",
+      "entities": 205,
+      "relationships": 205,
+      "groups": 85,
+      "firstVisit": {
+        "graphMs": 470,
+        "resultMs": 1069,
+        "engineMs": 13
+      },
+      "graph": {
+        "n": 20,
+        "min": 362,
+        "median": 480,
+        "p95": 561,
+        "max": 614
+      },
+      "result": {
+        "n": 20,
+        "min": 550,
+        "median": 912.5,
+        "p95": 939,
+        "max": 959
+      },
+      "engine": {
+        "n": 20,
+        "min": 10,
+        "median": 13,
+        "p95": 62,
+        "max": 195
+      },
+      "warm": [
+        {
+          "graphMs": 500,
+          "resultMs": 902,
+          "engineMs": 24
+        },
+        {
+          "graphMs": 513,
+          "resultMs": 898,
+          "engineMs": 25
+        },
+        {
+          "graphMs": 529,
+          "resultMs": 916,
+          "engineMs": 195
+        },
+        {
+          "graphMs": 364,
+          "resultMs": 926,
+          "engineMs": 12
+        },
+        {
+          "graphMs": 479,
+          "resultMs": 552,
+          "engineMs": 12
+        },
+        {
+          "graphMs": 362,
+          "resultMs": 901,
+          "engineMs": 17
+        },
+        {
+          "graphMs": 494,
+          "resultMs": 927,
+          "engineMs": 18
+        },
+        {
+          "graphMs": 614,
+          "resultMs": 916,
+          "engineMs": 34
+        },
+        {
+          "graphMs": 372,
+          "resultMs": 926,
+          "engineMs": 20
+        },
+        {
+          "graphMs": 480,
+          "resultMs": 910,
+          "engineMs": 10
+        },
+        {
+          "graphMs": 496,
+          "resultMs": 959,
+          "engineMs": 13
+        },
+        {
+          "graphMs": 480,
+          "resultMs": 939,
+          "engineMs": 11
+        },
+        {
+          "graphMs": 529,
+          "resultMs": 895,
+          "engineMs": 13
+        },
+        {
+          "graphMs": 531,
+          "resultMs": 922,
+          "engineMs": 12
+        },
+        {
+          "graphMs": 447,
+          "resultMs": 915,
+          "engineMs": 13
+        },
+        {
+          "graphMs": 460,
+          "resultMs": 553,
+          "engineMs": 12
+        },
+        {
+          "graphMs": 395,
+          "resultMs": 550,
+          "engineMs": 11
+        },
+        {
+          "graphMs": 412,
+          "resultMs": 901,
+          "engineMs": 62
+        },
+        {
+          "graphMs": 561,
+          "resultMs": 550,
+          "engineMs": 12
+        },
+        {
+          "graphMs": 390,
+          "resultMs": 932,
+          "engineMs": 12
+        }
+      ],
+      "failures": 0
+    }
+  ]
+}

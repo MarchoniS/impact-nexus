@@ -1,0 +1,12 @@
+{
+  "result": "passed",
+  "database": "isolated synthetic Compose database",
+  "customArchiveBytes": 563840,
+  "restoredToDifferentVolume": true,
+  "sourceAndRestoredCountsMatched": true,
+  "sourceAndRestoredRecordContentsMatched": true,
+  "organizations": 4,
+  "snapshots": 5,
+  "simulationResults": 48,
+  "recoveryPlans": 3
+}

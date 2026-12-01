@@ -24,4 +24,4 @@ At 390 CSS px the decision graph attribution measured **17.85:1 in light mode** 
 
 Frontend build, types, lint and formatting passed. Laravel passed 53 tests and 628 assertions, and Python passed 24 tests. The browser verified the three-period shortage, the ₹20 reservation that shifts one period from Mathematics to Science, and the ₹150 substitute that restores all three periods. The production build retained its existing React compiler directive warning. [Session 021](../../evidence/sessions/021-stage-6-accessibility-fixes.md)
 
-**Decision requested** · Review the verified fixes and the open accessibility checks. Approve the release candidate before M8. Carry the timing repeat and clean Docker startup to the M8 reference host. [Original findings and approval request](../../evidence/sessions/020-stage-6-review.md)
+**Decision** · On 1 December 2026 the developer accepted release candidate `eee02cb` for M8 Docker verification with the outstanding accessibility checks documented. The timing repeat and clean Docker startup moved to the M8 reference host. [Local release runbook](../07-deploy/LOCAL_RELEASE.md)

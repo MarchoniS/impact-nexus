@@ -4,8 +4,8 @@
 
 | Item | Status |
 | --- | --- |
-| Lifecycle stage | Stage 6 — Review, M7 fixes verified and ready for developer review |
-| Authorised work | The developer accepted M6 evidence commit `5486368`, authorised Review and approved the scoped graph accessibility fixes from `bcc3f40`. |
+| Lifecycle stage | Stage 7 — Deploy, M8 local release evidence ready for developer review |
+| Authorised work | The developer accepted release candidate `eee02cb` for local Docker verification and approved installing Docker Desktop. |
 | Stage 3 approval | The developer approved the design package subject to completeness, verified at the [Design checkpoint](docs/03-design/STAGE_REVIEW.md). [Build brief](evidence/sessions/008-original-prompt.txt). Local commit `fe29225` records the approved design. |
 | Stage 1 approval | Developer approved the finalised findings and project direction in the [approval brief](evidence/sessions/005-original-prompt.txt). Local commit `ff0e95f` records the approved discovery. |
 | Discovery work | Nine [Stage 1 deliverables](docs/01-understand/README.md), including expanded alternatives research, assumptions and a [review checkpoint](docs/01-understand/STAGE_REVIEW.md). |
@@ -15,7 +15,7 @@
 | Planning deliverables | [SRS](docs/02-plan/SRS.md), [MVP scope](docs/02-plan/MVP_SCOPE.md), stories, modules, backlog, roadmap, risks, acceptance criteria, [traceability](docs/02-plan/REQUIREMENTS_TRACEABILITY.md), test plan, demo, Codex usage plan and [review checkpoint](docs/02-plan/STAGE_REVIEW.md). |
 | Design deliverables | [Architecture](docs/03-design/ARCHITECTURE.md), [schema and ERD](docs/03-design/DATABASE_SCHEMA.md), engine and contracts, [fixture](docs/03-design/DEMO_DATA_DESIGN.md), UI/UX, defensive controls, test strategy, repository blueprint and [review checkpoint with ADRs](docs/03-design/STAGE_REVIEW.md). |
 | Verification and evidence | [Session 008](evidence/sessions/008-milestone-4-1-foundation.md) records 35 Laravel tests, seven engine tests on two Python runtimes, frontend checks, browser and live health checks. Local foundation commit `eb44c16`. Actual model and effort are pending confirmation. |
-| Local startup | [Startup guide](docs/04-build/APPLICATION_FOUNDATION.md) and [environment verification](docs/04-build/ENVIRONMENT_VERIFICATION.md). Native startup passed. Compose configuration passed and container startup awaits a Docker engine. |
+| Local startup | Both the native preview and clean Docker Compose stack passed local startup. For the Docker instance, open [ImpactNexus on port 18450](http://127.0.0.1:18450/login) or see the [release runbook](docs/07-deploy/LOCAL_RELEASE.md). |
 | Local PHP | Portable PHP 8.4.28 is available on this workstation in the Git-ignored project runtime folder. Composer and the Laravel 13 server extensions were checked. See [session 007](evidence/sessions/007-local-php-runtime.md). |
 | Stage 2 approval | Developer approved the verified planning package in the [Design brief](evidence/sessions/006-original-prompt.txt). Local commit `53c687a` records the approved Plan. |
 | Competition audit | [Session 009](evidence/sessions/009-competition-alignment-audit.md) independently rechecked the native foundation. Public GitHub evidence and the runnable submission are open. No remote is configured. |
@@ -30,4 +30,5 @@
 | Test evidence | Independent fixture results matched the Design ledger and the concurrent snapshot captured a consistent revision. The local Edge audit found a 2.79:1 attribution contrast ratio at 390 CSS px. The standard native result p95 was 2,014 ms against a provisional 2,000 ms budget. [M6 checkpoint](docs/05-test/STAGE_REVIEW.md) · [Session 019](evidence/sessions/019-stage-5-test.md). |
 | Review findings | Confirmed weak attribution contrast, reviewed graph naming and manual accessibility coverage, and ranked native tail latency for measurement on the Docker reference stack. [M7 checkpoint](docs/06-review/STAGE_REVIEW.md) · [Session 020](evidence/sessions/020-stage-6-review.md). |
 | Approved fixes | Shipped locally in the shared graph. The attribution measured 17.85:1 in light mode and 15.26:1 in dark mode at 390 CSS px. Edge exposed the named graph group, the keyboard checks passed and the saved recovery outcomes held. The mobile minimap overlap and live screen-reader walkthrough remain open. [Regression evidence](evidence/sessions/021-stage-6-accessibility-fixes.md). |
-| Next checkpoint | Developer decision on release-candidate acceptance and the open accessibility checks before M8. |
+| Local Docker release | Clean images built from `2fb8c0d`. Compose started on loopback port 18450, completed migrations, and served the keyless demo. The benchmark measured standard result p95 at 305 ms. A restore into a fresh volume matched the source. [M8 evidence](docs/07-deploy/STAGE_REVIEW.md) · [Runbook](docs/07-deploy/LOCAL_RELEASE.md). |
+| Next checkpoint | Developer approval of M8 evidence before M9 — Automate. |

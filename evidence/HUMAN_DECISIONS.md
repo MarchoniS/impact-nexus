@@ -23,5 +23,6 @@
 | 2026-11-30 | Accepted audited Build commit `296b27f` and authorised Stage 5 — Test, M6. | [Session 019](sessions/019-stage-5-test.md) |
 | 2026-12-01 | Accepted M6 evidence commit `5486368` and authorised Stage 6 — Review, M7. | [Session 020](sessions/020-stage-6-review.md) |
 | 2026-12-01 | Approved the scoped graph contrast and naming fixes from `bcc3f40` and their regression checks. | [M7 checkpoint](../docs/06-review/STAGE_REVIEW.md) |
+| 2026-12-01 | Approved release candidate `eee02cb` for local M8 verification and explicitly chose to install Docker Desktop on the workstation. | [M7 checkpoint](../docs/06-review/STAGE_REVIEW.md) · [Local release runbook](../docs/07-deploy/LOCAL_RELEASE.md) |
 
 Pending inputs include the exact deadline and workshop materials, actual remaining hours and actual Codex settings.
