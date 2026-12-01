@@ -2,7 +2,7 @@
 
 **1 December 2026 · Local Docker verification.** The developer approved release candidate `eee02cb` and the Docker Desktop installation. The clean container build used a Git export of `2fb8c0d`. [M7 decision](../06-review/STAGE_REVIEW.md) · [Local release runbook](LOCAL_RELEASE.md)
 
-**M8 passed — ready for human approval.** The local Docker release can be built from a clean checkout, run the keyless demo and preserve data across restarts. The supplemental review verified both containerized suites, engine authentication, mobile access to the Backup server through the structured list, and the persistence checks requested in the detailed M8 brief. [Supplemental evidence](../../evidence/sessions/024-m8-release-readiness.md)
+**M8 passed and received developer approval.** The local Docker release can be built from a clean checkout, run the keyless demo and preserve data across restarts. The supplemental review verified both containerized suites, engine authentication, mobile access to the Backup server through the structured list, and the persistence checks requested in the detailed M8 brief. [Supplemental evidence](../../evidence/sessions/024-m8-release-readiness.md)
 
 | Approved criterion | Result |
 | --- | --- |
@@ -60,4 +60,4 @@ A PostgreSQL custom-format backup restored into a fresh Docker project with its 
 
 The [release runbook](LOCAL_RELEASE.md) now covers prerequisites, checkout, data seeding, health, stop/start, migration reruns, troubleshooting and recovery. Review updates are in this checkpoint and lifecycle records. New evidence includes [Session 024](../../evidence/sessions/024-m8-release-readiness.md), [restart and browser results](../../evidence/test-results/024-m8-restart-browser.json), [security results](../../evidence/test-results/024-m8-container-security.json), and [a mobile screenshot](../../evidence/screenshots/024-backup-server-mobile-list.png). Together with [Session 022](../../evidence/sessions/022-stage-7-docker-release.md), these record the developer’s decision, build, runnable local release and observed outcomes for the [competition rubric](../../evidence/RUBRIC_MAPPING.md).
 
-**Decision requested** · Approve the completed M8 local Docker evidence. The original roadmap places **M9 — Automate** next. Its earlier local work is recorded separately and paused at this M8 review gate. GPT‑6.2 Sol at Medium is recommended for workflow and evidence validation. Suggested commit message `docs: complete M8 Docker release verification`. [Approved roadmap](../02-plan/ROADMAP.md) · [Earlier M9 record](../08-automate/STAGE_REVIEW.md)
+**Decision** · The developer approved the completed M8 local Docker evidence at `a515629`, clearing the gate for **M9 — Automate**. The hosted release and remaining accessibility checks stay in the release record. [Approval record](../../evidence/HUMAN_DECISIONS.md) · [M9 checkpoint](../08-automate/STAGE_REVIEW.md)
