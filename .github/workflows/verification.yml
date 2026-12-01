@@ -1,0 +1,109 @@
+name: Verification
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  application:
+    name: Laravel and frontend
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18-bookworm@sha256:e742a2668255221388004f3a42b6150a2103f5054ab3a4a93ae9e4f01e551c35
+        env:
+          POSTGRES_PASSWORD: ci-postgres-only
+        ports:
+          - 127.0.0.1:55432:5432
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U postgres -d postgres"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+        with:
+          php-version: '8.4'
+          extensions: pdo_pgsql, zip
+          tools: composer:2.10.3
+          coverage: none
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+      - name: Provision the isolated test database
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          docker exec -i "$POSTGRES_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres <<'SQL'
+          CREATE ROLE impact_nexus_test LOGIN PASSWORD 'ci-test-only';
+          CREATE DATABASE impact_nexus_test OWNER impact_nexus_test;
+          REVOKE ALL ON DATABASE impact_nexus_test FROM PUBLIC;
+          SQL
+          cp .env.example .env
+          cp .env.testing.example .env.testing
+      - name: Install locked dependencies and build
+        run: |
+          composer validate --strict
+          composer install --no-interaction --prefer-dist
+          php artisan key:generate --env=testing
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Run frontend, PHP quality and test checks
+        env:
+          DB_TEST_PASSWORD: ci-test-only
+        run: composer ci:check
+
+  engine-and-evidence:
+    name: Simulation engine and evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - name: Install locked test dependencies and test the engine
+        working-directory: simulation-engine
+        run: |
+          python -m pip install -r requirements-test.lock
+          python -m pip check
+          python -m pytest -q
+      - name: Validate repository documentation and evidence
+        run: python .github/scripts/check-evidence.py
+
+  release-smoke:
+    name: Keyless Docker browser smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+      - name: Install pinned browser tools in the runner temp directory
+        run: |
+          browser_tools="$RUNNER_TEMP/impact-nexus-browser"
+          npm install --prefix "$browser_tools" --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright-core@1.65.1 axe-core@4.10.3
+          node "$browser_tools/node_modules/playwright-core/cli.js" install --with-deps chromium
+          printf 'STUDIO_PLAYWRIGHT_MODULE=%s\n' "$browser_tools/node_modules/playwright-core" >> "$GITHUB_ENV"
+          printf 'STUDIO_AXE_PATH=%s\n' "$browser_tools/node_modules/axe-core/axe.min.js" >> "$GITHUB_ENV"
+      - name: Build the release and exercise the synthetic demo
+        run: bash .github/scripts/compose-smoke.sh "$RUNNER_TEMP/impact-nexus-smoke/browser.json"
+      - name: Retain the synthetic browser receipt
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: impact-nexus-browser
+          path: ${{ runner.temp }}/impact-nexus-smoke/browser.json
+          if-no-files-found: error
+          retention-days: 14

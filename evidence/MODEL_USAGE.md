@@ -25,5 +25,6 @@
 | [020](sessions/020-stage-6-review.md) | Codex desktop | GPT‑6 family reported by the runtime. Displayed variant pending developer confirmation. | Pending developer confirmation | GPT‑6.2 Astra at High recommended for accessibility and request-timing analysis. |
 | [021](sessions/021-stage-6-accessibility-fixes.md) | Codex desktop | GPT‑6 family reported by the runtime. Displayed variant pending developer confirmation. | Pending developer confirmation | GPT‑6.2 Sol at Medium recommended for the focused frontend patch and regression checks. |
 | [022](sessions/022-stage-7-docker-release.md) | Codex desktop | GPT‑6 family reported by the runtime. Displayed variant pending developer confirmation. | Pending developer confirmation | GPT‑6.2 Sol at High recommended for release verification, environment recovery and diagnostics. |
+| [023](sessions/023-stage-8-automation.md) | Codex desktop | GPT‑6 family reported by the runtime. Displayed variant pending developer confirmation. | Pending developer confirmation | GPT‑6.2 Sol at Medium recommended for workflow changes and local verification. |
 
 Record the displayed model and effort once confirmed. Recommend lower effort for routine editing, medium for standard implementation and high for architecture, simulation, difficult debugging or security review. Record the rationale for extra-high effort when used.

@@ -24,5 +24,6 @@
 | 2026-12-01 | Accepted M6 evidence commit `5486368` and authorised Stage 6 — Review, M7. | [Session 020](sessions/020-stage-6-review.md) |
 | 2026-12-01 | Approved the scoped graph contrast and naming fixes from `bcc3f40` and their regression checks. | [M7 checkpoint](../docs/06-review/STAGE_REVIEW.md) |
 | 2026-12-01 | Approved release candidate `eee02cb` for local M8 verification and explicitly chose to install Docker Desktop on the workstation. | [M7 checkpoint](../docs/06-review/STAGE_REVIEW.md) · [Local release runbook](../docs/07-deploy/LOCAL_RELEASE.md) |
+| 2026-12-01 | Asked for the “next step” after M8. The session treated this as direction to proceed with local verification automation. | [Session 023](sessions/023-stage-8-automation.md) |
 
 Pending inputs include the exact deadline and workshop materials, actual remaining hours and actual Codex settings.

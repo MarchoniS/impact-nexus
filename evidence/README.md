@@ -26,6 +26,7 @@ This pack records work performed during the ImpactNexus competition project. Dat
 - [020 — Stage 6 review and fix proposal](sessions/020-stage-6-review.md)
 - [021 — Approved graph accessibility fixes](sessions/021-stage-6-accessibility-fixes.md)
 - [022 — Local Docker release verification](sessions/022-stage-7-docker-release.md)
+- [023 — Verification automation](sessions/023-stage-8-automation.md)
 - [Model usage](MODEL_USAGE.md)
 - [Capability usage](CAPABILITY_USAGE.md)
 - [Human decisions](HUMAN_DECISIONS.md)

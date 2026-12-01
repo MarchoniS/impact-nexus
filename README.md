@@ -8,10 +8,11 @@ The initial hypothesis is that tracing indirect impacts across operational recor
 
 The proposed MVP combines a generic organisational graph, manual scenarios, deterministic simulation against immutable snapshots, explainable results and recovery comparisons using synthetic data. The developer’s preferred stack includes Laravel, Inertia.js, React, TypeScript, Python FastAPI, PostgreSQL, NetworkX, Google OR-Tools, React Flow, Tailwind CSS, shadcn/ui, Docker and GitHub Actions, with optional OpenAI API integration. The foundation uses Laravel, Inertia, React, TypeScript, PostgreSQL and a private FastAPI service. The core workflow must run without an external AI API key.
 
-ImpactNexus is in **Stage 7 — Deploy** of the GeeksforGeeks Build with Codex One-Month Build Challenge. The local Docker release runs the synthetic school workflow from graph setup through a saved teacher shortage and two evaluated recovery options. Nexus Engine calculates deterministic impacts and saves each result with its frozen graph.
+ImpactNexus is in **Stage 8 — Automate** of the GeeksforGeeks Build with Codex One-Month Build Challenge. The local Docker release runs the synthetic school workflow from graph setup through a saved teacher shortage and two evaluated recovery options. Nexus Engine calculates deterministic impacts and saves each result with its frozen graph.
 
 - [Build and verify the local Docker release](docs/07-deploy/LOCAL_RELEASE.md)
 - [Stage 7 release evidence](docs/07-deploy/STAGE_REVIEW.md)
+- [CI workflow and Stage 8 verification](docs/08-automate/STAGE_REVIEW.md)
 - [Start ImpactNexus and run checks](docs/04-build/APPLICATION_FOUNDATION.md)
 - [Open and verify Nexus Graph](docs/04-build/NEXUS_GRAPH_IMPLEMENTATION.md)
 - [Run a scenario in Impact Studio](docs/04-build/IMPACT_STUDIO_IMPLEMENTATION.md)
