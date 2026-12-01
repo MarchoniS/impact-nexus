@@ -45,6 +45,7 @@ This pack records work performed during the ImpactNexus competition project. Dat
 - [024 — Detailed M8 release readiness verification](sessions/024-m8-release-readiness.md)
 - [025 — M9 recheck after M8 approval](sessions/025-m9-approval-recheck.md)
 - [026 — Final competition release preparation](sessions/026-final-release-preparation.md)
+- [027 — Initial publication preflight](sessions/027-publication-preflight.md)
 - [Model usage](MODEL_USAGE.md)
 - [Capability usage](CAPABILITY_USAGE.md)
 - [Human decisions](HUMAN_DECISIONS.md)

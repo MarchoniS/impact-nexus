@@ -28,5 +28,7 @@
 | 2026-12-01 | Supplied the detailed M8 brief, authorised Docker verification of `eee02cb`, retained the minimap, screen-reader and complete keyboard walkthrough limitations, and required a stop at the M8 review gate. | [Session 024](sessions/024-m8-release-readiness.md) |
 | 2026-12-01 | Approved the detailed M8 Docker verification evidence at `a515629`, clearing the approval gate for M9. | [M8 decision](../docs/07-deploy/STAGE_REVIEW.md#documentation-evidence-and-approval) |
 | 2026-12-01 | Authorised final M9 acceptance review and local competition release preparation from `0aa2852`. Reserved pushing, visibility changes, release publication, public deployment and the final competition submission for explicit approval. | [Session 026](sessions/026-final-release-preparation.md) |
+| 2026-12-01 | Approved the public GitHub repository `MarchoniS/impact-nexus`, `main`, the MIT license and copyright notice, and an initial push conditional on the publication checks. Reserved the historical personal email decision, any history rewrite and any remote release publication for separate approval. | [Session 027](sessions/027-publication-preflight.md) |
+| 2026-12-01 | Approved publishing the 31 commits with their existing personal author and committer email, in response to the explicit disclosure question. | [Session 027 follow-up](sessions/027-publication-preflight.md#human-approval-follow-up) |
 
 Pending inputs include the exact deadline and workshop materials, actual remaining hours and actual Codex settings.

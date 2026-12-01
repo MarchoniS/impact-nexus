@@ -1,6 +1,6 @@
 # ImpactNexus final submission readiness
 
-**1 December 2026 · B. Conditionally ready.** The runnable local Docker release, demonstration and evidence pack are ready for review. Publication needs the developer’s decision on the target repository, source license and existing Git author metadata. The first hosted Actions run and actual competition submission follow publication approval.
+**1 December 2026 · Initial publication authorised.** The developer approved the target, license, and public visibility of the existing Git email metadata. The local Docker and demonstration evidence is available. Hosted CI and release publication remain separate checkpoints. [Publication preflight](../../evidence/sessions/027-publication-preflight.md)
 
 The audit began on clean `master` at `0aa28528af4b1a63198dd41af16f7d2a6f42af6e`. The candidate adds preparation documents and evidence to that application and CI baseline. The preparation commit is the source archive revision. [Approved roadmap](../02-plan/ROADMAP.md) · [Development status](../../DEVELOPMENT_STATUS.md)
 
@@ -64,7 +64,7 @@ Trivy 0.76.2 reported the following rows on tagged image exports from the final 
 | Engine | 100 | 2 | 6 |
 | Database | 141 | 4 | 33 |
 
-The PHP package metadata declares MIT. The repository has no root license text. Confirm the intended repository-wide license and copyright notice before publication. The imported Laravel React starter describes itself as MIT, and `components.json` identifies shadcn/ui. The graph keeps its visible React Flow attribution. [Laravel starter](https://github.com/laravel/react-starter-kit#license) · [shadcn/ui upstream notice](https://github.com/shadcn-ui/ui/blob/main/LICENSE.md) · [React Flow upstream license](https://github.com/xyflow/xyflow/blob/main/LICENSE)
+The PHP package metadata declares MIT. The publication preflight prepared the approved root MIT license with the developer’s copyright notice and documented the applicable upstream notices. [MIT license](../../LICENSE) · [Third-party notices](../../THIRD_PARTY_NOTICES.md)
 
 Representative metadata checked locally includes MIT for Laravel, Inertia, React, React Flow, Tailwind CSS and FastAPI, ISC for Lucide, and BSD-3-Clause for NetworkX and Uvicorn. The source release resolves dependencies from lockfiles. Preserve the applicable notices for imported source and any separately distributed binaries. [Composer lock](../../composer.lock) · [Frontend lock](../../package-lock.json) · [Engine lock](../../simulation-engine/requirements.lock)
 
@@ -72,9 +72,9 @@ Representative metadata checked locally includes MIT for Laravel, Inertia, React
 
 | Type | Condition |
 | --- | --- |
-| Publication approval | Confirm the GitHub target and explicit authorisation for the reviewed branch push and separately for the release tag and release page. Confirm that the existing Git author and committer identity can be made public. The history includes one email identity outside GitHub’s no-reply namespace. |
-| Publication approval | Confirm the repository-wide license and copyright line. Confirm final deliverable and deadline rules from the invitation or submission portal. |
-| Pending hosted evidence | Once the initial push is approved, observe all GitHub Actions jobs and inspect the browser receipt artifact. The local evidence covers the existing verified workflow and the runnable release. |
+| Publication approval | Obtain separate approval for the release tag and release page after hosted verification. |
+| Submission approval | Confirm final deliverable and deadline rules from the invitation or submission portal. |
+| Pending hosted evidence | After the initial push, observe all GitHub Actions jobs and inspect the browser receipt artifact. The local evidence covers the verified workflow and the runnable release. |
 | Public hosting prerequisite | Replace the local serving profile with an approved production configuration and validate TLS, secure cookies, debug settings and credentials. Triage the observed high and critical runtime image advisory rows and apply relevant fixes before public hosting. |
 | Non-blocking local demo limitations | The minimap partly overlaps the Backup server in the fitted map. At 390 px the structured list provided keyboard access to its inspector. The live screen-reader and complete keyboard-only walkthroughs remain open. Weekly capacity does not establish slot-level timetable feasibility. |
 | Evidence limitations | Exact historical model variants and effort remain unverified. One actual workflow baseline and operational incident are still missing. The verified recovery drill covers restoring the tested schema, with cross-version application rollback still open. |
@@ -84,7 +84,8 @@ Representative metadata checked locally includes MIT for Laravel, Inertia, React
 
 - [x] Review all eight lifecycle stages and the local runnable release evidence.
 - [x] Prepare the judge README, demo walkthrough, evidence index and release notes.
-- [ ] Developer approves this report, repository target, license, attribution and release history visibility.
+- [x] Developer approves the repository target and license and conditionally authorises the initial push.
+- [x] Developer approves the visibility of the existing Git author and committer email.
 - [ ] Confirm published files, commit and tag against the approved review. Observe hosted CI and retrieve its receipt.
 - [ ] Verify anonymous repository access and submit using the organiser’s entrant instructions. Record submission only after it happens.
 

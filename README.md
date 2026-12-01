@@ -52,4 +52,4 @@ The [Codex Evidence Pack](evidence/README.md) traces Understand, Plan, Design, B
 
 The capacity model uses weekly periods and does not schedule timetable slots. The mobile minimap partially overlaps the Backup server node, which remains reachable through the structured graph list. Live screen-reader testing and a full keyboard-only walkthrough are open. Public hosting requires a separately verified serving and security configuration. [Known limitations](docs/submission/STAGE_REVIEW.md#remaining-conditions-and-limitations)
 
-Composer metadata lists MIT. Confirmation of the repository-wide license and third-party notices is tracked in the [release review](docs/submission/STAGE_REVIEW.md#security-hygiene-and-attribution). The graph retains its React Flow attribution. [React Flow](https://reactflow.dev/)
+Original ImpactNexus material is available under the MIT License. Included upstream material retains its applicable terms and notices. [MIT License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

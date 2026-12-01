@@ -4,8 +4,8 @@
 
 | Item | Status |
 | --- | --- |
-| Lifecycle stage | Final submission preparation after Stage 8 — Automate |
-| Authorised work | The developer authorised final M9 acceptance review and local competition release preparation from `0aa2852`. |
+| Lifecycle stage | Initial publication preflight after Stage 8 — Automate |
+| Authorised work | The developer authorised publication preparation from `3ed1ad2` and the first push after publication checks pass. |
 | Stage 3 approval | The developer approved the design package subject to completeness, verified at the [Design checkpoint](docs/03-design/STAGE_REVIEW.md). [Build brief](evidence/sessions/008-original-prompt.txt). Local commit `fe29225` records the approved design. |
 | Stage 1 approval | Developer approved the finalised findings and project direction in the [approval brief](evidence/sessions/005-original-prompt.txt). Local commit `ff0e95f` records the approved discovery. |
 | Discovery work | Nine [Stage 1 deliverables](docs/01-understand/README.md), including expanded alternatives research, assumptions and a [review checkpoint](docs/01-understand/STAGE_REVIEW.md). |
@@ -34,4 +34,4 @@
 | Supplemental Docker checks | Both containerized suites passed. Saved records survived restart and repeat migration, and the Backup server remained accessible through the mobile graph list. [Session 024](evidence/sessions/024-m8-release-readiness.md). |
 | Verification automation | Local workflow and evidence checks passed, including the Docker browser smoke with Playwright-managed Chromium. Hosted GitHub execution remains open. [M9 checkpoint](docs/08-automate/STAGE_REVIEW.md). |
 | Submission preparation | Judge README, walkthrough, release notes and the final lifecycle and judging audit are documented. [Final submission review](docs/submission/STAGE_REVIEW.md). |
-| Next checkpoint | Developer approves the public repository target, license and author metadata, and the initial publication action. The hosted CI run and contest submission remain pending. |
+| Next checkpoint | The developer approved the public GitHub target, MIT license and disclosure of the historical Git email. Verify the initial push and hosted CI before requesting release approval. [Publication preflight](evidence/sessions/027-publication-preflight.md) |
