@@ -22,4 +22,4 @@ The verification workflow runs on a push, a pull request, or manual dispatch. Th
 
 ## Hosted verification and submission
 
-**Decision requested** · Accept the M9 local automation evidence and authorise submission preparation. Hosted Ubuntu execution and artifact upload remain pending. The first hosted run requires a target GitHub repository and approval of the initial push. The approved local Docker release remains available for the demo. [Local release runbook](../07-deploy/LOCAL_RELEASE.md) · [Evidence Pack](../../evidence/README.md)
+**Decision** · The developer authorised final M9 acceptance review and competition release preparation from `0aa2852`. Local acceptance evidence supports final preparation. Hosted Ubuntu execution and artifact upload remain pending, along with the target GitHub repository and initial push approval. [Final review](../submission/STAGE_REVIEW.md) · [Approval record](../../evidence/HUMAN_DECISIONS.md)

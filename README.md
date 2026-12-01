@@ -2,41 +2,54 @@
 
 **See the impact. Shape the outcome.**
 
-ImpactNexus is a proposed decision intelligence platform for institutional operations. It would let administrators map how people, infrastructure and activities depend on each other, then simulate a change before acting on it. A school administrator could model a teacher shortage, see which classes would lose weekly coverage, and compare the coverage and cost of two recovery options.
+When a teacher is unavailable, a school coordinator needs to know which classes lose coverage, which dependent services are affected, and what a response costs. ImpactNexus connects those questions in one workflow. Model the dependencies, simulate an outage on a frozen snapshot, follow the causal paths, and compare qualified recovery options against the same shortage.
 
-The initial hypothesis is that tracing indirect impacts across operational records takes too much manual work. Education is the first demonstration domain, drawing on the developer’s experience with Laravel school management and institutional asset systems. The workflow and costs of a real incident have yet to be verified.
+The school is synthetic. The decision problem comes from the developer’s experience with school and asset management systems. An observed incident and measured workflow baseline are still open. [Discovery and alternatives](docs/01-understand/PROBLEM_STATEMENT.md)
 
-The proposed MVP combines a generic organisational graph, manual scenarios, deterministic simulation against immutable snapshots, explainable results and recovery comparisons using synthetic data. The developer’s preferred stack includes Laravel, Inertia.js, React, TypeScript, Python FastAPI, PostgreSQL, NetworkX, Google OR-Tools, React Flow, Tailwind CSS, shadcn/ui, Docker and GitHub Actions, with optional OpenAI API integration. The foundation uses Laravel, Inertia, React, TypeScript, PostgreSQL and a private FastAPI service. The core workflow must run without an external AI API key.
+![Impact Studio showing the teacher shortage and its downstream effects](evidence/screenshots/018-teacher-shortage-path.png)
 
-ImpactNexus is in **Stage 8 — Automate** of the GeeksforGeeks Build with Codex One-Month Build Challenge. The approved local Docker release runs the synthetic school workflow from graph setup through a saved teacher shortage and two evaluated recovery options. Nexus Engine calculates deterministic impacts and saves each result with its frozen graph.
+## Quick start with Docker
 
-- [Build and verify the local Docker release](docs/07-deploy/LOCAL_RELEASE.md)
-- [Stage 7 release evidence](docs/07-deploy/STAGE_REVIEW.md)
-- [CI workflow and Stage 8 verification](docs/08-automate/STAGE_REVIEW.md)
-- [Start ImpactNexus and run checks](docs/04-build/APPLICATION_FOUNDATION.md)
-- [Open and verify Nexus Graph](docs/04-build/NEXUS_GRAPH_IMPLEMENTATION.md)
-- [Run a scenario in Impact Studio](docs/04-build/IMPACT_STUDIO_IMPLEMENTATION.md)
-- [Milestone 4.4 review and results](docs/04-build/MILESTONE_4_4_REVIEW.md)
-- [Milestone 4.5 decision comparison and recovery demonstration](docs/04-build/DECISION_COMPARISON_IMPLEMENTATION.md)
-- [Nexus Engine implementation](docs/04-build/NEXUS_ENGINE_IMPLEMENTATION.md)
-- [Milestone 4.3 review and results](docs/04-build/MILESTONE_4_3_REVIEW.md)
-- [Environment verification](docs/04-build/ENVIRONMENT_VERIFICATION.md)
-- [Development status](DEVELOPMENT_STATUS.md)
-- [Discovery findings](docs/01-understand/README.md)
-- [Stage 1 review checkpoint](docs/01-understand/STAGE_REVIEW.md)
-- [Repository instructions](AGENTS.md)
-- [Codex Evidence Pack](evidence/README.md)
+Use Git, a running Docker Engine with Compose, and Python 3.12 or newer. Open a shell in the checked-out repository. Generate your own ignored `.env.compose` using the [environment setup instructions](docs/04-build/APPLICATION_FOUNDATION.md#start-with-docker-compose), then run:
 
-## Stage 2 planning documents
+```sh
+docker compose --env-file .env.compose config --quiet
+docker compose --env-file .env.compose up --build -d
+docker compose --env-file .env.compose ps --all
+```
 
-- Product definition · [SRS](docs/02-plan/SRS.md), [MVP scope](docs/02-plan/MVP_SCOPE.md), [user stories](docs/02-plan/USER_STORIES.md) and [module specifications](docs/02-plan/MODULE_SPECIFICATIONS.md)
-- Delivery · [Product backlog](docs/02-plan/PRODUCT_BACKLOG.md), [roadmap](docs/02-plan/ROADMAP.md), [risk register](docs/02-plan/RISK_REGISTER.md) and [Codex usage plan](docs/02-plan/CODEX_USAGE_PLAN.md)
-- Verification · [Acceptance criteria](docs/02-plan/ACCEPTANCE_CRITERIA.md), [traceability matrix](docs/02-plan/REQUIREMENTS_TRACEABILITY.md), [test plan](docs/02-plan/TEST_PLAN.md) and [demo workflow](docs/02-plan/DEMO_WORKFLOW.md)
-- [Stage 2 review checkpoint](docs/02-plan/STAGE_REVIEW.md)
+Open [ImpactNexus on port 8000](http://127.0.0.1:8000/login). If that port is occupied, put `COMPOSE_HTTP_PORT=18450` in `.env.compose` and open [port 18450](http://127.0.0.1:18450/login). Register a local account, create an organisation, and choose **Nexus Graph → Load synthetic school**. The app uses a new database for a new Compose project and requires no external AI key. [Clean start, health and persistence](docs/07-deploy/LOCAL_RELEASE.md)
 
-## Stage 3 design documents
+## Try the two demonstrations
 
-- [Architecture and diagrams](docs/03-design/ARCHITECTURE.md), [schema](docs/03-design/DATABASE_SCHEMA.md) and [ERD](docs/03-design/ERD.md)
-- [Simulation algorithm](docs/03-design/SIMULATION_ALGORITHM.md), [synthetic fixture and expected outcomes](docs/03-design/DEMO_DATA_DESIGN.md) and [private API](docs/03-design/API_CONTRACTS.md)
-- [Wireframes](docs/03-design/UI_UX_DESIGN.md), [security and threat model](docs/03-design/THREAT_MODEL.md) and [test strategy](docs/03-design/TEST_STRATEGY.md)
-- [Implementation blueprint](docs/03-design/IMPLEMENTATION_BLUEPRINT.md) and [Stage 3 review with ADRs](docs/03-design/STAGE_REVIEW.md)
+1. In **Impact Studio**, select **Teacher shortage** and run it. Baseline allocation is 32 weekly periods. With Alder unavailable, allocation is 29 and three periods are uncovered. Inspect an affected class and trace its downstream effect.
+2. Open **Compare decisions → Nexus Recovery**. Reserving Birch for Science costs ₹20 and moves one uncovered period from Science to Mathematics. Activating Spruce for three periods costs ₹150 and restores all three. Reopen the run from history to see the frozen inputs and saved evaluations.
+3. From the live graph, start a fresh **Primary server failure** scenario. Primary becomes unavailable, Backup remains running, the `ANY` dependency stays satisfied, and School portal remains available. Use the structured graph list to inspect Backup. A scenario with both providers unavailable makes the portal unavailable.
+
+![Nexus Recovery comparing baseline, teacher shortage, and the two recovery options](evidence/screenshots/022-docker-recovery.png)
+
+[Short presenter script and detailed judge walkthrough](docs/submission/DEMONSTRATION.md) · [Independent fixture ledger](docs/03-design/DEMO_DATA_DESIGN.md)
+
+## Architecture and verification
+
+The React and TypeScript UI uses Inertia and React Flow. Laravel authorises each organisation and manages PostgreSQL records, immutable snapshots and saved runs. It sends versioned input to a private Python/FastAPI engine, which calculates qualified shared capacity and downstream effects. Docker Compose publishes only the web port on loopback. [Architecture](docs/03-design/ARCHITECTURE.md) · [Deployment boundary](docs/adr/ADR-011-deployment.md)
+
+On a native development setup with the [isolated PostgreSQL test database configured](docs/04-build/APPLICATION_FOUNDATION.md#run-verification), run:
+
+```sh
+composer install
+npm ci
+npm run build
+composer ci:check
+python .github/scripts/check-evidence.py
+```
+
+Install the engine test lock in a Python virtual environment and run `python -m pytest -q` from `simulation-engine`. The GitHub Actions workflow defines Laravel, frontend, Python, evidence and keyless Docker browser jobs. Local verification includes the Chromium demo. Hosted GitHub execution and artifact upload await the initial authorised push. [Engine test setup](simulation-engine/README.md#run-tests) · [CI workflow](.github/workflows/verification.yml) · [M9 evidence](docs/08-automate/STAGE_REVIEW.md)
+
+## Codex lifecycle, limitations and attribution
+
+The [Codex Evidence Pack](evidence/README.md) traces Understand, Plan, Design, Build, Test, Review, Deploy and Automate through decisions, commits, approvals and observed checks. The [submission readiness report](docs/submission/STAGE_REVIEW.md) records the remaining publication gate.
+
+The capacity model uses weekly periods and does not schedule timetable slots. The mobile minimap partially overlaps the Backup server node, which remains reachable through the structured graph list. Live screen-reader testing and a full keyboard-only walkthrough are open. Public hosting requires a separately verified serving and security configuration. [Known limitations](docs/submission/STAGE_REVIEW.md#remaining-conditions-and-limitations)
+
+Composer metadata lists MIT. Confirmation of the repository-wide license and third-party notices is tracked in the [release review](docs/submission/STAGE_REVIEW.md#security-hygiene-and-attribution). The graph retains its React Flow attribution. [React Flow](https://reactflow.dev/)

@@ -13,7 +13,6 @@
 | [009](sessions/009-competition-alignment-audit.md) | Codex desktop | Pending developer confirmation | Pending developer confirmation | GPT‑6.2 Sol at High was recommended for independent verification of technical and competition evidence. |
 | [010](sessions/010-nexus-engine-preflight.md) | Codex desktop | Pending developer confirmation | Pending developer confirmation | Suggested Astra High for engine correctness and Sol Medium for routine integration. The session performed prerequisite verification. |
 | [011](sessions/011-milestone-4-2-nexus-graph.md) | Codex desktop | Pending developer confirmation | Pending developer confirmation | Sol Medium recommended for graph implementation, with High reserved for complex tenant constraints. |
-
 | [013](sessions/013-milestone-4-3-nexus-engine.md) | Codex desktop | Pending developer confirmation | Pending developer confirmation | Developer accepted the recommendation of GPT‑6.2 Astra at High for mathematical correctness and GPT‑6.2 Sol at Medium for routine integration. Actual selection and any deviation remain unverified. |
 
 | [014](sessions/014-milestone-4-4-impact-studio.md) | Codex desktop | Pending developer confirmation | Pending developer confirmation | Recommendation was GPT‑6.2 Sol at Medium for routine UI and GPT‑6.2 Astra at High for graph and causal integration. The developer replied “ok do it.” |
@@ -28,5 +27,6 @@
 | [023](sessions/023-stage-8-automation.md) | Codex desktop | GPT‑6 family reported by the runtime. Displayed variant pending developer confirmation. | Pending developer confirmation | GPT‑6.2 Sol at Medium recommended for workflow changes and local verification. |
 | [024](sessions/024-m8-release-readiness.md) | Codex desktop | GPT‑6 family reported by the runtime. Exact displayed variant unverified. | Unverified | The brief recommended GPT‑6.2 at High for cross-service deployment, persistence and security verification. |
 | [025](sessions/025-m9-approval-recheck.md) | Codex desktop | GPT‑6 family reported by the runtime. Exact displayed variant unverified. | Unverified | GPT‑6.2 Sol at Medium recommended for scoped workflow validation and the browser recheck. |
+| [026](sessions/026-final-release-preparation.md) | Codex desktop | GPT‑6 family reported by the runtime. Exact displayed variant unverified. | Unverified | The developer recommended High for the cross-lifecycle audit, release verification and security review. |
 
 Record the displayed model and effort once confirmed. Recommend lower effort for routine editing, medium for standard implementation and high for architecture, simulation, difficult debugging or security review. Record the rationale for extra-high effort when used.

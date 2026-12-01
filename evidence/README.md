@@ -1,5 +1,20 @@
 # Codex Evidence Pack
 
+The [final submission review](../docs/submission/STAGE_REVIEW.md) ties the eight stages to the judging criteria, verification receipts, known gaps and publication decisions. The [judge walkthrough](../docs/submission/DEMONSTRATION.md) follows the verified Docker demo.
+
+| Lifecycle stage | Checkpoint | Representative evidence |
+| --- | --- | --- |
+| Understand | [Discovery review](../docs/01-understand/STAGE_REVIEW.md) | [Developer approval and reconciliation](sessions/005-stage-2-reconciliation.md) |
+| Plan | [Planning review](../docs/02-plan/STAGE_REVIEW.md) | [Requirements traceability](../docs/02-plan/REQUIREMENTS_TRACEABILITY.md) |
+| Design | [Design review](../docs/03-design/STAGE_REVIEW.md) | [Architecture and ADRs](../docs/03-design/ARCHITECTURE.md) · [Independent fixture ledger](../docs/03-design/DEMO_DATA_DESIGN.md) |
+| Build | [Build readiness review](../docs/04-build/BUILD_READINESS_REVIEW.md) | [Final Build audit and recovery correction](sessions/018-build-readiness-audit.md) |
+| Test | [M6 review](../docs/05-test/STAGE_REVIEW.md) | [Independent numerical checks](test-results/019-numerical-oracle.json) · [Browser and accessibility checks](test-results/019-browser-accessibility.json) |
+| Review | [M7 review](../docs/06-review/STAGE_REVIEW.md) | [Scoped fixes and recheck](sessions/021-stage-6-accessibility-fixes.md) |
+| Deploy | [M8 review](../docs/07-deploy/STAGE_REVIEW.md) | [Docker fixture timings](test-results/022-docker-benchmark.json) · [Restore](test-results/022-docker-restore.json) · [Restart and browser](test-results/024-m8-restart-browser.json) |
+| Automate | [M9 review](../docs/08-automate/STAGE_REVIEW.md) | [Local Chromium workflow](test-results/025-m9-chromium.json) · [CI configuration](../.github/workflows/verification.yml) |
+
+The [model log](MODEL_USAGE.md), [capability log](CAPABILITY_USAGE.md) and [approval log](HUMAN_DECISIONS.md) apply across stages. The [final preparation session](sessions/026-final-release-preparation.md) records the scoped release checks and the gaps that still need human action.
+
 This pack records work performed during the ImpactNexus competition project. Date entries, describe observed actions and verification, and distinguish proposals from confirmed decisions. Record unknown settings as pending developer confirmation. Link commits and artifacts when they exist. Review prompts, logs and screenshots for credentials and personal information before publication.
 
 - [Session template](sessions/TEMPLATE.md)
@@ -29,6 +44,7 @@ This pack records work performed during the ImpactNexus competition project. Dat
 - [023 — Verification automation](sessions/023-stage-8-automation.md)
 - [024 — Detailed M8 release readiness verification](sessions/024-m8-release-readiness.md)
 - [025 — M9 recheck after M8 approval](sessions/025-m9-approval-recheck.md)
+- [026 — Final competition release preparation](sessions/026-final-release-preparation.md)
 - [Model usage](MODEL_USAGE.md)
 - [Capability usage](CAPABILITY_USAGE.md)
 - [Human decisions](HUMAN_DECISIONS.md)

@@ -4,8 +4,8 @@
 
 | Item | Status |
 | --- | --- |
-| Lifecycle stage | Stage 8 — Automate, M9 local verification ready for developer review |
-| Authorised work | The developer approved the detailed M8 release evidence at `a515629`, authorising resumption of M9 verification. |
+| Lifecycle stage | Final submission preparation after Stage 8 — Automate |
+| Authorised work | The developer authorised final M9 acceptance review and local competition release preparation from `0aa2852`. |
 | Stage 3 approval | The developer approved the design package subject to completeness, verified at the [Design checkpoint](docs/03-design/STAGE_REVIEW.md). [Build brief](evidence/sessions/008-original-prompt.txt). Local commit `fe29225` records the approved design. |
 | Stage 1 approval | Developer approved the finalised findings and project direction in the [approval brief](evidence/sessions/005-original-prompt.txt). Local commit `ff0e95f` records the approved discovery. |
 | Discovery work | Nine [Stage 1 deliverables](docs/01-understand/README.md), including expanded alternatives research, assumptions and a [review checkpoint](docs/01-understand/STAGE_REVIEW.md). |
@@ -33,4 +33,5 @@
 | Local Docker release | Clean images built from `2fb8c0d`. Compose started on loopback port 18450, completed migrations, and served the keyless demo. The benchmark measured standard result p95 at 305 ms. A restore into a fresh volume matched the source. [M8 evidence](docs/07-deploy/STAGE_REVIEW.md) · [Runbook](docs/07-deploy/LOCAL_RELEASE.md). |
 | Supplemental Docker checks | Both containerized suites passed. Saved records survived restart and repeat migration, and the Backup server remained accessible through the mobile graph list. [Session 024](evidence/sessions/024-m8-release-readiness.md). |
 | Verification automation | Local workflow and evidence checks passed, including the Docker browser smoke with Playwright-managed Chromium. Hosted GitHub execution remains open. [M9 checkpoint](docs/08-automate/STAGE_REVIEW.md). |
-| Next checkpoint | Developer approval of M9 evidence before submission preparation. A target GitHub repository and push approval are needed for the first hosted run. |
+| Submission preparation | Judge README, walkthrough, release notes and the final lifecycle and judging audit are documented. [Final submission review](docs/submission/STAGE_REVIEW.md). |
+| Next checkpoint | Developer approves the public repository target, license and author metadata, and the initial publication action. The hosted CI run and contest submission remain pending. |
